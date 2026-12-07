@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Bot,
+  ChevronDown,
   Chrome,
   Globe,
   MapPin,
@@ -20,6 +21,7 @@ import { BrandMark } from "@/components/Navbar";
 export function DesignooLabHome() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [megaOpen, setMegaOpen] = useState(false);
   const glowRef = useRef<HTMLDivElement>(null);
 
   const t = LAB_I18N[lang];
@@ -86,54 +88,168 @@ export function DesignooLabHome() {
       <div className="ambient-orb" />
       <div className="cursor-glow" ref={glowRef} />
 
-      {/* Lab Navbar */}
-      <header className="navbar">
-        <div className="container nav-inner">
-          <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
-            <BrandMark />
-            <div className="brand-text">
-              <span className="brand-name">{t.brandName}</span>
-              <span className="brand-tag">{t.brandTag}</span>
-            </div>
-          </Link>
-
-          <nav className="nav-links" aria-label="Lab navigation">
-            <Link href="/maps">{t.navProducts}</Link>
-            <a href="#capabilities">{t.navCapabilities}</a>
-            <a href="#process">{t.navProcess}</a>
-            <a href="#contact">{t.navContact}</a>
-          </nav>
-
-          <div className="nav-actions">
-            <div className="lang-toggle" role="group" aria-label="Language switch">
-              <button
-                type="button"
-                className={`lang-btn ${lang === "en" ? "active" : ""}`}
-                onClick={() => setLang("en")}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={`lang-btn ${lang === "ar" ? "active" : ""}`}
-                onClick={() => setLang("ar")}
-              >
-                عربي
-              </button>
-            </div>
-            <Link href="/maps" className="btn btn-primary nav-cta">
-              {t.navFlagshipCta}
+      {/* Floating Pill Navbar + Mega Menu */}
+      <header className="lab-pill-header" onMouseLeave={() => setMegaOpen(false)}>
+        <div className="container">
+          <div className="lab-pill-bar">
+            <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
+              <BrandMark />
+              <div className="brand-text">
+                <span className="brand-name">{t.brandName}</span>
+                <span className="brand-tag">{t.brandTag}</span>
+              </div>
             </Link>
-            <button
-              type="button"
-              className="mobile-menu-btn"
-              aria-label="Toggle navigation menu"
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+
+            <nav className="nav-links" aria-label="Lab navigation">
+              <a href="#capabilities">{lang === "ar" ? "لماذا دزاينو" : "Why Designoo"}</a>
+              <a href="#capabilities">{lang === "ar" ? "الحلول" : "Solutions"}</a>
+              <button
+                type="button"
+                className="lab-mega-trigger"
+                aria-expanded={megaOpen}
+                onMouseEnter={() => setMegaOpen(true)}
+                onClick={() => setMegaOpen((prev) => !prev)}
+              >
+                <span>{lang === "ar" ? "الخدمات" : "Services"}</span>
+                <ChevronDown
+                  size={15}
+                  style={{
+                    transform: megaOpen ? "rotate(180deg)" : "none",
+                    transition: "transform 0.2s ease",
+                  }}
+                />
+              </button>
+              <a href="#process">{t.navProcess}</a>
+              <Link href="/maps#pricing" className="lab-special-link">
+                • {lang === "ar" ? "عروض خاصة" : "Special Offers"}
+              </Link>
+            </nav>
+
+            <div className="nav-actions">
+              <div className="lang-toggle" role="group" aria-label="Language switch">
+                <button
+                  type="button"
+                  className={`lang-btn ${lang === "en" ? "active" : ""}`}
+                  onClick={() => setLang("en")}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  className={`lang-btn ${lang === "ar" ? "active" : ""}`}
+                  onClick={() => setLang("ar")}
+                >
+                  عربي
+                </button>
+              </div>
+              <Link href="/maps" className="btn btn-primary nav-cta" style={{ borderRadius: "999px" }}>
+                {lang === "ar" ? "لنبدأ البناء" : "Let's Build"}
+              </Link>
+              <button
+                type="button"
+                className="mobile-menu-btn"
+                aria-label="Toggle navigation menu"
+                aria-expanded={menuOpen}
+                onClick={() => setMenuOpen((prev) => !prev)}
+              >
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
+
+          {/* 3-Column Mega Menu Dropdown */}
+          {megaOpen ? (
+            <div className="lab-mega-panel" role="region" aria-label="Services menu">
+              <div className="lab-mega-cols">
+                <div>
+                  <div className="lab-mega-heading">{lang === "ar" ? "النمو" : "GROWTH"}</div>
+                  <Link href="/maps" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#16a34a" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "خرائط جوجل والسيو المحلي" : "Google Maps & Local SEO"}</strong>
+                      <span>{lang === "ar" ? "تصدّر أول 3 نتائج خلال 48 ساعة" : "Own the Top 3 on Google Maps in 48 hours"}</span>
+                    </div>
+                  </Link>
+                  <a href="#capabilities" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#2563eb" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "مواقع مدعومة بالذكاء الاصطناعي" : "AI Powered Websites"}</strong>
+                      <span>{lang === "ar" ? "مواقع تفكر، تتكيف، وتحقق التحويل" : "Websites that think, adapt, and convert"}</span>
+                    </div>
+                  </a>
+                  <a href="#capabilities" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#db2777" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "إعلانات مدفوعة ذكية" : "AI-Driven Paid Ads"}</strong>
+                      <span>{lang === "ar" ? "حملات واتساب عالية التحويل" : "Click-to-WhatsApp funnels that scale"}</span>
+                    </div>
+                  </a>
+                  <a href="#capabilities" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#0891b2" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "شات بوت التسويق الذكي" : "AI Marketing Chatbot"}</strong>
+                      <span>{lang === "ar" ? "مساعدك الذكي متاح 24/7" : "Your 24/7 WhatsApp & web assistant"}</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div>
+                  <div className="lab-mega-heading">{lang === "ar" ? "العمليات" : "OPERATIONS"}</div>
+                  <a href="#capabilities" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#7c3aed" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "أتمتة سير العمل" : "AI Workflow Revamps"}</strong>
+                      <span>{lang === "ar" ? "استبدل العمليات اليدوية بأنظمة ذكية" : "Replace manual processes with intelligent systems"}</span>
+                    </div>
+                  </a>
+                  <a href="#capabilities" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#059669" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "إضافات كروم والمبيعات" : "Chrome Extensions & Ops"}</strong>
+                      <span>{lang === "ar" ? "أدوات متصفح ومزامنة CRM" : "Custom browser tools & CRM sync"}</span>
+                    </div>
+                  </a>
+                </div>
+
+                <div>
+                  <div className="lab-mega-heading">{lang === "ar" ? "الاستراتيجية" : "STRATEGY"}</div>
+                  <Link href="/maps#maps-check" className="lab-mega-item" onClick={() => setMegaOpen(false)}>
+                    <span className="lab-dot" style={{ background: "#ea580c" }} />
+                    <div>
+                      <strong>{lang === "ar" ? "فحص الخرائط خلال 48 ساعة" : "Free Google Maps Audit"}</strong>
+                      <span>{lang === "ar" ? "فحص الترتيب والمنافسين مجاناً" : "Neighborhood rank & competitor check"}</span>
+                    </div>
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lab-mega-banners">
+                <Link href="/maps" className="lab-mega-banner" onClick={() => setMegaOpen(false)}>
+                  <span className="lab-new-badge">NEW</span>
+                  <div>
+                    <strong>{lang === "ar" ? "صدارة خرائط جوجل" : "Google Maps Top-3"}</strong>
+                    <span>{lang === "ar" ? "تحديث ثنائي اللغة خلال 48 ساعة" : "48h Bilingual Overhaul"}</span>
+                  </div>
+                </Link>
+                <Link href="/maps" className="lab-mega-banner" onClick={() => setMegaOpen(false)}>
+                  <span className="lab-new-badge violet">NEW</span>
+                  <div>
+                    <strong>{lang === "ar" ? "GEO: الظهور في بحث الذكاء" : "GEO: get cited by AI search"}</strong>
+                    <span>ChatGPT · Gemini</span>
+                  </div>
+                </Link>
+              </div>
+
+              <div className="lab-mega-foot">
+                <a href="#capabilities" onClick={() => setMegaOpen(false)}>
+                  {lang === "ar" ? "عرض جميع الحلول ←" : "See All Solutions →"}
+                </a>
+                <a href="#contact" onClick={() => setMegaOpen(false)}>
+                  {lang === "ar" ? "احجز مكالمة استراتيجية ←" : "Book a Strategy Call →"}
+                </a>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <nav
