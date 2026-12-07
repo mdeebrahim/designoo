@@ -40,13 +40,13 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Google Maps Ranking & 24/7 WhatsApp AI Booking Systems",
+  title: "Designoo — AI growth studio for local businesses",
   description:
-    "Capture every local customer where Gulf buyers actually search: Google Maps & WhatsApp. In 48 hours, get a bilingual Maps overhaul, automated 5-star reviews, and a 24/7 WhatsApp AI booking assistant.",
+    "Designoo is an AI growth studio for local businesses building Google Maps & Local SEO dominance, AI-native websites, custom Chrome extensions, and workflow automation.",
   openGraph: {
-    title: "Designoo — Google Maps Ranking & 24/7 WhatsApp AI Booking Systems",
+    title: "Designoo — AI growth studio for local businesses",
     description:
-      "In 48 hours, we rebuild your Google Maps ranking in Arabic & English, automate 5-star reviews, and deploy a 24/7 WhatsApp AI assistant that books appointments in under 5 seconds.",
+      "Designoo is an AI growth studio for local businesses building Google Maps & Local SEO dominance, AI-native websites, and workflow automation.",
     type: "website",
     url: "https://designoo.xyz",
   },
