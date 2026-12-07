@@ -50,13 +50,13 @@ export const LAB_I18N: Record<
   en: {
     pageTitle: "Designoo — AI growth studio for local businesses",
     brandName: "DESIGNOO",
-    brandTag: "AI GROWTH LAB",
+    brandTag: "AI GROWTH STUDIO",
     navProducts: "Flagship: Maps AI",
     navCapabilities: "Lab Capabilities",
     navProcess: "How We Ship",
     navContact: "Start a Build",
     navFlagshipCta: "Open /maps →",
-    heroBadge: "DESIGNOO LAB • AI GROWTH & INFRASTRUCTURE",
+    heroBadge: "DESIGNOO — AI GROWTH STUDIO FOR LOCAL BUSINESSES",
     heroH1Prefix: "Websites That Think, ",
     heroH1Highlight: "Adapt, and Convert.",
     heroSub:
@@ -152,7 +152,7 @@ export const LAB_I18N: Record<
       "Start with our flagship 48-hour Google Maps + WhatsApp AI system, or message the lab directly for a custom web, extension, or automation build.",
     ctaBtn: "Message Designoo Lab on WhatsApp →",
     footerTagline:
-      "Designoo — AI Growth & Infrastructure Lab building local visibility engines, AI web systems, Chrome extensions, and workflow automation.",
+      "Designoo — AI growth studio for local businesses building local visibility engines, AI web systems, Chrome extensions, and workflow automation.",
     copyright: "© 2026 Designoo Lab (designoo.xyz). All rights reserved.",
   },
   ar: {
