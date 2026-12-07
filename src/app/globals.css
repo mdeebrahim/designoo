@@ -1909,3 +1909,22 @@ footer {
     display: none;
   }
 }
+
+.lab-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 0.9fr 0.9fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+@media (max-width: 1024px) {
+  .lab-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

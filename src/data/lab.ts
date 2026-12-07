@@ -14,12 +14,13 @@ export const LAB_I18N: Record<
     heroBadge: string;
     heroH1Prefix: string;
     heroH1Highlight: string;
-    heroSub: string;
+    heroLeadTitle: string;
+    heroLeadDesc: string;
+    heroLeadBold: string;
+    heroIntroducing: string;
     heroCtaPrimary: string;
     heroCtaSecondary: string;
-    micro1: string;
-    micro2: string;
-    micro3: string;
+    researchStats: { source: string; text: string }[];
     spotlightEyebrow: string;
     spotlightTitle: string;
     spotlightDesc: string;
@@ -40,10 +41,17 @@ export const LAB_I18N: Record<
     procEyebrow: string;
     procTitle: string;
     process: { step: string; title: string; desc: string }[];
+    faqEyebrow: string;
+    faqTitle: string;
+    faqs: { q: string; a: string }[];
     ctaTitle: string;
     ctaSub: string;
     ctaBtn: string;
     footerTagline: string;
+    footerProducts: { label: string; href: string }[];
+    footerSolutions: { label: string; href: string }[];
+    footerLocations: string[];
+    footerCompany: { label: string; href: string }[];
     copyright: string;
   }
 > = {
@@ -52,20 +60,32 @@ export const LAB_I18N: Record<
     brandName: "DESIGNOO",
     brandTag: "AI GROWTH STUDIO",
     navProducts: "Flagship: Maps AI",
-    navCapabilities: "Lab Capabilities",
-    navProcess: "How We Ship",
-    navContact: "Start a Build",
+    navCapabilities: "Solutions",
+    navProcess: "How We Work",
+    navContact: "Contact Us",
     navFlagshipCta: "Open /maps →",
     heroBadge: "DESIGNOO — AI GROWTH STUDIO FOR LOCAL BUSINESSES",
     heroH1Prefix: "Websites That Think, ",
     heroH1Highlight: "Adapt, and Convert.",
-    heroSub:
-      "Designoo is an AI Growth & Infrastructure Lab building production systems that capture demand, automate customer conversations, and scale operations—from 48-hour Google Maps + WhatsApp AI engines to custom web apps and browser automation.",
-    heroCtaPrimary: "Explore Maps + WhatsApp AI (/maps) →",
-    heroCtaSecondary: "View Lab Capabilities ↓",
-    micro1: "Production AI Systems",
-    micro2: "Bilingual AR / EN Native",
-    micro3: "Rapid 48h–7d Deployment",
+    heroLeadTitle: "Digital Agencies Are Dead.",
+    heroLeadDesc:
+      "Designoo is the AI growth studio local and Gulf businesses trust for 3x faster delivery and 60% lower costs. We build Google Maps & Local SEO dominance, AI-powered websites, paid ad campaigns, content engines, and workflow automation for CEOs, founders, and growth leaders across the GCC and MENA.",
+    heroLeadBold:
+      "Once again, We are The FIRST. Traditional consultancy. Outdated playbooks. Guesswork disguised as strategy. Are GONE.",
+    heroIntroducing:
+      "Introducing Designoo — The AI-driven growth studio built for what comes next.",
+    heroCtaPrimary: "Explore Designoo Maps (/maps) →",
+    heroCtaSecondary: "Talk to Us ↓",
+    researchStats: [
+      {
+        source: "McKinsey (2024)",
+        text: "72% of companies now use AI in at least one business function, with marketing being the fastest-growing adoption area.",
+      },
+      {
+        source: "Salesforce State of Marketing (2025)",
+        text: "75% of marketers have adopted AI tools, reporting a 41% average increase in revenue.",
+      },
+    ],
     spotlightEyebrow: "FLAGSHIP PRODUCT • LIVE IN 48 HOURS",
     spotlightTitle: "Google Maps & Local SEO Engine",
     spotlightDesc:
@@ -150,66 +170,144 @@ export const LAB_I18N: Record<
         ],
       },
     ],
-    procEyebrow: "LAB EXECUTION MODEL",
+    procEyebrow: "HOW DESIGNOO WORKS",
     procTitle: "From architecture spec to live production in days.",
     process: [
       {
         step: "PHASE 01",
         title: "System Audit & Spec",
-        desc: "We pinpoint where leads, time, or revenue are leaking and define the exact automation or web architecture.",
+        desc: "Designoo pinpoints where leads, time, or revenue are leaking and maps the exact AI growth or Google Maps architecture.",
       },
       {
         step: "PHASE 02",
-        title: "Rapid Engineering",
-        desc: "We build, integrate, and stress-test your AI agent, Maps engine, or custom web/extension stack.",
+        title: "Rapid AI Engineering",
+        desc: "We build, integrate, and stress-test your Google Maps profile, AI website, chatbot, or workflow automation in 48h–7d.",
       },
       {
         step: "PHASE 03",
         title: "Live Deployment & Telemetry",
-        desc: "Production launch with clean handover, monitoring, and optional ongoing optimization.",
+        desc: "Production launch with clean handover, measurable ranking and lead tracking, and optional ongoing optimization.",
       },
     ],
-    ctaTitle: "Need a local growth engine or custom AI system?",
+    faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
+    faqTitle: "Everything founders ask about Designoo.",
+    faqs: [
+      {
+        q: "What does Designoo do?",
+        a: "Designoo is an AI growth studio for local businesses. We build Google Maps & Local SEO dominance (48-hour setup), AI-powered websites, paid ads, content & GEO engines, AI marketing chatbots, and workflow automation—delivering 3x faster at 60% less cost than traditional agencies.",
+      },
+      {
+        q: "What industries does Designoo serve?",
+        a: "Designoo serves salons, medical & dental clinics, real estate, restaurants & cafés, luxury retail, hospitality, auto detailing, and SaaS/service businesses across the GCC (UAE, Saudi Arabia, Qatar, Bahrain, Kuwait, Oman) and MENA.",
+      },
+      {
+        q: "How is Designoo different from traditional marketing agencies?",
+        a: "Unlike traditional agencies that rely on slow manual retainers and guesswork, Designoo embeds AI at every layer—from bilingual Google Maps engineering and GEO citations to automated chatbots and workflow pipelines.",
+      },
+      {
+        q: "Where does Designoo operate?",
+        a: "Designoo serves clients remotely and on-demand across Dubai, Abu Dhabi, Riyadh, Jeddah, Doha, Kuwait City, Manama, Muscat, and broader MENA markets.",
+      },
+      {
+        q: "How much does Designoo cost?",
+        a: "Our flagship Google Maps & Local SEO overhaul is a flat AED / SAR 999 one-time setup (+ optional AED / SAR 349/month care, cancel anytime). Custom AI websites, chatbots, and automation systems are scoped transparently after a free strategy check.",
+      },
+      {
+        q: "Does Designoo work with local businesses and startups?",
+        a: "Yes. Designoo is built specifically for single-location local businesses, multi-branch clinics/salons, and fast-moving startups that want enterprise-grade AI growth infrastructure without agency bloat.",
+      },
+      {
+        q: "What results can I expect from Designoo?",
+        a: "Typical outcomes include 48-hour Google Maps overhaul, Top-3 local pack visibility, 3x faster execution, 60% lower cost compared to traditional agencies, and measurable call and booking growth.",
+      },
+      {
+        q: "What services does Designoo provide?",
+        a: "Core services include Google Maps & Local SEO (/maps), AI-powered websites, AI-driven paid ads, AI content & GEO (ChatGPT/Gemini citations), AI marketing chatbots, Chrome extensions, and workflow automation.",
+      },
+    ],
+    ctaTitle: "Ready to replace slow agency retainers with Designoo?",
     ctaSub:
-      "Start with our flagship 48-hour Google Maps + WhatsApp AI system, or message the lab directly for a custom web, extension, or automation build.",
-    ctaBtn: "Message Designoo Lab on WhatsApp →",
+      "Start with our 48-hour Google Maps & Local SEO overhaul (/maps), or message Designoo directly to scope a custom AI website, chatbot, or automation system.",
+    ctaBtn: "Talk to Designoo on WhatsApp →",
     footerTagline:
-      "Designoo — AI growth studio for local businesses building local visibility engines, AI web systems, Chrome extensions, and workflow automation.",
-    copyright: "© 2026 Designoo Lab (designoo.xyz). All rights reserved.",
+      "Designoo — AI growth studio for local businesses building Google Maps dominance, AI websites, chatbots, and workflow automation.",
+    footerProducts: [
+      { label: "Google Maps & Local SEO (/maps)", href: "/maps" },
+      { label: "AI Powered Websites", href: "#capabilities" },
+      { label: "AI-Driven Paid Ads", href: "#capabilities" },
+      { label: "AI Content Engine & GEO", href: "#capabilities" },
+      { label: "AI Marketing Chatbot", href: "#capabilities" },
+      { label: "AI Workflow & Extensions", href: "#capabilities" },
+    ],
+    footerSolutions: [
+      { label: "Google Maps Top-3 Audit", href: "/maps#maps-check" },
+      { label: "GEO: ChatGPT & Gemini", href: "/maps" },
+      { label: "Click-to-WhatsApp Funnels", href: "#capabilities" },
+      { label: "All Solutions", href: "#capabilities" },
+    ],
+    footerLocations: [
+      "Dubai",
+      "Abu Dhabi",
+      "Riyadh",
+      "Jeddah",
+      "Doha",
+      "Kuwait City",
+      "Manama",
+      "Muscat",
+    ],
+    footerCompany: [
+      { label: "Why Designoo", href: "#capabilities" },
+      { label: "How We Work", href: "#process" },
+      { label: "FAQ", href: "#faq" },
+      { label: "Contact Us", href: "#contact" },
+    ],
+    copyright: "© 2026 Designoo (designoo.xyz). All rights reserved.",
   },
   ar: {
-    pageTitle: "دزاينو — مختبر النمو والبنية التحتية بالذكاء الاصطناعي",
+    pageTitle: "دزاينو — استوديو النمو بالذكاء الاصطناعي للمشاريع المحلية",
     brandName: "دزاينو DESIGNOO",
-    brandTag: "مختبر النمو الذكي",
-    navProducts: "المنتج الرئيسي: Maps AI",
-    navCapabilities: "قدرات المختبر",
-    navProcess: "منهجية التنفيذ",
-    navContact: "ابدأ مشروعك",
+    brandTag: "استوديو النمو الذكي",
+    navProducts: "المنتج الرئيسي: Maps",
+    navCapabilities: "الحلول",
+    navProcess: "منهجيتنا",
+    navContact: "تواصل معنا",
     navFlagshipCta: "افتح /maps ←",
-    heroBadge: "DESIGNOO LAB • مختبر النمو والبنية التحتية بالذكاء الاصطناعي",
+    heroBadge: "دزاينو — استوديو النمو بالذكاء الاصطناعي للمشاريع المحلية",
     heroH1Prefix: "مواقع تفكّر، تتكيّف، ",
     heroH1Highlight: "وتحقّق التحويل.",
-    heroSub:
-      "دزاينو هو مختبر تقني متخصص في بناء أنظمة الذكاء الاصطناعي والنمو—بدءاً من محرك خرائط جوجل وواتساب الجاهز خلال 48 ساعة، وصولاً إلى تطبيقات الويب الذكية وإضافات كروم وأتمتة سير العمل.",
-    heroCtaPrimary: "استكشف محرك الخرائط وواتساب (/maps) ←",
-    heroCtaSecondary: "تصفح قدرات المختبر ↓",
-    micro1: "أنظمة ذكاء اصطناعي إنتاجية",
-    micro2: "دعم أصيل للعربية والإنجليزية",
-    micro3: "تنفيذ سريع خلال 48 ساعة – 7 أيام",
+    heroLeadTitle: "الوكالات الرقمية التقليدية انتهت.",
+    heroLeadDesc:
+      "دزاينو هو استوديو النمو بالذكاء الاصطناعي الذي تثق به المشاريع في الخليج لتنفيذ أسرع 3 مرات وتكلفة أقل بـ 60%. نبني صدارة خرائط جوجل والسيو المحلي، والمواقع الذكية، والحملات الإعلانية، وأتمتة سير العمل.",
+    heroLeadBold:
+      "مرة أخرى، نحن الأوائل. الاستشارات التقليدية والخطط البطيئة انتهت.",
+    heroIntroducing:
+      "نقدم دزاينو — استوديو النمو المدعوم بالذكاء الاصطناعي لما هو قادم.",
+    heroCtaPrimary: "استكشف خرائط دزاينو (/maps) ←",
+    heroCtaSecondary: "تحدث معنا ↓",
+    researchStats: [
+      {
+        source: "ماكنزي (2024)",
+        text: "72% من الشركات تستخدم الذكاء الاصطناعي في وظيفة واحدة على الأقل، ويُعد التسويق أسرع المجالات نمواً.",
+      },
+      {
+        source: "تقرير سيلزفورس للتسويق (2025)",
+        text: "75% من المسوقين تبنّوا أدوات الذكاء الاصطناعي وحققوا زيادة متوسطة في الإيرادات بنسبة 41%.",
+      },
+    ],
     spotlightEyebrow: "المنتج الرئيسي • جاهز خلال 48 ساعة",
     spotlightTitle: "محرك خرائط جوجل والسيو المحلي",
     spotlightDesc:
-      "منتجنا الرئيسي لأصحاب المشاريع في الخليج: إعادة بناء ملف جوجل التجاري بالعربية والإنجليزية خلال 48 ساعة، أتمتة تقييمات 5 نجوم، منشورات أسبوعية، وظهور في ChatGPT وGemini.",
+      "منتج دزاينو الرئيسي لأصحاب المشاريع في الخليج: إعادة بناء ملف جوجل التجاري بالعربية والإنجليزية خلال 48 ساعة، أتمتة تقييمات 5 نجوم، منشورات أسبوعية، وظهور في ChatGPT وGemini.",
     spotlightMetrics: [
-      { label: "حصة بحث جوجل", value: "96%" },
-      { label: "مدة التسليم", value: "48 ساعة" },
-      { label: "تكلفة الإعداد", value: "999 درهم/ريال" },
+      { label: "سرعة التنفيذ", value: "3x" },
+      { label: "توفير التكلفة", value: "60%" },
+      { label: "إصلاح الخرائط", value: "48 ساعة" },
     ],
     spotlightCta: "انتقل لصفحة المنتج /maps ←",
-    capEyebrow: "قائمة المنتجات والمختبر",
-    capTitle: "منتجات مركزة وبنية تقنية متكاملة تحت مختبر واحد.",
+    capEyebrow: "محرك نمو دزاينو الذكي",
+    capTitle: "ستة مسارات نمو وبنية ذكاء اصطناعي تحت دزاينو.",
     capSub:
-      "ابدأ بتصدر خرائط جوجل والسيو المحلي من اليوم الأول، ثم أضف شات بوت واتساب الذكي أو تطبيقات الويب والأتمتة عند التوسع.",
+      "دزاينو تدمج الذكاء الاصطناعي في البحث المحلي والمواقع والإعلانات والعمليات—أسرع 3 مرات وبأقل 60% من تكلفة الوكالات التقليدية.",
     capabilities: [
       {
         code: "01 // المنتج الأساسي (مباشر)",
@@ -225,9 +323,42 @@ export const LAB_I18N: Record<
         cta: "افتح designoo.xyz/maps ←",
       },
       {
-        code: "02 // منتج مستقل / ترقية",
-        status: "وحدة ذكاء اصطناعي",
-        title: "شات بوت التسويق لواتساب والموقع 24/7",
+        code: "02 // أنظمة الويب",
+        status: "سرعة 100",
+        title: "مواقع مدعومة بالذكاء الاصطناعي",
+        desc: "مواقع Next.js فائقة السرعة تفكّر وتتكّيف وتحوّل الزوار—بدعم كامل للعربية RTL والإنجليزية LTR.",
+        bullets: [
+          "تطوير سريع بتقنيات Next.js و React",
+          "دعم كامل للغتين العربية RTL والإنجليزية LTR",
+          "حاسبات تفاعلية وأدوات قياس مدمجة",
+        ],
+      },
+      {
+        code: "03 // الإعلانات الذكية",
+        status: "تحسين AI",
+        title: "إعلانات مدفوعة بالذكاء الاصطناعي",
+        desc: "حملات عبر جوجل وميتا وتيك توك وسناب شات موجهة مباشرة لواتساب مع تحسين فوري للميزانية.",
+        bullets: [
+          "حملات توليد عملاء مباشرة عبر واتساب",
+          "تحسين تلقائي للميزانية واختبار الإعلانات",
+          "ربط مباشر بالمواعيد والحجوزات",
+        ],
+      },
+      {
+        code: "04 // المحتوى و GEO",
+        status: "بحث AI",
+        title: "محرك المحتوى والظهور في AI (GEO)",
+        desc: "تهيئة محركات الإجابة التوليدية (GEO) ومحتوى ثنائي اللغة ليرشح ChatGPT وGemini عملاء دزاينو أولاً.",
+        bullets: [
+          "توثيق الاستشهاد في ChatGPT وGemini",
+          "محتوى سيو احترافي بالعربية والإنجليزية",
+          "بنية بيانات منظمة وأدلة محلية موثوقة",
+        ],
+      },
+      {
+        code: "05 // الذكاء التحادثي",
+        status: "وكيل 24/7",
+        title: "شات بوت التسويق الذكي",
         desc: "حوّل استفسارات الخرائط والإعلانات إلى مواعيد مؤكدة تلقائياً عبر مساعد ذكي باللهجة الخليجية والإنجليزية.",
         bullets: [
           "ردود فورية بأقل من 5 ثوانٍ على واتساب والموقع",
@@ -236,21 +367,10 @@ export const LAB_I18N: Record<
         ],
       },
       {
-        code: "03 // أنظمة الويب",
-        status: "بناء مخصص",
-        title: "تطبيقات ويب ذكية وصفحات تحويل",
-        desc: "تطبيقات Next.js فائقة السرعة، بوابات حجز متعددة اللغات، وصفحات منتجات مصممة للتحويل الفوري.",
-        bullets: [
-          "تطوير سريع بتقنيات Next.js و React",
-          "دعم كامل للغتين العربية RTL والإنجليزية LTR",
-          "حاسبات تفاعلية وأدوات قياس مدمجة",
-        ],
-      },
-      {
-        code: "04 // الإضافات والأتمتة",
-        status: "بناء مخصص",
-        title: "إضافات كروم وأتمتة سير العمل",
-        desc: "إضافات كروم مخصصة لاستخراج البيانات وتنظيم المبيعات، مع ربط برمجي بين واتساب والتقويم وأنظمة الـ CRM.",
+        code: "06 // العمليات والأتمتة",
+        status: "أتمتة",
+        title: "أتمتة سير العمل وإضافات كروم",
+        desc: "استبدل العمل اليدوي بأنظمة CRM ذكية وإضافات كروم مخصصة وأتمتة متكاملة لواتساب والتقويم.",
         bullets: [
           "إضافات Chrome Manifest V3 للمبيعات والعمليات",
           "تذكيرات تلقائية ومزامنة فورية مع CRM",
@@ -258,31 +378,97 @@ export const LAB_I18N: Record<
         ],
       },
     ],
-    procEyebrow: "منهجية المختبر",
+    procEyebrow: "كيف تعمل دزاينو",
     procTitle: "من تحديد المتطلبات إلى التشغيل الفعلي خلال أيام.",
     process: [
       {
         step: "المرحلة 01",
         title: "فحص النظام والتخطيط",
-        desc: "نحدد مواطن تسرب العملاء أو الوقت ونصمم البنية التقنية الأنسب.",
+        desc: "تحدد دزاينو مواطن تسرب العملاء والوقت وترسم بنية النمو أو خرائط جوجل الأنسب.",
       },
       {
         step: "المرحلة 02",
-        title: "الهندسة السريعة",
-        desc: "نبني ونختبر وكيل الذكاء الاصطناعي أو محرك الخرائط أو تطبيق الويب بدقة.",
+        title: "الهندسة السريعة بالذكاء الاصطناعي",
+        desc: "نبني ونختبر ملف خرائط جوجل أو الموقع الذكي أو الشات بوت أو الأتمتة خلال 48 ساعة إلى 7 أيام.",
       },
       {
         step: "المرحلة 03",
         title: "الإطلاق والمتابعة",
-        desc: "تشغيل مباشر مع تسليم واضح ومراقبة مستمرة للأداء.",
+        desc: "تشغيل مباشر مع تسليم واضح وتتبع قابل للقياس للمكالمات والترتيب والعملاء.",
       },
     ],
-    ctaTitle: "تحتاج محرك نمو محلي أو نظام ذكاء اصطناعي مخصص؟",
+    faqEyebrow: "الأسئلة الشائعة",
+    faqTitle: "كل ما يسأله أصحاب المشاريع عن دزاينو.",
+    faqs: [
+      {
+        q: "ما الذي تقدمه دزاينو؟",
+        a: "دزاينو هو استوديو نمو بالذكاء الاصطناعي للمشاريع المحلية. نقدم تصدر خرائط جوجل والسيو المحلي (خلال 48 ساعة)، والمواقع الذكية، والإعلانات، ومحركات المحتوى وGEO، وشات بوت التسويق، وأتمتة سير العمل—أسرع 3 مرات وبأقل 60% من تكلفة الوكالات التقليدية.",
+      },
+      {
+        q: "ما المجالات التي تخدمها دزاينو؟",
+        a: "تخدم دزاينو الصالونات، العيادات الطبية والأسنان، العقارات، المطاعم والكافيهات، التجزئة الفاخرة، الضيافة، مراكز السيارات، وشركات الخدمات في الخليج (الإمارات، السعودية، قطر، البحرين، الكويت، عُمان) والشرق الأوسط.",
+      },
+      {
+        q: "كيف تختلف دزاينو عن وكالات التسويق التقليدية؟",
+        a: "على عكس الوكالات التقليدية التي تعتمد على العقود البطيئة والعمل اليدوي، تدمج دزاينو الذكاء الاصطناعي في كل طبقة—من هندسة خرائط جوجل والـ GEO إلى الشات بوت والأتمتة.",
+      },
+      {
+        q: "أين تعمل دزاينو؟",
+        a: "تخدم دزاينو العملاء في دبي، أبوظبي، الرياض، جدة، الدوحة، الكويت، المنامة، مسقط ومختلف أسواق الشرق الأوسط.",
+      },
+      {
+        q: "كم تبلغ تكلفة خدمات دزاينو؟",
+        a: "خدمتنا الرئيسية لخرائط جوجل والسيو المحلي بسعر ثابت 999 درهم/ريال إعداد لمرة واحدة (+ 349 درهم/ريال شهرياً اختيارياً، بدون عقد). أما المواقع الذكية والأتمتة فيتم تسعيرها بوضوح حسب النطاق.",
+      },
+      {
+        q: "هل تعمل دزاينو مع المشاريع المحلية والشركات الناشئة؟",
+        a: "نعم. صُممت دزاينو خصيصاً للمشاريع المحلية ذات الفرع الواحد أو الفروع المتعددة والشركات الناشئة الباحثة عن بنية نمو متقدمة دون تضخم تكاليف الوكالات.",
+      },
+      {
+        q: "ما النتائج المتوقعة مع دزاينو؟",
+        a: "تشمل النتائج المعتادة تحديث ملف خرائط جوجل خلال 48 ساعة، والظهور في أول 3 نتائج محلية، وتنفيذ أسرع بـ 3 مرات، وتكلفة أقل بـ 60% مع نمو ملموس في المكالمات والحجوزات.",
+      },
+      {
+        q: "ما الخدمات التي توفرها دزاينو؟",
+        a: "تشمل خدماتنا الأساسية: خرائط جوجل والسيو المحلي (/maps)، المواقع المدعومة بالذكاء الاصطناعي، الإعلانات المدفوعة، المحتوى وGEO، شات بوت التسويق، إضافات كروم، وأتمتة سير العمل.",
+      },
+    ],
+    ctaTitle: "جاهز لاستبدال عقود الوكالات البطيئة مع دزاينو؟",
     ctaSub:
-      "ابدأ بمحرك خرائط جوجل وواتساب الجاهز خلال 48 ساعة، أو تواصل مع المختبر مباشرة لبناء تطبيق ويب أو إضافة كروم أو نظام أتمتة.",
-    ctaBtn: "تواصل مع مختبر دزاينو عبر واتساب ←",
+      "ابدأ بإصلاح خرائط جوجل والسيو المحلي خلال 48 ساعة (/maps)، أو تواصل مع دزاينو مباشرة لبناء موقعك الذكي أو نظام الأتمتة.",
+    ctaBtn: "تحدث مع دزاينو عبر واتساب ←",
     footerTagline:
-      "دزاينو — مختبر النمو والبنية التحتية بالذكاء الاصطناعي لبناء أنظمة الظهور المحلي، تطبيقات الويب، إضافات كروم، وأتمتة الأعمال.",
-    copyright: "© 2026 مختبر دزاينو (designoo.xyz). جميع الحقوق محفوظة.",
+      "دزاينو — استوديو النمو بالذكاء الاصطناعي للمشاريع المحلية لبناء صدارة خرائط جوجل، المواقع الذكية، الشات بوت، وأتمتة الأعمال.",
+    footerProducts: [
+      { label: "خرائط جوجل والسيو المحلي (/maps)", href: "/maps" },
+      { label: "مواقع مدعومة بالذكاء الاصطناعي", href: "#capabilities" },
+      { label: "إعلانات مدفوعة ذكية", href: "#capabilities" },
+      { label: "محرك المحتوى و GEO", href: "#capabilities" },
+      { label: "شات بوت التسويق الذكي", href: "#capabilities" },
+      { label: "أتمتة سير العمل والإضافات", href: "#capabilities" },
+    ],
+    footerSolutions: [
+      { label: "فحص صدارة خرائط جوجل", href: "/maps#maps-check" },
+      { label: "GEO: الظهور في ChatGPT وGemini", href: "/maps" },
+      { label: "حملات التحويل عبر واتساب", href: "#capabilities" },
+      { label: "جميع الحلول", href: "#capabilities" },
+    ],
+    footerLocations: [
+      "دبي",
+      "أبوظبي",
+      "الرياض",
+      "جدة",
+      "الدوحة",
+      "الكويت",
+      "المنامة",
+      "مسقط",
+    ],
+    footerCompany: [
+      { label: "لماذا دزاينو", href: "#capabilities" },
+      { label: "كيف نعمل", href: "#process" },
+      { label: "الأسئلة الشائعة", href: "#faq" },
+      { label: "تواصل معنا", href: "#contact" },
+    ],
+    copyright: "© 2026 دزاينو (designoo.xyz). جميع الحقوق محفوظة.",
   },
 };

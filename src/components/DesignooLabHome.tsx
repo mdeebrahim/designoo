@@ -22,6 +22,7 @@ export function DesignooLabHome() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const glowRef = useRef<HTMLDivElement>(null);
 
   const t = LAB_I18N[lang];
@@ -71,8 +72,8 @@ export function DesignooLabHome() {
 
   const labWaUrl = buildWhatsAppUrl(
     lang === "ar"
-      ? "مرحباً مختبر دزاينو 👋 أرغب في مناقشة بناء نظام نمو / ذكاء اصطناعي لمشروعي."
-      : "Hi Designoo Lab 👋 I'd like to discuss building an AI growth or automation system."
+      ? "مرحباً دزاينو 👋 أرغب في مناقشة بناء نظام نمو / ذكاء اصطناعي لمشروعي."
+      : "Hi Designoo 👋 I'd like to discuss building an AI growth or Google Maps system."
   );
 
   const capIcons = [
@@ -103,7 +104,7 @@ export function DesignooLabHome() {
             </Link>
 
             <nav className="nav-links" aria-label="Lab navigation">
-              <a href="#capabilities">{lang === "ar" ? "لماذا دزاينو" : "Why Designoo"}</a>
+              <a href="#why-designoo">{lang === "ar" ? "لماذا دزاينو" : "Why Designoo"}</a>
               <a href="#capabilities">{lang === "ar" ? "الحلول" : "Solutions"}</a>
               <button
                 type="button"
@@ -267,6 +268,9 @@ export function DesignooLabHome() {
           <a href="#process" onClick={() => setMenuOpen(false)}>
             {t.navProcess}
           </a>
+          <a href="#faq" onClick={() => setMenuOpen(false)}>
+            FAQ
+          </a>
           <a href="#contact" onClick={() => setMenuOpen(false)}>
             {t.navContact}
           </a>
@@ -274,7 +278,7 @@ export function DesignooLabHome() {
       </header>
 
       <main>
-        {/* Lab Hero + Flagship Product Spotlight */}
+        {/* Hero + Flagship Spotlight */}
         <section className="hero">
           <div className="container hero-grid">
             <div>
@@ -294,7 +298,7 @@ export function DesignooLabHome() {
                 <Link href="/maps" className="btn btn-primary">
                   {t.heroCtaPrimary}
                 </Link>
-                <a href="#capabilities" className="btn btn-ghost">
+                <a href="#contact" className="btn btn-ghost">
                   {t.heroCtaSecondary}
                 </a>
               </div>
@@ -365,7 +369,54 @@ export function DesignooLabHome() {
           </div>
         </section>
 
-        {/* Lab Capabilities 2x2 Bento */}
+        {/* Why Designoo + Research Proof (Hovi Manifesto Section) */}
+        <section className="section" id="why-designoo" style={{ paddingTop: "32px" }}>
+          <div className="container">
+            <div className="glass-card reveal" style={{ padding: "36px" }}>
+              <span className="section-eyebrow">{t.heroIntroducing}</span>
+              <h2 className="section-title" style={{ marginBottom: "14px" }}>
+                {t.heroLeadTitle}
+              </h2>
+              <p className="section-subtitle" style={{ maxWidth: "820px", marginBottom: "16px" }}>
+                {t.heroLeadDesc}
+              </p>
+              <p style={{ fontWeight: 700, fontSize: "1.05rem", color: "var(--text-primary)", marginBottom: "28px" }}>
+                {t.heroLeadBold}
+              </p>
+
+              <div className="split-grid" style={{ marginTop: 0 }}>
+                {t.researchStats.map((stat) => (
+                  <div
+                    key={stat.source}
+                    style={{
+                      padding: "20px",
+                      borderRadius: "14px",
+                      background: "#f8f7f3",
+                      border: "1px solid var(--border-subtle)",
+                    }}
+                  >
+                    <div
+                      className="mono"
+                      style={{
+                        fontSize: "0.75rem",
+                        fontWeight: 700,
+                        color: "var(--accent-emerald)",
+                        marginBottom: "8px",
+                      }}
+                    >
+                      {stat.source}
+                    </div>
+                    <p style={{ fontSize: "0.94rem", color: "var(--text-secondary)", lineHeight: 1.6 }}>
+                      {stat.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6-Track AI Growth Engine */}
         <section className="section" id="capabilities">
           <div className="container">
             <span className="section-eyebrow">{t.capEyebrow}</span>
@@ -414,7 +465,7 @@ export function DesignooLabHome() {
           </div>
         </section>
 
-        {/* Lab Execution Process */}
+        {/* Execution Process */}
         <section className="section" id="process">
           <div className="container">
             <span className="section-eyebrow">{t.procEyebrow}</span>
@@ -432,7 +483,38 @@ export function DesignooLabHome() {
           </div>
         </section>
 
-        {/* Lab Contact CTA */}
+        {/* Frequently Asked Questions */}
+        <section className="section" id="faq">
+          <div className="container">
+            <span className="section-eyebrow">{t.faqEyebrow}</span>
+            <h2 className="section-title">{t.faqTitle}</h2>
+
+            <div className="faq-list">
+              {t.faqs.map((faq, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={faq.q}
+                    className={`faq-item ${isOpen ? "open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="faq-q"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    >
+                      <span>{faq.q}</span>
+                      <span className="faq-icon">+</span>
+                    </button>
+                    <div className="faq-a">{faq.a}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Strategy CTA */}
         <section className="section" id="contact">
           <div className="container">
             <div className="glass-card offer-featured reveal" style={{ padding: "40px" }}>
@@ -462,9 +544,10 @@ export function DesignooLabHome() {
         </section>
       </main>
 
+      {/* Multi-Column Hovi-Style Footer Branded Designoo */}
       <footer>
         <div className="container">
-          <div className="footer-grid">
+          <div className="lab-footer-grid">
             <div>
               <Link href="/" className="brand" style={{ marginBottom: "14px" }}>
                 <BrandMark />
@@ -477,45 +560,59 @@ export function DesignooLabHome() {
                 style={{
                   color: "var(--text-secondary)",
                   fontSize: "0.88rem",
-                  maxWidth: "380px",
+                  maxWidth: "340px",
+                  marginBottom: "14px",
                 }}
               >
                 {t.footerTagline}
               </p>
+              <a
+                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                style={{ fontSize: "0.84rem", fontWeight: 600, color: "var(--text-primary)", textDecoration: "none" }}
+              >
+                {SITE_CONFIG.contactEmail}
+              </a>
             </div>
 
             <div>
-              <div className="footer-title">{t.navCapabilities}</div>
+              <div className="footer-title">{lang === "ar" ? "المنتجات" : "Products"}</div>
               <ul className="footer-links">
-                <li>
-                  <Link href="/maps">Maps + WhatsApp AI (/maps)</Link>
-                </li>
-                <li>
-                  <a href="#capabilities">AI Web Systems</a>
-                </li>
-                <li>
-                  <a href="#capabilities">Chrome Extensions</a>
-                </li>
-                <li>
-                  <a href="#capabilities">Workflow Automation</a>
-                </li>
+                {t.footerProducts.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
               </ul>
             </div>
 
             <div>
-              <div className="footer-title">{t.navContact}</div>
+              <div className="footer-title">{lang === "ar" ? "الحلول" : "Solutions"}</div>
               <ul className="footer-links">
-                <li>
-                  <a href={labWaUrl} target="_blank" rel="noopener noreferrer">
-                    WhatsApp Lab Desk →
-                  </a>
-                </li>
-                <li>
-                  <a href={`mailto:${SITE_CONFIG.contactEmail}`}>
-                    {SITE_CONFIG.contactEmail}
-                  </a>
-                </li>
-                <li>{SITE_CONFIG.brandDomain}</li>
+                {t.footerSolutions.map((item) => (
+                  <li key={item.label}>
+                    <Link href={item.href}>{item.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="footer-title">{lang === "ar" ? "المدن" : "Locations"}</div>
+              <ul className="footer-links">
+                {t.footerLocations.map((loc) => (
+                  <li key={loc}>{loc}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <div className="footer-title">{lang === "ar" ? "الشركة" : "Company"}</div>
+              <ul className="footer-links">
+                {t.footerCompany.map((item) => (
+                  <li key={item.label}>
+                    <a href={item.href}>{item.label}</a>
+                  </li>
+                ))}
               </ul>
             </div>
           </div>
@@ -523,7 +620,7 @@ export function DesignooLabHome() {
           <div className="footer-bottom">
             <span>{t.copyright}</span>
             <span className="mono" style={{ color: "var(--accent-emerald)" }}>
-              DESIGNOO LAB • SYSTEMS ONLINE
+              DESIGNOO • AI GROWTH STUDIO
             </span>
           </div>
         </div>
