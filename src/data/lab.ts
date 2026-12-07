@@ -48,7 +48,7 @@ export const LAB_I18N: Record<
   }
 > = {
   en: {
-    pageTitle: "Designoo — AI Growth & Infrastructure Lab",
+    pageTitle: "Designoo — AI growth studio for local businesses",
     brandName: "DESIGNOO",
     brandTag: "AI GROWTH LAB",
     navProducts: "Flagship: Maps AI",
