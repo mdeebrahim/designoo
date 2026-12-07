@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Bot,
-  Check,
   Chrome,
   Globe,
   MapPin,
@@ -168,12 +167,10 @@ export function DesignooLabHome() {
                 </span>
               </div>
 
-              <h1 className="editorial-h1" style={{ fontSize: "clamp(2.15rem, 4.2vw, 3.45rem)", marginBottom: "20px" }}>
+              <h1 className="editorial-h1" style={{ fontSize: "clamp(2.35rem, 4.8vw, 3.9rem)", marginBottom: "28px" }}>
                 {t.heroH1Prefix}
                 <span className="gradient-text">{t.heroH1Highlight}</span>
               </h1>
-
-              <p className="hero-sub">{t.heroSub}</p>
 
               <div className="hero-ctas">
                 <Link href="/maps" className="btn btn-primary">
@@ -182,21 +179,6 @@ export function DesignooLabHome() {
                 <a href="#capabilities" className="btn btn-ghost">
                   {t.heroCtaSecondary}
                 </a>
-              </div>
-
-              <div className="hero-micro">
-                <span>
-                  <Check size={16} />
-                  <span>{t.micro1}</span>
-                </span>
-                <span>
-                  <Check size={16} />
-                  <span>{t.micro2}</span>
-                </span>
-                <span>
-                  <Check size={16} />
-                  <span>{t.micro3}</span>
-                </span>
               </div>
             </div>
 

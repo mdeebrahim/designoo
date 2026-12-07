@@ -57,8 +57,8 @@ export const LAB_I18N: Record<
     navContact: "Start a Build",
     navFlagshipCta: "Open /maps →",
     heroBadge: "DESIGNOO LAB • AI GROWTH & INFRASTRUCTURE",
-    heroH1Prefix: "We Build Autonomous Growth Systems, ",
-    heroH1Highlight: "AI Agents & Local Revenue Infrastructure.",
+    heroH1Prefix: "Websites That Think, ",
+    heroH1Highlight: "Adapt, and Convert.",
     heroSub:
       "Designoo is an AI Growth & Infrastructure Lab building production systems that capture demand, automate customer conversations, and scale operations—from 48-hour Google Maps + WhatsApp AI engines to custom web apps and browser automation.",
     heroCtaPrimary: "Explore Maps + WhatsApp AI (/maps) →",
@@ -165,8 +165,8 @@ export const LAB_I18N: Record<
     navContact: "ابدأ مشروعك",
     navFlagshipCta: "افتح /maps ←",
     heroBadge: "DESIGNOO LAB • مختبر النمو والبنية التحتية بالذكاء الاصطناعي",
-    heroH1Prefix: "نبني أنظمة نمو ذاتية، ",
-    heroH1Highlight: "وكلاء ذكاء اصطناعي وبنية تحويل محلية.",
+    heroH1Prefix: "مواقع تفكّر، تتكيّف، ",
+    heroH1Highlight: "وتحقّق التحويل.",
     heroSub:
       "دزاينو هو مختبر تقني متخصص في بناء أنظمة الذكاء الاصطناعي والنمو—بدءاً من محرك خرائط جوجل وواتساب الجاهز خلال 48 ساعة، وصولاً إلى تطبيقات الويب الذكية وإضافات كروم وأتمتة سير العمل.",
     heroCtaPrimary: "استكشف محرك الخرائط وواتساب (/maps) ←",
