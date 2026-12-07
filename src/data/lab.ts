@@ -69,17 +69,17 @@ export const LAB_I18N: Record<
     spotlightEyebrow: "FLAGSHIP PRODUCT • LIVE IN 48 HOURS",
     spotlightTitle: "Google Maps & Local SEO Engine",
     spotlightDesc:
-      "Our flagship front-end product for Gulf & MENA local businesses. 48-hour Arabic + English Google Business Profile overhaul, automated 5-star review velocity, weekly Maps posts, and ChatGPT/Gemini local indexing.",
+      "Designoo's flagship front-end product for Gulf & MENA local businesses. 48-hour Arabic + English Google Business Profile overhaul, automated 5-star review velocity, weekly Maps posts, and ChatGPT/Gemini local indexing.",
     spotlightMetrics: [
-      { label: "GCC Search Share", value: "96%" },
-      { label: "Overhaul Time", value: "48 Hours" },
-      { label: "Setup Price", value: "AED/SAR 999" },
+      { label: "Faster Delivery", value: "3x" },
+      { label: "Lower Cost", value: "60%" },
+      { label: "Maps Overhaul", value: "48h" },
     ],
     spotlightCta: "Launch /maps Product Page →",
-    capEyebrow: "PRODUCT & LAB MENU",
-    capTitle: "Focused products and custom infrastructure under one lab.",
+    capEyebrow: "THE DESIGNOO AI GROWTH ENGINE",
+    capTitle: "Six AI-native growth & infrastructure tracks under Designoo.",
     capSub:
-      "Start with Google Maps & Local SEO Dominance on Day 1, then layer on our AI Marketing Chatbot, custom web apps, or workflow automation.",
+      "Designoo embeds AI directly into local search, websites, paid ads, and operations—3x faster and 60% lower cost than traditional retainers.",
     capabilities: [
       {
         code: "01 // CORE OFFER (LIVE)",
@@ -95,9 +95,42 @@ export const LAB_I18N: Record<
         cta: "Open designoo.xyz/maps →",
       },
       {
-        code: "02 // STANDALONE / UPSELL",
-        status: "AI MODULE",
-        title: "24/7 WhatsApp & Web AI Chatbot",
+        code: "02 // WEB SYSTEMS",
+        status: "100 VITALS",
+        title: "AI-Powered Websites",
+        desc: "Lightning-fast Next.js websites that think, adapt, and convert—built with bilingual RTL/LTR parity and guaranteed top-tier Core Web Vitals.",
+        bullets: [
+          "Sub-second Next.js & React App Router builds",
+          "Native RTL Arabic + LTR English parity",
+          "Built-in interactive calculators & lead telemetry",
+        ],
+      },
+      {
+        code: "03 // PAID MEDIA",
+        status: "AI OPTIMIZED",
+        title: "AI-Driven Paid Ads",
+        desc: "Cross-platform Google, Meta, TikTok, and Snapchat campaigns backed by real-time bidding and click-to-WhatsApp conversion funnels.",
+        bullets: [
+          "Click-to-WhatsApp local lead generation",
+          "Automated budget allocation & creative testing",
+          "Direct attribution to booked appointments",
+        ],
+      },
+      {
+        code: "04 // CONTENT & GEO",
+        status: "AI SEARCH",
+        title: "AI Content Engine & GEO",
+        desc: "Generative Engine Optimization (GEO) and local authority content so ChatGPT, Gemini, and Google AI Overviews cite Designoo clients first.",
+        bullets: [
+          "ChatGPT & Gemini local citation engineering",
+          "Bilingual Arabic + English SEO content",
+          "Structured schema & local directory authority",
+        ],
+      },
+      {
+        code: "05 // CONVERSATIONAL AI",
+        status: "24/7 AGENT",
+        title: "AI Marketing Chatbots",
         desc: "Turn incoming Maps & ad inquiries into booked appointments automatically with a bilingual Khaleeji Arabic + English AI sales assistant.",
         bullets: [
           "Instant <5s replies on WhatsApp & Web 24/7",
@@ -106,21 +139,10 @@ export const LAB_I18N: Record<
         ],
       },
       {
-        code: "03 // WEB SYSTEMS",
-        status: "CUSTOM BUILD",
-        title: "AI-Native Web Apps & Conversion Funnels",
-        desc: "Ultra-fast Next.js web applications, multilingual booking portals, and high-converting product pages built for speed and clarity.",
-        bullets: [
-          "Sub-second Next.js & React App Router builds",
-          "Native RTL Arabic + LTR English parity",
-          "Built-in interactive calculators & lead telemetry",
-        ],
-      },
-      {
-        code: "04 // EXTENSIONS & OPS",
-        status: "CUSTOM BUILD",
-        title: "Chrome Extensions & Workflow Automation",
-        desc: "Purpose-built Manifest V3 Chrome extensions, lead-enrichment tools, and API pipelines connecting WhatsApp, CRMs, and calendars.",
+        code: "06 // OPERATIONS",
+        status: "AUTOMATION",
+        title: "AI Workflow & Chrome Extensions",
+        desc: "Replace manual processes with intelligent CRM pipelines, Manifest V3 Chrome extensions, and automated WhatsApp/calendar workflows.",
         bullets: [
           "Custom Chrome extensions for local prospecting & ops",
           "Automated reminders, follow-ups & CRM sync",

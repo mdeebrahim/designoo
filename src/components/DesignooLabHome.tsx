@@ -78,6 +78,8 @@ export function DesignooLabHome() {
   const capIcons = [
     <MapPin key="map" size={20} />,
     <Globe key="web" size={20} />,
+    <ArrowUpRight key="ads" size={20} />,
+    <Bot key="geo" size={20} />,
     <Chrome key="ext" size={20} />,
     <Workflow key="flow" size={20} />,
   ];
