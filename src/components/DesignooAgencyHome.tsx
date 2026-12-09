@@ -152,10 +152,11 @@ export function DesignooAgencyHome() {
       <header className="gancymo-nav">
         <div className="gancymo-container gancymo-nav-inner">
           <a href="#top" className="gancymo-logo gancymo-display">
-            <span className="gancymo-logo-badge" aria-hidden="true">
-              <Sparkles size={17} />
-            </span>
-            <span>Designoo.</span>
+            <img
+              src="/designoo-logo.png"
+              alt="Designoo"
+              style={{ height: "42px", width: "auto", display: "block" }}
+            />
           </a>
 
           <nav className="gancymo-nav-links" aria-label="Main navigation">
