@@ -155,7 +155,7 @@ export function DesignooAgencyHome() {
             <img
               src="/designoo-logo.png"
               alt="Designoo"
-              style={{ height: "42px", width: "auto", display: "block" }}
+              style={{ height: "64px", width: "auto", display: "block", margin: "-8px 0" }}
             />
           </a>
 
