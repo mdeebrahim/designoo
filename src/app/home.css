@@ -578,3 +578,106 @@
     width: 260px;
   }
 }
+
+/* Mobile Drawer, Sticky Bar & Small-Screen Polish */
+.gancymo-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.gancymo-mobile-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px 22px;
+  background: var(--cream);
+  border-top: 2px solid var(--ink);
+}
+
+.gancymo-mobile-drawer a:not(.gancymo-btn-ink) {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.gancymo-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .gancymo-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .gancymo-nav-cta {
+    display: none;
+  }
+  .gancymo-h1 {
+    font-size: 2.35rem;
+    line-height: 1.04;
+  }
+  .gancymo-hero-ctas .gancymo-btn-ink,
+  .gancymo-hero-ctas .gancymo-btn-white {
+    width: 100%;
+  }
+  .gancymo-collage {
+    min-height: auto;
+    gap: 12px;
+  }
+  .gancymo-sticker {
+    position: static;
+    transform: none !important;
+  }
+  .gancymo-collage-stack {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .gancymo-mini-card {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  .gancymo-switch {
+    width: 100%;
+    border-radius: 18px;
+  }
+  .gancymo-switch-btn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .gancymo-mobile-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 253, 247, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 2px solid var(--ink);
+  }
+  .gancymo-footer {
+    padding-bottom: 92px;
+  }
+}

@@ -7,10 +7,12 @@ import {
   Check,
   Layers,
   MapPin,
+  Menu,
   Palette,
   PenTool,
   Sparkles,
   Star,
+  X,
 } from "lucide-react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 
@@ -119,6 +121,7 @@ const ONE_TIME_SERVICES = [
 ];
 
 export function DesignooAgencyHome() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [tierGroup, setTierGroup] = useState<"small" | "mid">("small");
   const [name, setName] = useState("");
   const [projectType, setProjectType] = useState(
@@ -163,12 +166,47 @@ export function DesignooAgencyHome() {
           </nav>
 
           <div className="gancymo-nav-actions">
-            <a href="#contact" className="gancymo-btn-ink">
+            <a href="#contact" className="gancymo-btn-ink gancymo-nav-cta">
               <span>Let&apos;s Talk</span>
               <ArrowUpRight size={16} />
             </a>
+            <button
+              type="button"
+              className="gancymo-menu-btn"
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+
+        {menuOpen ? (
+          <nav className="gancymo-mobile-drawer" aria-label="Mobile navigation">
+            <a href="#about" onClick={() => setMenuOpen(false)}>
+              About
+            </a>
+            <a href="#services" onClick={() => setMenuOpen(false)}>
+              Services
+            </a>
+            <a href="#pricing" onClick={() => setMenuOpen(false)}>
+              Pricing (AED)
+            </a>
+            <Link href="/maps" onClick={() => setMenuOpen(false)}>
+              Google Maps Audit
+            </Link>
+            <a
+              href="#contact"
+              className="gancymo-btn-ink"
+              style={{ width: "100%", marginTop: "6px" }}
+              onClick={() => setMenuOpen(false)}
+            >
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight size={16} />
+            </a>
+          </nav>
+        ) : null}
       </header>
 
       <main id="top">
@@ -614,6 +652,15 @@ export function DesignooAgencyHome() {
           </span>
         </div>
       </footer>
+
+      <div className="gancymo-mobile-bar">
+        <a href="#pricing" className="gancymo-btn-white" style={{ flex: 1 }}>
+          AED Plans
+        </a>
+        <a href="#contact" className="gancymo-btn-ink" style={{ flex: 1 }}>
+          Let&apos;s Talk →
+        </a>
+      </div>
     </div>
   );
 }

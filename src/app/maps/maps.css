@@ -582,3 +582,22 @@ html[dir="rtl"] .maps-section-title {
     padding: 20px 16px;
   }
 }
+
+@media (max-width: 480px) {
+  .maps-brand {
+    font-size: 21px;
+  }
+  .maps-lang-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .maps-cta-pill {
+    padding: 8px 13px;
+    font-size: 12px;
+  }
+  .maps-btn-accent,
+  .maps-btn-outline-dark {
+    width: 100%;
+    justify-content: center;
+  }
+}
