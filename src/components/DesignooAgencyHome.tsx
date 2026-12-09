@@ -9,8 +9,8 @@ import {
   MapPin,
   Palette,
   PenTool,
-  Send,
   Sparkles,
+  Star,
 } from "lucide-react";
 import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 
@@ -19,6 +19,7 @@ const SMALL_PLANS = [
     name: "Design Only",
     badge: "Month-to-Month",
     popular: false,
+    tint: "bg-sky",
     price: "AED 499",
     period: "/ month",
     note: "Cancel anytime • First designs in 3 days",
@@ -33,6 +34,7 @@ const SMALL_PLANS = [
     name: "Maps + Design",
     badge: "Most Popular",
     popular: true,
+    tint: "bg-yellow",
     price: "AED 899",
     period: "/ month",
     note: "Launch Offer: AED 719 first month (20% off)",
@@ -47,6 +49,7 @@ const SMALL_PLANS = [
     name: "Full Growth",
     badge: "3-Month Maps Plan",
     popular: false,
+    tint: "bg-pink",
     price: "AED 1,499",
     period: "/ month",
     note: "Complete graphics + local SEO dominance",
@@ -64,6 +67,7 @@ const MID_PLANS = [
     name: "Maps + Design",
     badge: "2–3 Locations",
     popular: false,
+    tint: "bg-sky",
     price: "AED 1,499",
     period: "/ month",
     note: "Built for multi-branch salons, clinics & teams",
@@ -78,6 +82,7 @@ const MID_PLANS = [
     name: "Full Growth",
     badge: "Most Popular",
     popular: true,
+    tint: "bg-yellow",
     price: "AED 2,499",
     period: "/ month",
     note: "Full review management + strategy call",
@@ -92,6 +97,7 @@ const MID_PLANS = [
     name: "Premium",
     badge: "Priority 24h",
     popular: false,
+    tint: "bg-pink",
     price: "AED 3,499",
     period: "/ month",
     note: "Bilingual Arabic + English + priority WhatsApp",
@@ -115,7 +121,9 @@ const ONE_TIME_SERVICES = [
 export function DesignooAgencyHome() {
   const [tierGroup, setTierGroup] = useState<"small" | "mid">("small");
   const [name, setName] = useState("");
-  const [projectType, setProjectType] = useState("Maps + Design (AED 899/mo)");
+  const [projectType, setProjectType] = useState(
+    "Maps + Design — AED 899/mo (AED 719 1st mo)"
+  );
   const [brief, setBrief] = useState("");
 
   const activePlans = tierGroup === "small" ? SMALL_PLANS : MID_PLANS;
@@ -129,312 +137,321 @@ export function DesignooAgencyHome() {
     e.preventDefault();
     const msg = `Hi Designoo! I'd like to start a Graphics + Local SEO project.\n\n• Name / Business: ${
       name.trim() || "New Client"
-    }\n• Plan / Service: ${projectType}\n• Details: ${brief.trim() || "Looking to get started."}`;
+    }\n• Plan / Service: ${projectType}\n• Details: ${
+      brief.trim() || "Looking to get started."
+    }`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="agency-root">
+    <div className="gancymo-root">
       {/* NAVBAR */}
-      <header className="agency-nav">
-        <div className="agency-container agency-nav-inner">
-          <a href="#top" className="agency-logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M12 2V22M3.34 7L20.66 17M20.66 7L3.34 17"
-                stroke="#FFFFFF"
-                strokeWidth="2.8"
-                strokeLinecap="round"
-              />
-            </svg>
-            <span>Designoo</span>
+      <header className="gancymo-nav">
+        <div className="gancymo-container gancymo-nav-inner">
+          <a href="#top" className="gancymo-logo gancymo-display">
+            <span className="gancymo-logo-badge" aria-hidden="true">
+              <Sparkles size={17} />
+            </span>
+            <span>Designoo.</span>
           </a>
 
-          <nav className="agency-nav-pill" aria-label="Main navigation">
-            <a href="#top" className="active">
-              Home
-            </a>
+          <nav className="gancymo-nav-links" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#services">Services</a>
             <a href="#pricing">Pricing</a>
+            <Link href="/maps">Maps Audit</Link>
           </nav>
 
-          <div className="agency-nav-right">
-            <Link href="/maps" className="agency-nav-link">
-              Maps Audit
-            </Link>
-            <a href="#contact" className="agency-contact-btn">
-              Contact
+          <div className="gancymo-nav-actions">
+            <a href="#contact" className="gancymo-btn-ink">
+              <span>Let&apos;s Talk</span>
+              <ArrowUpRight size={16} />
             </a>
           </div>
         </div>
       </header>
 
       <main id="top">
-        {/* HERO + 5-CARD FANNED SHOWCASE */}
-        <section className="agency-hero">
-          <div className="agency-container" style={{ position: "relative" }}>
-            <div className="cursor-tag left" aria-hidden="true">
-              <span>Brand &amp; Posts</span>
-              <Send size={12} style={{ transform: "rotate(-15deg)" }} />
-            </div>
-            <div className="cursor-tag right" aria-hidden="true">
-              <Send size={12} style={{ transform: "rotate(-105deg)" }} />
-              <span>Local SEO</span>
-            </div>
-
-            <div className="agency-eyebrow">
-              <span className="agency-eyebrow-icon">✦</span>
-              <span>UAE Graphic Design &amp; Google Maps Local SEO</span>
-            </div>
-
-            <h1 className="agency-h1">
-              Build Your Identity
-              <br />
-              <span className="agency-h1-line2">
-                <span className="agency-serif-flourish">R</span>ank on Google Maps
-              </span>
-            </h1>
-
-            <p className="agency-hero-sub">
-              Graphic design and Local SEO built for UAE businesses — social posts,
-              menus, logos, and Google Maps Top-3 optimization at local AED pricing.
-            </p>
-
-            {/* 5-Card Fanned Showcase Deck */}
-            <div className="showcase-stage">
-              <div className="deck-card deck-c1">
-                <div>
-                  <h3>Menus</h3>
-                  <p>Restaurant &amp; Offer Design</p>
-                </div>
-                <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
-                  <rect x="34" y="18" width="112" height="94" rx="16" fill="rgba(255,255,255,0.22)" />
-                  <line x1="54" y1="45" x2="126" y2="45" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" />
-                  <line x1="54" y1="68" x2="110" y2="68" stroke="rgba(255,255,255,0.7)" strokeWidth="6" strokeLinecap="round" />
-                  <line x1="54" y1="90" x2="96" y2="90" stroke="rgba(255,255,255,0.5)" strokeWidth="6" strokeLinecap="round" />
-                </svg>
+        {/* SKY-BLUE GANCYMO HERO */}
+        <section className="gancymo-hero">
+          <div className="gancymo-container gancymo-hero-grid">
+            <div>
+              <div className="gancymo-pill">
+                <Star size={13} fill="#111827" />
+                <span>UAE Graphic Design &amp; Local SEO Studio</span>
               </div>
 
-              <div className="deck-card deck-c2">
-                <div>
-                  <h3>Social</h3>
-                  <p>Instagram Posts &amp; Stories</p>
-                </div>
-                <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
-                  <rect x="28" y="22" width="124" height="86" rx="18" fill="rgba(255,255,255,0.9)" />
-                  <circle cx="46" cy="38" r="4" fill="#ef4444" />
-                  <circle cx="58" cy="38" r="4" fill="#f59e0b" />
-                  <circle cx="70" cy="38" r="4" fill="#10b981" />
-                  <circle cx="75" cy="72" r="10" stroke="#0c0c0e" strokeWidth="4" fill="none" />
-                  <circle cx="105" cy="72" r="10" stroke="#0c0c0e" strokeWidth="4" fill="none" />
-                </svg>
-              </div>
+              <h1 className="gancymo-h1 gancymo-display">
+                Make Your Brand{" "}
+                <span className="gancymo-h1-highlight">
+                  <span className="gancymo-serif">S</span>tand Out
+                </span>{" "}
+                &amp; Rank #1.
+              </h1>
 
-              <div className="deck-card deck-c3">
-                <a href="#pricing" className="deck-cta-pill">
-                  <span>View AED Plans</span>
-                  <span className="deck-cta-circle">
-                    <ArrowUpRight size={14} />
-                  </span>
+              <p className="gancymo-hero-sub">
+                Vibrant Instagram posts, menus, logos, and Google Maps Top-3 Local SEO
+                built for UAE restaurants, salons, boutiques, and clinics—delivered in 3
+                days at clear AED pricing.
+              </p>
+
+              <div className="gancymo-hero-ctas">
+                <a href="#pricing" className="gancymo-btn-ink">
+                  <span>View AED Plans →</span>
                 </a>
-                <div>
-                  <h3>Designoo</h3>
-                  <p>Graphics + Local SEO</p>
-                </div>
-                <svg viewBox="0 0 220 170" width="100%" aria-hidden="true">
-                  <path
-                    d="M45 120 C55 60, 110 50, 125 95 C140 135, 175 110, 170 65"
-                    stroke="#ffffff"
-                    strokeWidth="22"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-                  <circle cx="165" cy="52" r="16" fill="#d9ff3f" />
-                  <circle cx="95" cy="82" r="7" fill="#0c0c0e" />
-                  <circle cx="118" cy="82" r="7" fill="#0c0c0e" />
-                  <rect x="65" y="132" width="90" height="24" rx="12" fill="rgba(255,255,255,0.9)" />
-                </svg>
+                <Link href="/maps" className="gancymo-btn-white">
+                  <span>Free Google Maps Check</span>
+                </Link>
               </div>
+            </div>
 
-              <div className="deck-card deck-c4">
-                <div>
-                  <h3>Maps Top 3</h3>
-                  <p>Google Business Profile</p>
-                </div>
-                <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
-                  <path
-                    d="M90 18 C66 18 50 35 50 58 C50 86 90 118 90 118 C90 118 130 86 130 58 C130 35 114 18 90 18 Z"
-                    fill="#ffffff"
-                  />
-                  <circle cx="90" cy="56" r="15" fill="#0c0c0e" />
-                </svg>
-              </div>
+            {/* Playful Gancymo Layered Collage */}
+            <div className="gancymo-collage">
+              <span className="gancymo-sticker top">✦ First Designs in 3 Days</span>
+              <span className="gancymo-sticker bottom">★ 20% Off First Month</span>
 
-              <div className="deck-card deck-c5">
-                <div>
-                  <h3>Logos</h3>
-                  <p>Brand Refresh &amp; Identity</p>
+              <div className="gancymo-collage-stack">
+                <div className="gancymo-mini-card c-pink">
+                  <p style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase" }}>
+                    Social &amp; Offers
+                  </p>
+                  <p className="gancymo-display" style={{ fontSize: "22px", fontWeight: 900, marginTop: "6px" }}>
+                    Instagram Kits
+                  </p>
+                  <svg viewBox="0 0 180 110" width="100%" style={{ marginTop: "12px" }} aria-hidden="true">
+                    <rect x="8" y="10" width="164" height="88" rx="14" fill="#ffffff" stroke="#111827" strokeWidth="3" />
+                    <circle cx="48" cy="54" r="22" fill="#fde047" stroke="#111827" strokeWidth="3" />
+                    <line x1="84" y1="42" x2="150" y2="42" stroke="#111827" strokeWidth="5" strokeLinecap="round" />
+                    <line x1="84" y1="62" x2="132" y2="62" stroke="#f472b6" strokeWidth="5" strokeLinecap="round" />
+                  </svg>
                 </div>
-                <svg viewBox="0 0 180 130" width="100%" aria-hidden="true">
-                  <circle cx="90" cy="68" r="36" fill="#fbbf24" />
-                  <circle cx="90" cy="68" r="20" fill="#0c0c0e" />
-                  <circle cx="90" cy="68" r="8" fill="#d9ff3f" />
-                </svg>
+
+                <div className="gancymo-mini-card c-yellow">
+                  <p style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase" }}>
+                    Local Discovery
+                  </p>
+                  <p className="gancymo-display" style={{ fontSize: "22px", fontWeight: 900, marginTop: "6px" }}>
+                    Maps Top-3
+                  </p>
+                  <svg viewBox="0 0 180 110" width="100%" style={{ marginTop: "10px" }} aria-hidden="true">
+                    <path
+                      d="M90 12 C68 12 52 28 52 48 C52 74 90 100 90 100 C90 100 128 74 128 48 C128 28 112 12 90 12 Z"
+                      fill="#8ad8ff"
+                      stroke="#111827"
+                      strokeWidth="3.5"
+                    />
+                    <circle cx="90" cy="48" r="13" fill="#ffffff" stroke="#111827" strokeWidth="3" />
+                  </svg>
+                </div>
+
+                <div className="gancymo-mini-card c-white">
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                    <span style={{ fontSize: "12px", fontWeight: 800, color: "#4b5563" }}>
+                      MOST POPULAR • UAE
+                    </span>
+                    <span
+                      style={{
+                        background: "#fde047",
+                        border: "1.5px solid #111827",
+                        borderRadius: "999px",
+                        padding: "3px 10px",
+                        fontSize: "11px",
+                        fontWeight: 800,
+                      }}
+                    >
+                      AED 719 / 1st mo
+                    </span>
+                  </div>
+                  <p className="gancymo-display" style={{ fontSize: "24px", fontWeight: 900, marginTop: "8px" }}>
+                    Maps + Design
+                  </p>
+                  <p style={{ fontSize: "13px", color: "#4b5563", marginTop: "4px" }}>
+                    8 Posts + 8 Stories + Google Maps Fix + 10 Review Replies
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
+        {/* YELLOW TICKER */}
+        <div className="gancymo-ticker" aria-hidden="true">
+          <div className="gancymo-ticker-track">
+            <span>★ Instagram Posts &amp; Stories</span>
+            <span>★ Menu &amp; Offer Design</span>
+            <span>★ Logo Refresh</span>
+            <span>★ Google Maps Top-3</span>
+            <span>★ Review Replies</span>
+            <span>★ 3-Day Turnaround</span>
+          </div>
+        </div>
+
         {/* ABOUT */}
-        <section id="about" className="agency-section">
-          <div className="agency-container">
-            <span className="agency-sec-label">
-              <Sparkles size={14} /> Why UAE Businesses Choose Designoo
-            </span>
-            <h2 className="agency-sec-title">
-              Dubai agency quality. Local AED pricing. 3-day turnaround.
+        <section id="about" className="gancymo-section">
+          <div className="gancymo-container">
+            <span className="gancymo-sec-tag">Why Designoo</span>
+            <h2 className="gancymo-sec-title gancymo-display">
+              Dubai agency craft. Local AED prices. Zero fluff.
             </h2>
-            <p className="agency-sec-sub">
+            <p className="gancymo-sec-sub">
               Send us your logo, menu or price list, 10 photos of your shop or food, and
-              your offers. We handle your Instagram graphics, menus, and Google Maps Local
-              SEO so nearby customers find and trust you first.
+              your offers. We handle your graphics and Google Maps Local SEO—delivering
+              your first designs in 3 days.
             </p>
 
-            <div className="agency-grid-3">
-              <div className="agency-card">
-                <h3 style={{ fontSize: "38px", color: "var(--volt)" }}>3 Days</h3>
-                <p>First designs delivered in 3 days after receiving your brand assets.</p>
+            <div className="gancymo-grid-3">
+              <div className="gancymo-card bg-sky">
+                <h3 className="gancymo-display" style={{ fontSize: "42px", fontWeight: 900 }}>
+                  3 Days
+                </h3>
+                <p style={{ marginTop: "8px", fontWeight: 600 }}>
+                  First designs delivered fast once you share your brand photos &amp; menu.
+                </p>
               </div>
-              <div className="agency-card">
-                <h3 style={{ fontSize: "38px", color: "var(--volt)" }}>AED 499</h3>
-                <p>Accessible local pricing starting at AED 499/mo with no hidden fees.</p>
+              <div className="gancymo-card bg-yellow">
+                <h3 className="gancymo-display" style={{ fontSize: "42px", fontWeight: 900 }}>
+                  AED 499
+                </h3>
+                <p style={{ marginTop: "8px", fontWeight: 600 }}>
+                  Monthly plans starting at AED 499 with zero hidden fees.
+                </p>
               </div>
-              <div className="agency-card">
-                <h3 style={{ fontSize: "38px", color: "var(--volt)" }}>20% Off</h3>
-                <p>Launch offer for our first 5 clients: 20% off your first month.</p>
+              <div className="gancymo-card bg-pink">
+                <h3 className="gancymo-display" style={{ fontSize: "42px", fontWeight: 900 }}>
+                  20% Off
+                </h3>
+                <p style={{ marginTop: "8px", fontWeight: 600 }}>
+                  Launch discount on Month 1 for our first 5 UAE business clients.
+                </p>
               </div>
             </div>
           </div>
         </section>
 
         {/* SERVICES */}
-        <section id="services" className="agency-section">
-          <div className="agency-container">
-            <span className="agency-sec-label">Services</span>
-            <h2 className="agency-sec-title">Graphic Design + Google Maps Local SEO.</h2>
+        <section id="services" className="gancymo-section" style={{ background: "#ffffff" }}>
+          <div className="gancymo-container">
+            <span className="gancymo-sec-tag" style={{ background: "var(--pink)" }}>
+              Services
+            </span>
+            <h2 className="gancymo-sec-title gancymo-display">
+              Graphics + Google Maps Local SEO under one roof.
+            </h2>
 
-            <div className="agency-grid-2">
-              <div className="agency-card">
-                <div className="agency-icon-box">
-                  <Palette size={20} />
+            <div className="gancymo-grid-2">
+              <div className="gancymo-card">
+                <div className="gancymo-icon-circle" style={{ background: "var(--pink)" }}>
+                  <Palette size={22} />
                 </div>
-                <h3>Instagram Posts, Stories &amp; Offer Posters</h3>
-                <p>
-                  Consistent monthly Instagram posts, stories, and promotional offer
-                  designs tailored for salons, restaurants, boutiques, and clinics—with
-                  optional Arabic versions.
+                <h3 className="gancymo-display" style={{ fontSize: "22px", fontWeight: 800 }}>
+                  Instagram Posts, Stories &amp; Offer Posters
+                </h3>
+                <p style={{ marginTop: "8px", color: "var(--muted)", lineHeight: 1.6 }}>
+                  Scroll-stopping posts, stories, and promotional flyers for salons,
+                  restaurants, boutiques, and clinics—with optional Arabic versions.
                 </p>
               </div>
 
-              <div className="agency-card">
-                <div className="agency-icon-box">
-                  <MapPin size={20} />
+              <div className="gancymo-card">
+                <div className="gancymo-icon-circle" style={{ background: "var(--sky)" }}>
+                  <MapPin size={22} />
                 </div>
-                <h3>Google Maps &amp; Local SEO Optimization</h3>
-                <p>
-                  Full Google Business Profile fix, weekly Google Maps posts, customer
+                <h3 className="gancymo-display" style={{ fontSize: "22px", fontWeight: 800 }}>
+                  Google Maps &amp; Local SEO Optimization
+                </h3>
+                <p style={{ marginTop: "8px", color: "var(--muted)", lineHeight: 1.6 }}>
+                  Complete Google Business Profile fix, weekly Google Maps posts, customer
                   review replies, competitor checks, and monthly ranking reports.
                 </p>
               </div>
 
-              <div className="agency-card">
-                <div className="agency-icon-box">
-                  <Layers size={20} />
+              <div className="gancymo-card">
+                <div className="gancymo-icon-circle" style={{ background: "var(--yellow)" }}>
+                  <Layers size={22} />
                 </div>
-                <h3>Menu &amp; Catalog Design</h3>
-                <p>
-                  Clean, appetite-driving restaurant menus, salon treatment lists, and
-                  service catalogs formatted for both print and WhatsApp sharing.
+                <h3 className="gancymo-display" style={{ fontSize: "22px", fontWeight: 800 }}>
+                  Menu &amp; Catalog Design
+                </h3>
+                <p style={{ marginTop: "8px", color: "var(--muted)", lineHeight: 1.6 }}>
+                  Appetite-driving restaurant menus, clinic price lists, and salon
+                  catalogs ready for print and WhatsApp sharing.
                 </p>
               </div>
 
-              <div className="agency-card">
-                <div className="agency-icon-box">
-                  <PenTool size={20} />
+              <div className="gancymo-card">
+                <div className="gancymo-icon-circle" style={{ background: "#d8f3ff" }}>
+                  <PenTool size={22} />
                 </div>
-                <h3>Logo Refresh &amp; Brand Cleanup</h3>
-                <p>
-                  Modernize an outdated logo, tighten your color palette, and get clean
-                  vector files ready for signage, packaging, and social profiles.
+                <h3 className="gancymo-display" style={{ fontSize: "22px", fontWeight: 800 }}>
+                  Logo Refresh &amp; Brand Cleanup
+                </h3>
+                <p style={{ marginTop: "8px", color: "var(--muted)", lineHeight: 1.6 }}>
+                  Modernize an outdated logo, refine your color palette, and receive crisp
+                  vector source files for signage and packaging.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
-        {/* PRICING */}
-        <section id="pricing" className="agency-section">
-          <div className="agency-container">
-            <span className="agency-sec-label">UAE Pricing Plans (AED)</span>
-            <h2 className="agency-sec-title">Simple plans built for local growth.</h2>
-            <p className="agency-sec-sub">
+        {/* UAE AED PRICING */}
+        <section id="pricing" className="gancymo-section" style={{ background: "var(--sky-light)" }}>
+          <div className="gancymo-container">
+            <span className="gancymo-sec-tag" style={{ background: "var(--yellow)" }}>
+              UAE Pricing (AED)
+            </span>
+            <h2 className="gancymo-sec-title gancymo-display">
+              Simple local plans built to pay for themselves.
+            </h2>
+            <p className="gancymo-sec-sub" style={{ color: "#1f2937" }}>
               Design plans are month-to-month (cancel anytime). Maps + Design plans run
               on a 3-month minimum so Google Maps has 60–90 days to rank, then
               month-to-month.
             </p>
 
-            {/* Small vs Mid Business Toggle */}
-            <div className="pricing-switch-wrap" role="group" aria-label="Business size">
+            {/* Small vs Mid Toggle */}
+            <div className="gancymo-switch" role="group" aria-label="Business size">
               <button
                 type="button"
-                className={`pricing-switch-btn ${tierGroup === "small" ? "active" : ""}`}
+                className={`gancymo-switch-btn ${tierGroup === "small" ? "active" : ""}`}
                 onClick={() => setTierGroup("small")}
               >
                 Small Business (1 Location)
               </button>
               <button
                 type="button"
-                className={`pricing-switch-btn ${tierGroup === "mid" ? "active" : ""}`}
+                className={`gancymo-switch-btn ${tierGroup === "mid" ? "active" : ""}`}
                 onClick={() => setTierGroup("mid")}
               >
                 Mid Business (2–3 Locations)
               </button>
             </div>
 
-            <div className="agency-grid-3">
+            <div className="gancymo-grid-3">
               {activePlans.map((plan) => (
-                <div
-                  key={plan.name}
-                  className="agency-card"
-                  style={
-                    plan.popular
-                      ? { borderColor: "rgba(217, 255, 63, 0.7)" }
-                      : undefined
-                  }
-                >
-                  <div>
-                    <span className={`plan-badge ${plan.popular ? "popular" : ""}`}>
-                      {plan.badge}
+                <div key={plan.name} className={`gancymo-card ${plan.tint}`}>
+                  <span className={`gancymo-badge ${plan.popular ? "popular" : ""}`}>
+                    {plan.badge}
+                  </span>
+                  <h3 className="gancymo-display" style={{ fontSize: "24px", fontWeight: 900 }}>
+                    {plan.name}
+                  </h3>
+                  <div style={{ margin: "12px 0 6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
+                    <span className="gancymo-display" style={{ fontSize: "36px", fontWeight: 900 }}>
+                      {plan.price}
                     </span>
-                    <h3 style={{ fontSize: "22px" }}>{plan.name}</h3>
-                    <div style={{ margin: "12px 0 6px", display: "flex", alignItems: "baseline", gap: "6px" }}>
-                      <span style={{ fontSize: "34px", fontWeight: 700, color: "#ffffff" }}>
-                        {plan.price}
-                      </span>
-                      <span style={{ fontSize: "14px", color: "var(--muted)" }}>
-                        {plan.period}
-                      </span>
-                    </div>
-                    <p style={{ fontSize: "12px", color: "var(--volt)", marginBottom: "18px" }}>
-                      {plan.note}
-                    </p>
+                    <span style={{ fontSize: "14px", fontWeight: 700, color: "#374151" }}>
+                      {plan.period}
+                    </span>
                   </div>
+                  <p style={{ fontSize: "13px", fontWeight: 700, marginBottom: "16px" }}>
+                    {plan.note}
+                  </p>
 
-                  <ul className="agency-list" style={{ marginBottom: "24px" }}>
+                  <ul className="gancymo-list" style={{ marginBottom: "24px" }}>
                     {plan.features.map((feat) => (
                       <li key={feat}>
-                        <Check size={16} />
+                        <Check size={16} strokeWidth={3} style={{ flexShrink: 0, marginTop: "2px" }} />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -447,7 +464,7 @@ export function DesignooAgencyHome() {
                         `${tierGroup === "small" ? "Small Business" : "Mid Business"} - ${plan.name} (${plan.price}${plan.period})`
                       )
                     }
-                    className="agency-btn-volt"
+                    className="gancymo-btn-ink"
                     style={{ width: "100%" }}
                   >
                     Get Started →
@@ -457,33 +474,34 @@ export function DesignooAgencyHome() {
             </div>
 
             {/* One-Time Services */}
-            <div style={{ marginTop: "64px" }}>
-              <span className="agency-sec-label">One-Time Services (No Monthly)</span>
-              <h3 style={{ fontSize: "26px", fontWeight: 600 }}>
-                Need a single fix or fast first project?
+            <div style={{ marginTop: "56px" }}>
+              <span className="gancymo-sec-tag" style={{ background: "var(--white)" }}>
+                One-Time Services (No Monthly)
+              </span>
+              <h3 className="gancymo-display" style={{ fontSize: "28px", fontWeight: 900 }}>
+                Start fast with a single one-time service.
               </h3>
 
-              <div className="onetime-grid">
+              <div className="gancymo-onetime-grid">
                 {ONE_TIME_SERVICES.map((item) => (
                   <button
                     key={item.title}
                     type="button"
                     onClick={() => openPlanWhatsApp(`${item.title} (${item.price} one time)`)}
-                    className="onetime-card"
-                    style={{ textAlign: "start", cursor: "pointer" }}
+                    className="gancymo-onetime-card"
                   >
-                    <span style={{ fontSize: "14px", fontWeight: 600, color: "#e4e4e7" }}>
-                      {item.title}
-                    </span>
-                    <span style={{ fontSize: "22px", fontWeight: 700, color: "var(--volt)" }}>
+                    <span style={{ fontSize: "14px", fontWeight: 700 }}>{item.title}</span>
+                    <span className="gancymo-display" style={{ fontSize: "24px", fontWeight: 900 }}>
                       {item.price}
                     </span>
                   </button>
                 ))}
               </div>
 
-              <div className="addons-bar">
-                <strong style={{ color: "var(--volt)" }}>Add-Ons:</strong>
+              <div className="gancymo-addons">
+                <span>
+                  <strong>Add-Ons:</strong>
+                </span>
                 <span>Extra post: <strong>AED 40</strong></span>
                 <span>Arabic version of post: <strong>AED 50</strong></span>
                 <span>Extra location: <strong>AED 400 / month</strong></span>
@@ -493,25 +511,26 @@ export function DesignooAgencyHome() {
         </section>
 
         {/* CONTACT */}
-        <section id="contact" className="agency-section">
-          <div className="agency-container">
-            <div className="agency-grid-2" style={{ alignItems: "center" }}>
+        <section id="contact" className="gancymo-section" style={{ borderBottom: "none" }}>
+          <div className="gancymo-container">
+            <div className="gancymo-grid-2" style={{ alignItems: "center" }}>
               <div>
-                <span className="agency-sec-label">Launch Offer • First 5 Clients</span>
-                <h2 className="agency-sec-title">
-                  Get 20% off your first month.
+                <span className="gancymo-sec-tag" style={{ background: "var(--yellow)" }}>
+                  Launch Offer • First 5 Clients
+                </span>
+                <h2 className="gancymo-sec-title gancymo-display">
+                  Claim 20% off your first month.
                 </h2>
-                <p className="agency-sec-sub" style={{ marginBottom: "20px" }}>
-                  For example, Maps + Design for 1 location starts at{" "}
-                  <strong style={{ color: "#ffffff" }}>AED 719</strong> for Month 1, then{" "}
-                  <strong style={{ color: "#ffffff" }}>AED 899/month</strong>. Bank
-                  transfer, Wise, or PayPal accepted. Ad budget not included.
+                <p className="gancymo-sec-sub" style={{ marginBottom: "18px" }}>
+                  Maps + Design for 1 location is <strong>AED 719</strong> for Month 1,
+                  then <strong>AED 899/month</strong>. Bank transfer, Wise, or PayPal
+                  accepted. Ad budget is separate.
                 </p>
-                <p style={{ fontSize: "14px", color: "#d4d4d8" }}>
+                <p style={{ fontSize: "14px", fontWeight: 700 }}>
                   Direct email:{" "}
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
-                    style={{ color: "var(--volt)", textDecoration: "none" }}
+                    style={{ color: "var(--ink)", textDecoration: "underline" }}
                   >
                     {SITE_CONFIG.contactEmail}
                   </a>
@@ -520,53 +539,53 @@ export function DesignooAgencyHome() {
 
               <form
                 onSubmit={handleInquiry}
-                className="agency-card"
+                className="gancymo-card bg-yellow"
                 style={{ display: "flex", flexDirection: "column", gap: "14px" }}
               >
                 <input
                   type="text"
-                  className="agency-input"
+                  className="gancymo-input"
                   placeholder="Your Name or Business *"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
                 />
                 <select
-                  className="agency-input"
+                  className="gancymo-input"
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
                 >
-                  <option value="Design Only (AED 499/mo)">Design Only — AED 499/mo</option>
-                  <option value="Maps + Design (AED 899/mo - AED 719 1st mo)">
+                  <option value="Design Only — AED 499/mo">Design Only — AED 499/mo</option>
+                  <option value="Maps + Design — AED 899/mo (AED 719 1st mo)">
                     Maps + Design — AED 899/mo (AED 719 1st mo)
                   </option>
-                  <option value="Full Growth 1 Location (AED 1,499/mo)">
+                  <option value="Full Growth (1 Location) — AED 1,499/mo">
                     Full Growth (1 Location) — AED 1,499/mo
                   </option>
-                  <option value="Mid Business Maps + Design (AED 1,499/mo)">
+                  <option value="Mid Business Maps + Design — AED 1,499/mo">
                     Mid Business Maps + Design — AED 1,499/mo
                   </option>
-                  <option value="Mid Business Full Growth (AED 2,499/mo)">
+                  <option value="Mid Business Full Growth — AED 2,499/mo">
                     Mid Business Full Growth — AED 2,499/mo
                   </option>
-                  <option value="Mid Business Premium (AED 3,499/mo)">
+                  <option value="Mid Business Premium — AED 3,499/mo">
                     Mid Business Premium — AED 3,499/mo
                   </option>
-                  <option value="One-Time Google Maps Fix (AED 499)">
+                  <option value="One-Time Google Maps Fix — AED 499">
                     One-Time Google Maps Fix — AED 499
                   </option>
-                  <option value="One-Time Menu / Poster / Logo">
+                  <option value="One-Time Menu / Offer Poster / Logo Refresh">
                     One-Time Menu / Offer Poster / Logo Refresh
                   </option>
                 </select>
                 <textarea
                   rows={3}
-                  className="agency-input"
+                  className="gancymo-input"
                   placeholder="Share your business type, city, or Google Maps link..."
                   value={brief}
                   onChange={(e) => setBrief(e.target.value)}
                 />
-                <button type="submit" className="agency-btn-volt" style={{ width: "100%" }}>
+                <button type="submit" className="gancymo-btn-ink" style={{ width: "100%" }}>
                   Send Inquiry on WhatsApp →
                 </button>
               </form>
@@ -575,20 +594,24 @@ export function DesignooAgencyHome() {
         </section>
       </main>
 
-      <footer className="agency-footer">
+      <footer className="gancymo-footer">
         <div
-          className="agency-container"
+          className="gancymo-container"
           style={{
             display: "flex",
             flexWrap: "wrap",
             justifyContent: "space-between",
+            alignItems: "center",
             gap: "12px",
+            fontSize: "14px",
           }}
         >
-          <span>
+          <span style={{ fontWeight: 700 }}>
             © 2026 Designoo — Graphic Design &amp; Local SEO Agency ({SITE_CONFIG.brandDomain})
           </span>
-          <span>Bank Transfer • Wise • PayPal</span>
+          <span style={{ color: "#fde047", fontWeight: 700 }}>
+            Bank Transfer • Wise • PayPal
+          </span>
         </div>
       </footer>
     </div>
