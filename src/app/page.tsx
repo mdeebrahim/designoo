@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { DesignooLabHome } from "@/components/DesignooLabHome";
+import "./home.css";
+import { DesignooAgencyHome } from "@/components/DesignooAgencyHome";
 
 export const metadata: Metadata = {
-  title: "Designoo — AI growth studio for local businesses",
+  title: "Designoo — Graphic Design & Brand Identity Agency",
   description:
-    "Designoo is an AI growth studio for local businesses building local visibility engines (Google Maps + WhatsApp AI), AI-native web apps, custom Chrome extensions, and workflow automation.",
+    "Build your identity and craft your visual world. Custom logos, 3D illustrations, packaging, and brand systems.",
 };
 
 export default function HomePage() {
-  return <DesignooLabHome />;
+  return <DesignooAgencyHome />;
 }

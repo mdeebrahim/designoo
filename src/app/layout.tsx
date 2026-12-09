@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Archivo,
+  Playfair_Display,
   Space_Grotesk,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
@@ -11,6 +12,13 @@ import "./globals.css";
 const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-archivo",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  style: ["italic"],
+  variable: "--font-serif-italic",
   display: "swap",
 });
 
@@ -40,13 +48,13 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — AI growth studio for local businesses",
+  title: "Designoo — Graphic Design & Brand Identity Agency",
   description:
-    "Designoo is an AI growth studio for local businesses building Google Maps & Local SEO dominance, AI-native websites, custom Chrome extensions, and workflow automation.",
+    "Designoo is a graphic design agency crafting bold brand identities, custom 3D visuals, packaging, and visual systems.",
   openGraph: {
-    title: "Designoo — AI growth studio for local businesses",
+    title: "Designoo — Graphic Design & Brand Identity Agency",
     description:
-      "Designoo is an AI growth studio for local businesses building Google Maps & Local SEO dominance, AI-native websites, and workflow automation.",
+      "Craft your brand identity with custom logos, 3D illustrations, packaging, and visual systems.",
     type: "website",
     url: "https://designoo.xyz",
   },
@@ -67,7 +75,7 @@ export default function RootLayout({
     <html
       lang="en"
       dir="ltr"
-      className={`${archivo.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable}`}
+      className={`${archivo.variable} ${playfair.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable}`}
       suppressHydrationWarning
     >
       <body>{children}</body>
