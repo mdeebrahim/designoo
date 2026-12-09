@@ -48,13 +48,13 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Graphic Design & Brand Identity Agency",
+  title: "Designoo — Graphic Design & Local SEO Agency (UAE)",
   description:
-    "Designoo is a graphic design agency crafting bold brand identities, custom 3D visuals, packaging, and visual systems.",
+    "Designoo is a graphic design and Google Maps Local SEO agency in the UAE. Social media graphics, menus, logo refreshes, and Google Maps Top-3 optimization.",
   openGraph: {
-    title: "Designoo — Graphic Design & Brand Identity Agency",
+    title: "Designoo — Graphic Design & Local SEO Agency (UAE)",
     description:
-      "Craft your brand identity with custom logos, 3D illustrations, packaging, and visual systems.",
+      "Monthly graphic design and Google Maps Local SEO plans in AED. Fast 3-day turnaround, no hidden fees.",
     type: "website",
     url: "https://designoo.xyz",
   },
