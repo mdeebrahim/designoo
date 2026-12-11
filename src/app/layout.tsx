@@ -51,6 +51,11 @@ export const metadata: Metadata = {
   title: "Designoo — Maps + Design + TikTok for UAE Businesses",
   description:
     "Facebook + Instagram posts, TikTok videos, menus, logos, and Google Maps Top-3 Local SEO built for UAE restaurants, salons, boutiques, and clinics.",
+  icons: {
+    icon: "/favicon.jpg?v=2",
+    shortcut: "/favicon.jpg?v=2",
+    apple: "/favicon.jpg?v=2",
+  },
   openGraph: {
     title: "Designoo — Maps + Design + TikTok for UAE Businesses",
     description:
