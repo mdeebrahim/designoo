@@ -156,11 +156,11 @@ export function DesignooAgencyHome() {
               src="/designoo-logo.png"
               alt="Designoo"
               style={{
-                height: "48px",
-                width: "164px",
+                height: "60px",
+                width: "205px",
                 objectFit: "cover",
                 objectPosition: "center",
-                borderRadius: "12px",
+                filter: "brightness(0)",
                 display: "block",
               }}
             />

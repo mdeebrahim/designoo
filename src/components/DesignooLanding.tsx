@@ -437,11 +437,11 @@ export function DesignooLanding() {
               src="/designoo-logo.png"
               alt="Designoo"
               style={{
-                height: "44px",
-                width: "150px",
+                height: "54px",
+                width: "185px",
                 objectFit: "cover",
                 objectPosition: "center",
-                borderRadius: "10px",
+                filter: "brightness(0)",
                 display: "block",
               }}
             />
