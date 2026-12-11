@@ -3,9 +3,9 @@ import "./home.css";
 import { DesignooAgencyHome } from "@/components/DesignooAgencyHome";
 
 export const metadata: Metadata = {
-  title: "Designoo — Graphic Design & Brand Identity Agency",
+  title: "Designoo — Maps + Design + TikTok for UAE Businesses",
   description:
-    "Build your identity and craft your visual world. Custom logos, 3D illustrations, packaging, and brand systems.",
+    "Facebook + Instagram posts, TikTok videos, menus, logos, and Google Maps Top-3 Local SEO built for UAE businesses.",
 };
 
 export default function HomePage() {

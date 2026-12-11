@@ -433,7 +433,18 @@ export function DesignooLanding() {
       <header className="maps-nav">
         <div className="maps-container maps-nav-inner">
           <Link href="/" className="maps-brand maps-display">
-            Designoo<span className="maps-brand-dot">.</span>
+            <img
+              src="/designoo-logo.png"
+              alt="Designoo"
+              style={{
+                height: "44px",
+                width: "150px",
+                objectFit: "cover",
+                objectPosition: "center",
+                borderRadius: "10px",
+                display: "block",
+              }}
+            />
           </Link>
 
           <nav className="maps-nav-links" aria-label="Maps navigation">

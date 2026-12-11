@@ -18,30 +18,30 @@ import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 
 const SMALL_PLANS = [
   {
-    name: "Design Only",
+    name: "Design + TikTok",
     badge: "Month-to-Month",
     popular: false,
     tint: "bg-sky",
-    price: "AED 499",
+    price: "AED 699",
     period: "/ month",
     note: "Cancel anytime • First designs in 3 days",
     features: [
-      "8 Instagram posts",
-      "8 Instagram stories",
+      "8 Facebook + Instagram posts",
+      "8 Facebook + Instagram stories",
+      "4 TikTok videos",
       "1 menu or offer design",
-      "2 revisions per design",
     ],
   },
   {
-    name: "Maps + Design",
+    name: "Maps + Design + TikTok",
     badge: "Most Popular",
     popular: true,
     tint: "bg-yellow",
-    price: "AED 899",
+    price: "AED 999",
     period: "/ month",
-    note: "Launch Offer: AED 719 first month (20% off)",
+    note: "Launch Offer: AED 799 first month (20% off)",
     features: [
-      "Everything in Design Only",
+      "Everything in Design + TikTok",
       "Google Business Profile fix",
       "4 Google Maps posts",
       "Reply to 10 reviews + monthly report",
@@ -52,32 +52,32 @@ const SMALL_PLANS = [
     badge: "3-Month Maps Plan",
     popular: false,
     tint: "bg-pink",
-    price: "AED 1,499",
+    price: "AED 1,699",
     period: "/ month",
-    note: "Complete graphics + local SEO dominance",
+    note: "Complete FB, IG, TikTok + local SEO dominance",
     features: [
-      "Everything in Maps + Design",
-      "15 Instagram posts & 15 stories",
-      "2 menus or offer designs",
-      "Reply to 20 reviews + competitor check",
+      "Everything in Maps + Design + TikTok",
+      "15 Facebook + Instagram posts & 15 stories",
+      "8 TikTok videos",
+      "2 menus or offer designs + 20 review replies",
     ],
   },
 ];
 
 const MID_PLANS = [
   {
-    name: "Maps + Design",
+    name: "Maps + Design + TikTok",
     badge: "2–3 Locations",
     popular: false,
     tint: "bg-sky",
-    price: "AED 1,499",
+    price: "AED 1,699",
     period: "/ month",
     note: "Built for multi-branch salons, clinics & teams",
     features: [
-      "12 posts & 12 stories per location",
+      "12 FB + IG posts & 12 stories per location",
+      "4 TikTok videos per location",
       "Google Profile fix for all locations",
-      "4 Google Maps posts per location",
-      "Review replies across locations",
+      "4 Maps posts per location + review replies",
     ],
   },
   {
@@ -85,13 +85,13 @@ const MID_PLANS = [
     badge: "Most Popular",
     popular: true,
     tint: "bg-yellow",
-    price: "AED 2,499",
+    price: "AED 2,699",
     period: "/ month",
     note: "Full review management + strategy call",
     features: [
-      "20 posts & 20 stories per location",
-      "2 offer designs included",
-      "Full review management",
+      "20 FB + IG posts & 20 stories per location",
+      "8 TikTok videos per location",
+      "2 offer designs + full review management",
       "Monthly ranking report + 1 strategy call",
     ],
   },
@@ -100,13 +100,13 @@ const MID_PLANS = [
     badge: "Priority 24h",
     popular: false,
     tint: "bg-pink",
-    price: "AED 3,499",
+    price: "AED 3,699",
     period: "/ month",
     note: "Bilingual Arabic + English + priority WhatsApp",
     features: [
       "Everything in Full Growth",
       "Arabic version of posts included",
-      "30 posts per month",
+      "30 posts + 12 TikTok videos per month",
       "Priority 24h delivery & WhatsApp support",
     ],
   },
@@ -117,7 +117,7 @@ const ONE_TIME_SERVICES = [
   { title: "Menu Design — 1 Menu", price: "AED 299" },
   { title: "Offer Poster — 1 Design", price: "AED 149" },
   { title: "Logo Refresh", price: "AED 499" },
-  { title: "5 Instagram Posts Pack", price: "AED 349" },
+  { title: "5 FB + IG Posts Pack", price: "AED 349" },
 ];
 
 export function DesignooAgencyHome() {
@@ -125,7 +125,7 @@ export function DesignooAgencyHome() {
   const [tierGroup, setTierGroup] = useState<"small" | "mid">("small");
   const [name, setName] = useState("");
   const [projectType, setProjectType] = useState(
-    "Maps + Design — AED 899/mo (AED 719 1st mo)"
+    "Maps + Design + TikTok — AED 999/mo (AED 799 1st mo)"
   );
   const [brief, setBrief] = useState("");
 
@@ -155,7 +155,14 @@ export function DesignooAgencyHome() {
             <img
               src="/designoo-logo.png"
               alt="Designoo"
-              style={{ height: "76px", width: "auto", display: "block" }}
+              style={{
+                height: "48px",
+                width: "164px",
+                objectFit: "cover",
+                objectPosition: "center",
+                borderRadius: "12px",
+                display: "block",
+              }}
             />
           </a>
 
@@ -217,7 +224,7 @@ export function DesignooAgencyHome() {
             <div>
               <div className="gancymo-pill">
                 <Star size={13} fill="#111827" />
-                <span>UAE Graphic Design &amp; Local SEO Studio</span>
+                <span>Maps + Design + TikTok for UAE Businesses</span>
               </div>
 
               <h1 className="gancymo-h1 gancymo-display">
@@ -229,9 +236,9 @@ export function DesignooAgencyHome() {
               </h1>
 
               <p className="gancymo-hero-sub">
-                Vibrant Instagram posts, menus, logos, and Google Maps Top-3 Local SEO
-                built for UAE restaurants, salons, boutiques, and clinics—delivered in 3
-                days at clear AED pricing.
+                Facebook + Instagram posts, TikTok videos, menus, logos, and Google Maps
+                Top-3 Local SEO built for UAE restaurants, salons, boutiques, and
+                clinics—delivered in 3 days at clear AED pricing.
               </p>
 
               <div className="gancymo-hero-ctas">
@@ -252,10 +259,10 @@ export function DesignooAgencyHome() {
               <div className="gancymo-collage-stack">
                 <div className="gancymo-mini-card c-pink">
                   <p style={{ fontSize: "11px", fontWeight: 800, textTransform: "uppercase" }}>
-                    Social &amp; Offers
+                    FB, IG &amp; TikTok
                   </p>
                   <p className="gancymo-display" style={{ fontSize: "22px", fontWeight: 900, marginTop: "6px" }}>
-                    Instagram Kits
+                    Social &amp; Reels
                   </p>
                   <svg viewBox="0 0 180 110" width="100%" style={{ marginTop: "12px" }} aria-hidden="true">
                     <rect x="8" y="10" width="164" height="88" rx="14" fill="#ffffff" stroke="#111827" strokeWidth="3" />
@@ -298,14 +305,14 @@ export function DesignooAgencyHome() {
                         fontWeight: 800,
                       }}
                     >
-                      AED 719 / 1st mo
+                      AED 799 / 1st mo
                     </span>
                   </div>
-                  <p className="gancymo-display" style={{ fontSize: "24px", fontWeight: 900, marginTop: "8px" }}>
-                    Maps + Design
+                  <p className="gancymo-display" style={{ fontSize: "21px", fontWeight: 900, marginTop: "8px" }}>
+                    Maps + Design + TikTok
                   </p>
                   <p style={{ fontSize: "13px", color: "#4b5563", marginTop: "4px" }}>
-                    8 Posts + 8 Stories + Google Maps Fix + 10 Review Replies
+                    8 FB+IG Posts + 8 Stories + 4 TikTok + Maps Fix + 10 Review Replies
                   </p>
                 </div>
               </div>
@@ -316,11 +323,11 @@ export function DesignooAgencyHome() {
         {/* YELLOW TICKER */}
         <div className="gancymo-ticker" aria-hidden="true">
           <div className="gancymo-ticker-track">
-            <span>★ Instagram Posts &amp; Stories</span>
+            <span>★ Facebook + Instagram Posts</span>
+            <span>★ TikTok Videos</span>
             <span>★ Menu &amp; Offer Design</span>
             <span>★ Logo Refresh</span>
             <span>★ Google Maps Top-3</span>
-            <span>★ Review Replies</span>
             <span>★ 3-Day Turnaround</span>
           </div>
         </div>
@@ -330,12 +337,12 @@ export function DesignooAgencyHome() {
           <div className="gancymo-container">
             <span className="gancymo-sec-tag">Why Designoo</span>
             <h2 className="gancymo-sec-title gancymo-display">
-              Dubai agency craft. Local AED prices. Zero fluff.
+              Made for UAE. Local AED prices. Zero fluff.
             </h2>
             <p className="gancymo-sec-sub">
               Send us your logo, menu or price list, 10 photos of your shop or food, and
-              your offers. We handle your graphics and Google Maps Local SEO—delivering
-              your first designs in 3 days.
+              your offers. We handle your Facebook, Instagram, TikTok, and Google Maps
+              Local SEO—delivering your first designs in 3 days.
             </p>
 
             <div className="gancymo-grid-3">
@@ -349,10 +356,10 @@ export function DesignooAgencyHome() {
               </div>
               <div className="gancymo-card bg-yellow">
                 <h3 className="gancymo-display" style={{ fontSize: "42px", fontWeight: 900 }}>
-                  AED 499
+                  AED 699
                 </h3>
                 <p style={{ marginTop: "8px", fontWeight: 600 }}>
-                  Monthly plans starting at AED 499 with zero hidden fees.
+                  Monthly Design + TikTok plans starting at AED 699 with zero hidden fees.
                 </p>
               </div>
               <div className="gancymo-card bg-pink">
@@ -383,11 +390,12 @@ export function DesignooAgencyHome() {
                   <Palette size={22} />
                 </div>
                 <h3 className="gancymo-display" style={{ fontSize: "22px", fontWeight: 800 }}>
-                  Instagram Posts, Stories &amp; Offer Posters
+                  Facebook + Instagram Posts, Stories &amp; TikTok Videos
                 </h3>
                 <p style={{ marginTop: "8px", color: "var(--muted)", lineHeight: 1.6 }}>
-                  Scroll-stopping posts, stories, and promotional flyers for salons,
-                  restaurants, boutiques, and clinics—with optional Arabic versions.
+                  Scroll-stopping posts, stories, TikTok videos, and offer posters for
+                  salons, restaurants, boutiques, and clinics—with optional Arabic
+                  versions.
                 </p>
               </div>
 
@@ -542,6 +550,7 @@ export function DesignooAgencyHome() {
                   <strong>Add-Ons:</strong>
                 </span>
                 <span>Extra post: <strong>AED 40</strong></span>
+                <span>Extra TikTok video: <strong>AED 60</strong></span>
                 <span>Arabic version of post: <strong>AED 50</strong></span>
                 <span>Extra location: <strong>AED 400 / month</strong></span>
               </div>
@@ -561,9 +570,9 @@ export function DesignooAgencyHome() {
                   Claim 20% off your first month.
                 </h2>
                 <p className="gancymo-sec-sub" style={{ marginBottom: "18px" }}>
-                  Maps + Design for 1 location is <strong>AED 719</strong> for Month 1,
-                  then <strong>AED 899/month</strong>. Bank transfer, Wise, or PayPal
-                  accepted. Ad budget is separate.
+                  Maps + Design + TikTok for 1 location is <strong>AED 799</strong> for
+                  Month 1, then <strong>AED 999/month</strong>. Bank transfer, Wise, or
+                  PayPal accepted. Ad budget is separate.
                 </p>
                 <p style={{ fontSize: "14px", fontWeight: 700 }}>
                   Direct email:{" "}
@@ -594,21 +603,23 @@ export function DesignooAgencyHome() {
                   value={projectType}
                   onChange={(e) => setProjectType(e.target.value)}
                 >
-                  <option value="Design Only — AED 499/mo">Design Only — AED 499/mo</option>
-                  <option value="Maps + Design — AED 899/mo (AED 719 1st mo)">
-                    Maps + Design — AED 899/mo (AED 719 1st mo)
+                  <option value="Design + TikTok — AED 699/mo">
+                    Design + TikTok — AED 699/mo
                   </option>
-                  <option value="Full Growth (1 Location) — AED 1,499/mo">
-                    Full Growth (1 Location) — AED 1,499/mo
+                  <option value="Maps + Design + TikTok — AED 999/mo (AED 799 1st mo)">
+                    Maps + Design + TikTok — AED 999/mo (AED 799 1st mo)
                   </option>
-                  <option value="Mid Business Maps + Design — AED 1,499/mo">
-                    Mid Business Maps + Design — AED 1,499/mo
+                  <option value="Full Growth (1 Location) — AED 1,699/mo">
+                    Full Growth (1 Location) — AED 1,699/mo
                   </option>
-                  <option value="Mid Business Full Growth — AED 2,499/mo">
-                    Mid Business Full Growth — AED 2,499/mo
+                  <option value="Mid Business Maps + Design + TikTok — AED 1,699/mo">
+                    Mid Business Maps + Design + TikTok — AED 1,699/mo
                   </option>
-                  <option value="Mid Business Premium — AED 3,499/mo">
-                    Mid Business Premium — AED 3,499/mo
+                  <option value="Mid Business Full Growth — AED 2,699/mo">
+                    Mid Business Full Growth — AED 2,699/mo
+                  </option>
+                  <option value="Mid Business Premium — AED 3,699/mo">
+                    Mid Business Premium — AED 3,699/mo
                   </option>
                   <option value="One-Time Google Maps Fix — AED 499">
                     One-Time Google Maps Fix — AED 499
