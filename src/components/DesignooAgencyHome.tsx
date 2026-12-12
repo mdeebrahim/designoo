@@ -629,7 +629,7 @@ export function DesignooAgencyHome() {
               )}
               {formSent && (
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm" role="status">
-                  <p className="font-bold">Opened WhatsApp! We reply within 24 hours, NZ time.</p>
+                  <p className="font-bold">Opened WhatsApp! We reply in minutes.</p>
                 </div>
               )}
               <button
@@ -639,7 +639,7 @@ export function DesignooAgencyHome() {
                 Send inquiry <ArrowRight className="h-4 w-4" />
               </button>
               <p className="mt-3 text-center text-xs font-medium text-[#A1A1AA]">
-                We reply within 24 hours, NZ time. · hello@designoo.xyz
+                We reply in minutes. · hello@designoo.xyz
               </p>
             </form>
           </div>
@@ -709,7 +709,7 @@ export function DesignooAgencyHome() {
                 <a href="#inquiry" className="block hover:text-white">
                   Instagram DM @designoo.xyz
                 </a>
-                <p>Replies within 24h NZ time</p>
+                <p>Replies in minutes</p>
                 <p>Clips via Google Drive / Email</p>
               </div>
             </div>
