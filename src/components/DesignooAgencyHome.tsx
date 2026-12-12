@@ -59,7 +59,7 @@ export function DesignooAgencyHome() {
   const [form, setForm] = useState<Inquiry>({
     name: "",
     instagram: "",
-    city: "Hamilton",
+    city: "",
     service: "Ceramic",
     plan: "Batch $399",
     message: "",
@@ -92,7 +92,7 @@ export function DesignooAgencyHome() {
 
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     setFormSent(true);
-    setForm({ name: "", instagram: "", city: "Hamilton", service: "Ceramic", plan: "Batch $399", message: "" });
+    setForm({ name: "", instagram: "", city: "", service: "Ceramic", plan: "Batch $399", message: "" });
   }
 
   const inputCls =
@@ -324,37 +324,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* WORK — INTENTIONALLY BLANK */}
-        <section id="work" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-sm font-semibold text-[#D4FF3F]">Work</p>
-              <h2 className="font-display mt-3 text-[clamp(2rem,5vw,3.2rem)] font-extrabold leading-[1.02] tracking-tight">
-                Your work here.
-              </h2>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-              These slots are empty — add your own work below.
-            </p>
-          </div>
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
-              <article
-                key={n}
-                aria-label={`Empty portfolio slot ${n}`}
-                className="rounded-[24px] border-2 border-dashed border-white/20 bg-white/[0.02] p-3"
-              >
-                <div className="flex aspect-[9/16] w-full flex-col items-center justify-center gap-3 rounded-[18px] bg-[#111114] px-5 text-center">
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-dashed border-white/25 bg-white/5 text-[#A1A1AA]">
-                    <Plus className="h-5 w-5" />
-                  </span>
-                  <p className="text-base font-bold text-white/85">Your work here</p>
-                  <p className="text-xs leading-relaxed text-[#A1A1AA]">Add your own photo / video</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        {/* WORK — HIDDEN UNTIL FIRST CLIENT REEL IS READY */}
 
         {/* HOW IT WORKS */}
         <section id="how" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
@@ -539,10 +509,10 @@ export function DesignooAgencyHome() {
               <div className="mt-7 rounded-[20px] border border-white/10 bg-[#111114] p-5">
                 <p className="text-sm font-semibold text-[#A1A1AA]">Cities</p>
                 <h3 className="mt-2 text-xl font-bold">
-                  Now taking detailing studios in Hamilton, Christchurch + Dunedin
+                  Now taking detailing studios across New Zealand
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                  Now taking 3 studios per city for the first batch to keep delivery at 7 days.
+                  Now taking 9 studios for the first batch to keep delivery at 7 days.
                 </p>
               </div>
               <div className="mt-5">
@@ -573,16 +543,13 @@ export function DesignooAgencyHome() {
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold">City</span>
-                  <select
+                  <input
+                    required
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className={selectCls}
-                  >
-                    <option>Hamilton</option>
-                    <option>Christchurch</option>
-                    <option>Dunedin</option>
-                    <option>Other</option>
-                  </select>
+                    className={inputCls}
+                    placeholder="Your city / town"
+                  />
                 </label>
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold">What you do</span>
@@ -724,14 +691,11 @@ export function DesignooAgencyHome() {
               <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Cities</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
                 <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
-                  Hamilton
+                  NZ-wide
                 </a>
-                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
-                  Christchurch
-                </a>
-                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
-                  Dunedin
-                </a>
+                <p className="text-xs leading-relaxed text-[#A1A1AA]/80">
+                  Hamilton · Christchurch · Dunedin · + all NZ
+                </p>
               </div>
             </div>
             <div>
