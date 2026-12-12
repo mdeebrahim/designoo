@@ -1,72 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Archivo,
-  Playfair_Display,
-  Space_Grotesk,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-  IBM_Plex_Sans_Arabic,
-} from "next/font/google";
+import { Archivo_Black, Inter_Tight } from "next/font/google";
 import "./globals.css";
 
-const archivo = Archivo({
+const archivoBlack = Archivo_Black({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  weight: ["400"],
+  variable: "--font-archivo-black",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  style: ["italic"],
-  variable: "--font-serif-italic",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-display-en",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-sans-en",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono-en",
-  display: "swap",
-});
-
-const ibmPlexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-arabic",
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Maps + Design + TikTok for UAE Businesses",
+  title: "Designoo — Detail in Motion | NZ Detailing Reels Studio",
   description:
-    "Facebook + Instagram posts, TikTok videos, menus, logos, and Google Maps Top-3 Local SEO built for UAE restaurants, salons, boutiques, and clinics.",
+    "We make detailing un-skippable. Send raw phone clips, get 12 ready-to-post Reels in 7 days for NZ detailing studios.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Maps + Design + TikTok for UAE Businesses",
+    title: "Designoo — Detail in Motion",
     description:
-      "Monthly Facebook + Instagram design, TikTok videos, and Google Maps Local SEO plans in AED. Delivered in 3 days, no hidden fees.",
+      "You send phone clips. We turn them into 12 Reels in 7 days. No login needed.",
     type: "website",
     url: "https://designoo.xyz",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F3F1EC",
+  themeColor: "#FFF8EC",
   width: "device-width",
   initialScale: 1,
 };
@@ -79,8 +48,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      dir="ltr"
-      className={`${archivo.variable} ${playfair.variable} ${spaceGrotesk.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable} ${ibmPlexArabic.variable}`}
+      className={`${archivoBlack.variable} ${interTight.variable}`}
       suppressHydrationWarning
     >
       <body>{children}</body>
