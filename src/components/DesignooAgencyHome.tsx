@@ -210,7 +210,7 @@ export function DesignooAgencyHome() {
               </button>
             </div>
             <p className="mt-5 text-xs font-medium text-[#A1A1AA] [overflow-wrap:anywhere]">
-              No contract · Paid upfront · Delivered in 7 days · Clips via Google Drive / Email
+              No contract · Paid upfront · Delivered in 24 hours · Clips via Google Drive / Email
             </p>
           </div>
 
@@ -527,7 +527,7 @@ export function DesignooAgencyHome() {
               </p>
               <div className="mt-6 space-y-3 text-sm font-semibold">
                 <p className="flex items-center gap-2">
-                  <Clock3 className="h-4 w-4 text-[#D4FF3F]" /> Delivered in 7 days
+                  <Clock3 className="h-4 w-4 text-[#D4FF3F]" /> Delivered in 24 hours
                 </p>
                 <p className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-[#D4FF3F]" /> Captions + trending audio included
