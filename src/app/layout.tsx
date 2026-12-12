@@ -11,7 +11,6 @@ const archivoBlack = Archivo_Black({
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
   variable: "--font-inter-tight",
   display: "swap",
 });
