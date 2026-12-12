@@ -509,7 +509,7 @@ export function DesignooAgencyHome() {
               Start My Batch — $399 <ArrowRight className="h-4 w-4" />
             </a>
             <p className="mt-5 text-sm font-medium text-black/75 [overflow-wrap:anywhere]">
-              hello@designoo.xyz · Instagram DM @designoo.xyz
+              hello@designoo.xyz · Instagram DM @designooxyz
             </p>
           </div>
         </section>
@@ -707,7 +707,7 @@ export function DesignooAgencyHome() {
                   hello@designoo.xyz
                 </a>
                 <a href="#inquiry" className="block hover:text-white">
-                  Instagram DM @designoo.xyz
+                  Instagram DM @designooxyz
                 </a>
                 <p>Replies in minutes</p>
                 <p>Clips via Google Drive / Email</p>
@@ -716,13 +716,6 @@ export function DesignooAgencyHome() {
           </div>
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A1A1AA] sm:flex-row">
             <p className="[overflow-wrap:anywhere]">© 2026 Designoo — designoo.xyz</p>
-            <div className="flex flex-wrap justify-center gap-2">
-              {["Bank Transfer", "Wise", "PayPal"].map((pay) => (
-                <span key={pay} className="rounded-full border border-white/10 px-3 py-1.5 font-semibold">
-                  {pay}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       </footer>
