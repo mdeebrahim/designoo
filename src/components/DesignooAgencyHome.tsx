@@ -663,59 +663,77 @@ export function DesignooAgencyHome() {
                   }}
                 />
               </a>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
                 Short-Form Video and Social Media Agency for NZ Detailing.
               </p>
+              <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#D4FF3F]/25 bg-[#D4FF3F]/10 px-3 py-1 text-xs font-semibold text-[#D4FF3F]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D4FF3F]" />
+                7-Day Reel Turnaround
+              </div>
             </div>
             <div>
-              <h3 className="text-sm font-bold">Product</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Product</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
-                <button type="button" onClick={() => choosePlan("Batch $399")} className="block hover:text-white">
+                <button type="button" onClick={() => choosePlan("Batch $399")} className="block transition-colors hover:text-[#D4FF3F]">
                   Batch $399
                 </button>
-                <button type="button" onClick={() => choosePlan("Monthly $499")} className="block hover:text-white">
+                <button type="button" onClick={() => choosePlan("Monthly $499")} className="block transition-colors hover:text-[#D4FF3F]">
                   Monthly $499
                 </button>
-                <button type="button" onClick={() => choosePlan("Test $99")} className="block hover:text-white">
+                <button type="button" onClick={() => choosePlan("Test $99")} className="block transition-colors hover:text-[#D4FF3F]">
                   Test $99
                 </button>
               </div>
             </div>
             <div>
-              <h3 className="text-sm font-bold">Cities</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Cities</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
-                <a href="#inquiry" className="block hover:text-white">
+                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
                   Hamilton
                 </a>
-                <a href="#inquiry" className="block hover:text-white">
+                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
                   Christchurch
                 </a>
-                <a href="#inquiry" className="block hover:text-white">
+                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
                   Dunedin
                 </a>
               </div>
             </div>
             <div>
-              <h3 className="text-sm font-bold">Contact</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Contact</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
                 <a
                   href="mailto:hello@designoo.xyz"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block [overflow-wrap:anywhere] hover:text-white"
+                  className="block [overflow-wrap:anywhere] transition-colors hover:text-[#D4FF3F]"
                 >
                   hello@designoo.xyz
                 </a>
-                <a href="#inquiry" className="block hover:text-white">
+                <a
+                  href="https://instagram.com/designooxyz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block transition-colors hover:text-[#D4FF3F]"
+                >
                   Instagram DM @designooxyz
                 </a>
-                <p>Replies in minutes</p>
-                <p>Clips via Google Drive / Email</p>
               </div>
             </div>
           </div>
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A1A1AA] sm:flex-row">
             <p className="[overflow-wrap:anywhere]">© 2026 Designoo — designoo.xyz</p>
+            <div className="flex items-center gap-5">
+              <a href="#work" className="transition-colors hover:text-white">
+                Work
+              </a>
+              <a href="#pricing" className="transition-colors hover:text-white">
+                Pricing
+              </a>
+              <a href="#inquiry" className="font-semibold text-[#D4FF3F] transition-colors hover:text-white">
+                Start a Batch →
+              </a>
+            </div>
           </div>
         </div>
       </footer>
