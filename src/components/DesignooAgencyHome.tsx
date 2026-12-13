@@ -515,9 +515,6 @@ export function DesignooAgencyHome() {
                   Now taking 9 studios for the first batch to keep delivery at 7 days.
                 </p>
               </div>
-              <div className="mt-5">
-                <CityMap />
-              </div>
             </div>
             <form onSubmit={submitInquiry} className="h-fit rounded-[28px] border border-white/10 bg-[#111114] p-6 sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
