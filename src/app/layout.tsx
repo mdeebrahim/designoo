@@ -1,39 +1,34 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Space_Grotesk } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({
+const poppins = Poppins({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Car Detailing Reels Studio | Turn Clips Into Bookings",
+  title: "Designoo — Video Marketing Agency for Car Detailing Studios",
   description:
-    "Short-Form Video & Social Media Agency built exclusively for car detailing studios. 12 Reels — hooks, captions, covers and posting order.",
+    "Short-form video & Reels production built exclusively for car detailing studios. Turn raw bay clips into high-ticket ceramic, paint correction, and PPF bookings.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Car Detailing Reels Studio",
+    title: "Designoo — Video Marketing Agency for Car Detailing Studios",
     description:
-      "Turn raw phone clips into 12 booking-focused Reels for your car detailing studio. No contract, no logins needed.",
+      "Turn raw phone clips into 12 booking-focused Reels for your car detailing studio. Delivered fast with zero logins required.",
     type: "website",
     url: "https://designoo.xyz",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: "#F9F7F7",
   width: "device-width",
   initialScale: 1,
 };
@@ -44,11 +39,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${manrope.variable} ${spaceGrotesk.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={poppins.variable} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

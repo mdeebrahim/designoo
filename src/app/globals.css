@@ -3,11 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0A0A0B;
-  --surface: #111114;
-  --lime: #D4FF3F;
-  --muted: #A1A1AA;
-  --line: rgba(255, 255, 255, 0.10);
+  --bg-canvas: #f9f7f7;
+  --ink: #000000;
+  --muted: #40434b;
+  --accent: #ff4777;
+  --accent-purple: #aa53fe;
+  --accent-coral: #ff7c53;
 }
 
 html {
@@ -16,19 +17,56 @@ html {
 
 body {
   margin: 0;
-  background: var(--ink);
-  color: #fff;
-  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-display {
-  font-family: var(--font-space-grotesk), var(--font-manrope), system-ui, sans-serif;
+.burnwe-hero-gradient {
+  background: linear-gradient(
+    180deg,
+    #ffffff 16%,
+    #fdf6ef 30%,
+    #ffdfa8 48%,
+    #ff9575 74%,
+    #f56aa6 100%
+  );
 }
 
-::selection {
-  background: var(--lime);
-  color: #000;
+.burnwe-stat-gradient {
+  background: linear-gradient(90deg, #aa53fe 0%, #ff4777 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.burnwe-coral-gradient {
+  background: linear-gradient(90deg, #ff4777 0%, #ff7c53 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.burnwe-pink-shadow {
+  box-shadow: 0 17px 24px -14px rgba(255, 71, 119, 0.75);
+}
+
+.burnwe-marquee-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 18%,
+    #000000 82%,
+    transparent 100%
+  );
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -36,18 +74,6 @@ body {
 }
 
 .no-scrollbar {
+  -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-.glass {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  backdrop-filter: blur(16px);
-}
-
-.text-gradient {
-  background: linear-gradient(90deg, #D4FF3F, #E2FF6B);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
