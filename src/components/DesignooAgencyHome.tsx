@@ -1,66 +1,119 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Menu, Play, Plus, Sparkles, X } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Clock3,
+  Menu,
+  Play,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { buildWhatsAppUrl } from "@/config/site";
 
-const PLACES = [
-  { label: "Hamilton", address: "Hamilton, Waikato, New Zealand" },
-  { label: "Christchurch", address: "Christchurch, Canterbury, New Zealand" },
-  { label: "Dunedin", address: "Dunedin, Otago, New Zealand" },
-];
-
 const FAQS = [
-  { q: "Do I need a pro camera?", a: "No, phone is enough." },
-  { q: "What if I have no clips?", a: "We send you a 1-hour shot list." },
-  { q: "Do you post for me?", a: "No, we give you ready-to-post files so your account stays safe." },
-  { q: "How do I pay?", a: "Bank Transfer, Wise, PayPal." },
+  {
+    q: "Do I need a pro camera?",
+    a: "No — raw phone clips from your detailing bay (water beading, 50/50 paint correction, PPF squeegee passes, steam extraction) work best.",
+  },
+  {
+    q: "What if I don't have clips ready?",
+    a: "We send you a simple 1-hour detailing shot list so you can film 10–15 quick clips between jobs on any smartphone.",
+  },
+  {
+    q: "Do you need my Instagram or TikTok login?",
+    a: "Never. We deliver finished vertical Reels, custom covers, hooks, captions, and the exact posting order so your account stays 100% secure.",
+  },
+  {
+    q: "Which detailing services do you focus on?",
+    a: "High-ticket jobs: ceramic coatings, multi-stage paint correction, paint protection film (PPF), and full interior restorations.",
+  },
+  {
+    q: "How do I pay and receive the files?",
+    a: "Simple upfront payment via Bank Transfer, Wise, or PayPal. Finished Reels are delivered ready-to-post via Google Drive or email.",
+  },
 ];
 
 const REELS = [
-  { label: "Correction", time: "0:15", tone: "from-[#1A1A1A] via-[#232323] to-[#3A3A12]", note: "Swirl reveal" },
-  { label: "Ceramic", time: "0:12", tone: "from-[#171717] via-[#26261A] to-[#4A4A16]", note: "Beading test" },
-  { label: "Interior", time: "0:15", tone: "from-[#101010] via-[#242410] to-[#D4FF3F]", note: "Before / after" },
-  { label: "PPF", time: "0:18", tone: "from-[#171717] via-[#26261A] to-[#4A4A16]", note: "Install" },
-  { label: "Foam", time: "0:11", tone: "from-[#1A1A1A] via-[#232323] to-[#3A3A12]", note: "Wash" },
+  {
+    label: "Correction",
+    time: "0:15",
+    note: "50/50 swirl reveal",
+    image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
+  },
+  {
+    label: "PPF",
+    time: "0:18",
+    note: "Self-healing film",
+    image: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
+  },
+  {
+    label: "Ceramic",
+    time: "0:12",
+    note: "Hydrophobic bead test",
+    image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
+  },
+  {
+    label: "Interior",
+    time: "0:15",
+    note: "Steam extraction",
+    image: "/assets/0eaf888cd473cb0b-image_search_2_car_interior_detailing_steam_cleaning.png",
+  },
+  {
+    label: "Gloss",
+    time: "0:11",
+    note: "Final mirror walkaround",
+    image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
+  },
 ];
 
-type Inquiry = { name: string; instagram: string; city: string; service: string; plan: string; message: string };
+const BATCH_FORMATS = [
+  {
+    count: "4 Reels",
+    title: "Ceramic / Beading",
+    hook: "“Watch water sheet right off a 5-year ceramic coat.”",
+    image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
+  },
+  {
+    count: "3 Reels",
+    title: "Paint Correction",
+    hook: "“Heavy swirls out. Deep mirror finish in 4 hours.”",
+    image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
+  },
+  {
+    count: "3 Reels",
+    title: "Interior Deep Clean",
+    hook: "“This neglected cabin took 3 hours — watch it reset in 15s.”",
+    image: "/assets/0eaf888cd473cb0b-image_search_2_car_interior_detailing_steam_cleaning.png",
+  },
+  {
+    count: "2 Reels",
+    title: "PPF & Protection",
+    hook: "“Front-end PPF installed. Zero stone chips on the highway.”",
+    image: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
+  },
+];
 
-function CityMap() {
-  return (
-    <div className="space-y-3">
-      {PLACES.map((place, i) => (
-        <div key={place.label} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#D4FF3F] text-base font-bold text-black">
-            {i + 1}
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-xl font-bold">{place.label}</h3>
-              <span className="rounded-full bg-[#D4FF3F] px-2.5 py-1 text-[10px] font-bold tracking-wide text-black">
-                3 SPOTS
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-[#A1A1AA] [overflow-wrap:anywhere]">{place.address}</p>
-            <p className="mt-1 text-[11px] font-bold uppercase tracking-wide text-[#D4FF3F]">
-              Approximate location (city-level)
-            </p>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+type Inquiry = {
+  name: string;
+  studio: string;
+  instagram: string;
+  service: string;
+  plan: string;
+  message: string;
+};
 
 export function DesignooAgencyHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [form, setForm] = useState<Inquiry>({
     name: "",
+    studio: "",
     instagram: "",
-    city: "",
-    service: "Ceramic",
+    service: "Ceramic Coating",
     plan: "Batch $399",
     message: "",
   });
@@ -86,13 +139,22 @@ export function DesignooAgencyHome() {
       return;
     }
 
-    const msg = `Hi Designoo! I'd like to start a detailing Reels batch.\n\n• Name: ${form.name.trim()}\n• Instagram: ${form.instagram.trim()}\n• City: ${form.city}\n• Service: ${form.service}\n• Plan: ${form.plan}${
+    const msg = `Hi Designoo! I'd like to start a car detailing Reels batch.\n\n• Name: ${form.name.trim()}${
+      form.studio.trim() ? `\n• Studio: ${form.studio.trim()}` : ""
+    }\n• Instagram: ${form.instagram.trim()}\n• Focus: ${form.service}\n• Plan: ${form.plan}${
       form.message.trim() ? `\n• Notes: ${form.message.trim()}` : ""
     }`;
 
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     setFormSent(true);
-    setForm({ name: "", instagram: "", city: "", service: "Ceramic", plan: "Batch $399", message: "" });
+    setForm({
+      name: "",
+      studio: "",
+      instagram: "",
+      service: "Ceramic Coating",
+      plan: "Batch $399",
+      message: "",
+    });
   }
 
   const inputCls =
@@ -103,7 +165,7 @@ export function DesignooAgencyHome() {
     <div className="min-h-screen overflow-x-clip bg-[#0A0A0B] text-white">
       {/* FLOATING GLASS NAV */}
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-[#111114]/80 py-2.5 pl-5 pr-2.5 shadow-[0_16px_50px_rgba(0,0,0,.55)] backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-[#111114]/85 py-2.5 pl-5 pr-2.5 shadow-[0_16px_50px_rgba(0,0,0,.55)] backdrop-blur-xl">
           <a href="#top" className="block shrink-0">
             <img
               src="/designoo-logo.png"
@@ -118,23 +180,23 @@ export function DesignooAgencyHome() {
             />
           </a>
           <nav className="hidden items-center gap-7 text-sm font-medium text-[#A1A1AA] lg:flex">
-            <a href="#work" className="hover:text-white">
-              Work
+            <a href="#batch" className="transition-colors hover:text-white">
+              Formats
             </a>
-            <a href="#how" className="hover:text-white">
+            <a href="#how" className="transition-colors hover:text-white">
               How it works
             </a>
-            <a href="#pricing" className="hover:text-white">
+            <a href="#pricing" className="transition-colors hover:text-white">
               Pricing
             </a>
-            <a href="#faq" className="hover:text-white">
+            <a href="#faq" className="transition-colors hover:text-white">
               FAQ
             </a>
           </nav>
           <div className="flex items-center gap-2">
             <a
               href="#inquiry"
-              className="hidden rounded-full bg-[#D4FF3F] px-5 py-2.5 text-sm font-bold text-black hover:bg-[#E2FF6B] sm:inline-flex"
+              className="hidden rounded-full bg-[#D4FF3F] px-5 py-2.5 text-sm font-bold text-black transition-colors hover:bg-[#E2FF6B] sm:inline-flex"
             >
               Start Batch — $399
             </a>
@@ -151,16 +213,32 @@ export function DesignooAgencyHome() {
         {menuOpen && (
           <nav className="mx-auto mt-2 max-w-6xl rounded-[24px] border border-white/10 bg-[#111114]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden">
             <div className="flex flex-col gap-1 text-[15px] font-medium">
-              <button type="button" onClick={() => goTo("work")} className="rounded-xl px-3 py-3 text-left hover:bg-white/5">
-                Work
+              <button
+                type="button"
+                onClick={() => goTo("batch")}
+                className="rounded-xl px-3 py-3 text-left hover:bg-white/5"
+              >
+                Formats
               </button>
-              <button type="button" onClick={() => goTo("how")} className="rounded-xl px-3 py-3 text-left hover:bg-white/5">
+              <button
+                type="button"
+                onClick={() => goTo("how")}
+                className="rounded-xl px-3 py-3 text-left hover:bg-white/5"
+              >
                 How it works
               </button>
-              <button type="button" onClick={() => goTo("pricing")} className="rounded-xl px-3 py-3 text-left hover:bg-white/5">
+              <button
+                type="button"
+                onClick={() => goTo("pricing")}
+                className="rounded-xl px-3 py-3 text-left hover:bg-white/5"
+              >
                 Pricing
               </button>
-              <button type="button" onClick={() => goTo("faq")} className="rounded-xl px-3 py-3 text-left hover:bg-white/5">
+              <button
+                type="button"
+                onClick={() => goTo("faq")}
+                className="rounded-xl px-3 py-3 text-left hover:bg-white/5"
+              >
                 FAQ
               </button>
               <button
@@ -179,34 +257,34 @@ export function DesignooAgencyHome() {
         {/* HERO */}
         <section className="relative overflow-hidden">
           <div
-            className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#D4FF3F]/10 blur-[110px]"
+            className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[#D4FF3F]/12 blur-[110px]"
             aria-hidden="true"
           />
           <div className="relative mx-auto max-w-7xl px-4 pb-8 pt-10 text-center sm:px-6 sm:pt-14">
-            <p className="mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white/90 [overflow-wrap:anywhere]">
-              <span className="h-2 w-2 rounded-full bg-[#D4FF3F]" /> FOR NZ DETAILING STUDIOS · HAMILTON · CHRISTCHURCH · DUNEDIN
+            <p className="mx-auto inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold tracking-wide text-white/90 [overflow-wrap:anywhere]">
+              <span className="h-2 w-2 rounded-full bg-[#D4FF3F]" /> FOR CAR DETAILING STUDIOS · CERAMIC · PPF · CORRECTION
             </p>
             <h1 className="font-display mx-auto mt-6 max-w-5xl text-[clamp(2.7rem,7.5vw,5.4rem)] font-extrabold leading-[0.98] tracking-[-0.04em]">
-              Turn clips into
+              Turn bay clips into
               <br />
-              <span className="text-[#D4FF3F]">bookings.</span>
+              <span className="text-[#D4FF3F]">booked bays.</span>
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#A1A1AA] sm:text-lg">
-              Short-Form Video &amp; Social Media Agency for NZ detailing shops. 12 Reels in 7 days — hooks, captions, covers and posting order.
+              Short-Form Video &amp; Social Media Agency built exclusively for car detailing shops. 12 Reels — hooks, captions, covers and posting order.
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <a
                 href="#inquiry"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4FF3F] px-7 py-4 text-sm font-bold text-black hover:bg-[#E2FF6B] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#D4FF3F] px-7 py-4 text-sm font-bold text-black transition-colors hover:bg-[#E2FF6B] sm:w-auto"
               >
-                Start Batch — $399 NZD <ArrowRight className="h-4 w-4" />
+                Start Batch — $399 <ArrowRight className="h-4 w-4" />
               </a>
               <button
                 type="button"
-                onClick={() => goTo("work")}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-semibold hover:bg-white/10 sm:w-auto"
+                onClick={() => goTo("batch")}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-7 py-4 text-sm font-semibold transition-colors hover:bg-white/10 sm:w-auto"
               >
-                See the work
+                See Reel Formats
               </button>
             </div>
             <p className="mt-5 text-xs font-medium text-[#A1A1AA] [overflow-wrap:anywhere]">
@@ -214,7 +292,7 @@ export function DesignooAgencyHome() {
             </p>
           </div>
 
-          {/* REEL CAROUSEL — 5 vertical cards, centre in focus */}
+          {/* REEL CAROUSEL — 5 vertical detailing cards, centre in focus */}
           <div className="relative mx-auto max-w-6xl px-4 pb-10 sm:px-6">
             <div className="no-scrollbar flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-1 py-3 sm:justify-center sm:gap-4">
               {REELS.map((reel, i) => {
@@ -225,28 +303,32 @@ export function DesignooAgencyHome() {
                     key={reel.label}
                     className={`relative w-[158px] shrink-0 snap-center overflow-hidden rounded-[24px] border sm:w-[188px] ${
                       center
-                        ? "aspect-[9/16] border-[#D4FF3F]/40 shadow-[0_30px_70px_rgba(212,255,63,.16)]"
+                        ? "aspect-[9/16] border-[#D4FF3F]/50 shadow-[0_30px_70px_rgba(212,255,63,.18)]"
                         : near
-                        ? "aspect-[9/16] border-white/10 opacity-80 sm:scale-[.92]"
-                        : "aspect-[9/16] border-white/10 opacity-55 sm:scale-[.84]"
+                        ? "aspect-[9/16] border-white/15 opacity-90 sm:scale-[.92]"
+                        : "aspect-[9/16] border-white/10 opacity-70 sm:scale-[.84]"
                     }`}
                   >
-                    <div className={`absolute inset-0 bg-gradient-to-b ${reel.tone}`} />
+                    <img
+                      src={reel.image}
+                      alt={`${reel.label} detailing reel preview`}
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
                     <div
-                      className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,.18),transparent_55%)]"
+                      className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-black/45"
                       aria-hidden="true"
                     />
-                    <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-bold backdrop-blur">
+                    <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-bold backdrop-blur">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#D4FF3F]" />
                       {reel.label}
                     </div>
-                    <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2 py-1 text-[11px] font-bold backdrop-blur">
+                    <span className="absolute right-3 top-3 rounded-full bg-black/65 px-2 py-1 text-[11px] font-bold backdrop-blur">
                       {reel.time}
                     </span>
                     <div className="absolute inset-0 grid place-items-center">
                       <span
                         className={`grid place-items-center rounded-full shadow-xl ${
-                          center ? "h-14 w-14 bg-[#D4FF3F] text-black" : "h-11 w-11 bg-white text-black"
+                          center ? "h-14 w-14 bg-[#D4FF3F] text-black" : "h-11 w-11 bg-white/95 text-black"
                         }`}
                       >
                         <Play className="ml-0.5 h-5 w-5 fill-current" />
@@ -254,8 +336,8 @@ export function DesignooAgencyHome() {
                     </div>
                     <div className="absolute inset-x-0 bottom-0 p-3.5 text-left">
                       <p className="text-sm font-bold">{reel.label} Reel</p>
-                      <p className="mt-0.5 text-xs text-white/65">{reel.note}</p>
-                      <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/20">
+                      <p className="mt-0.5 text-xs text-white/75">{reel.note}</p>
+                      <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/25">
                         <div className="h-full w-2/3 rounded-full bg-[#D4FF3F]" />
                       </div>
                     </div>
@@ -263,13 +345,13 @@ export function DesignooAgencyHome() {
                 );
               })}
             </div>
-            <div className="mt-2 flex items-center justify-center gap-6 text-xs font-semibold text-[#A1A1AA]">
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-[#A1A1AA] sm:gap-6">
               <span>
-                <strong className="text-white">12 Reels</strong> in 7 days
+                <strong className="text-white">12 Reels</strong> per batch
               </span>
               <span className="h-1 w-1 rounded-full bg-white/25" />
               <span>
-                <strong className="text-white">3 Cities</strong> only
+                <strong className="text-white">4 Formats</strong> built to book
               </span>
               <span className="h-1 w-1 rounded-full bg-white/25" />
               <span>
@@ -280,51 +362,62 @@ export function DesignooAgencyHome() {
         </section>
 
         {/* MARQUEE */}
-        <section aria-label="Services" className="border-y border-black/20 bg-[#D4FF3F] py-3.5 text-black">
+        <section aria-label="Detailing services" className="border-y border-black/20 bg-[#D4FF3F] py-3.5 text-black">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-y-1 font-display text-base font-extrabold tracking-tight sm:text-xl">
-            {["CERAMIC", "CORRECTION", "PPF", "INTERIOR", "12 REELS", "7 DAYS"].map((word) => (
-              <span key={word} className="flex items-center">
-                <span className="px-4 sm:px-5">{word}</span>
-                <Sparkles className="h-4 w-4 fill-black" />
-              </span>
-            ))}
+            {["CERAMIC COATING", "PAINT CORRECTION", "PPF", "INTERIOR STEAM", "12 REELS", "ZERO LOGINS"].map(
+              (word) => (
+                <span key={word} className="flex items-center">
+                  <span className="px-4 sm:px-5">{word}</span>
+                  <Sparkles className="h-4 w-4 fill-black" />
+                </span>
+              )
+            )}
           </div>
         </section>
 
         {/* WHAT'S IN THE BATCH */}
-        <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
+        <section id="batch" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-[#D4FF3F]">The batch</p>
+              <p className="text-sm font-semibold text-[#D4FF3F]">The detailing batch</p>
               <h2 className="font-display mt-3 text-[clamp(2rem,5vw,3.2rem)] font-extrabold leading-[1.02] tracking-tight">
                 What is in 12 Reels
               </h2>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-              Four formats. One posting order. Built to book ceramic, correction and PPF work.
+              Four detailing formats engineered to convert car owners into ceramic, correction, and PPF bookings.
             </p>
           </div>
-          <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { count: "4 Reels", title: "Ceramic / Beading", hook: "“Watch water run off a fresh ceramic coat.”" },
-              { count: "3 Reels", title: "Correction", hook: "“Swirls out. Mirror in 4 hours.”" },
-              { count: "3 Reels", title: "Interior", hook: "“This interior took 3 hours. Watch it in 20 seconds.”" },
-              { count: "2 Reels", title: "PPF / Foam", hook: "“PPF on. No more stone chips.”" },
-            ].map((c) => (
-              <article key={c.title} className="rounded-[24px] border border-white/10 bg-[#111114] p-5">
-                <span className="inline-block rounded-full bg-[#D4FF3F] px-3 py-1 text-xs font-bold text-black">
-                  {c.count}
-                </span>
-                <h3 className="mt-4 text-lg font-bold">{c.title}</h3>
-                <p className="mt-2 text-[15px] italic leading-snug text-[#A1A1AA] [overflow-wrap:anywhere]">
-                  {c.hook}
-                </p>
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {BATCH_FORMATS.map((c) => (
+              <article
+                key={c.title}
+                className="group overflow-hidden rounded-[24px] border border-white/10 bg-[#111114] transition-colors hover:border-[#D4FF3F]/35"
+              >
+                <div className="relative h-44 w-full overflow-hidden">
+                  <img
+                    src={c.image}
+                    alt={c.title}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-[#111114] via-black/30 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-4 top-4 inline-block rounded-full bg-[#D4FF3F] px-3 py-1 text-xs font-bold text-black">
+                    {c.count}
+                  </span>
+                </div>
+                <div className="p-5 pt-3">
+                  <h3 className="text-lg font-bold">{c.title}</h3>
+                  <p className="mt-2 text-[15px] italic leading-snug text-[#A1A1AA] [overflow-wrap:anywhere]">
+                    {c.hook}
+                  </p>
+                </div>
               </article>
             ))}
           </div>
         </section>
-
-        {/* WORK — HIDDEN UNTIL FIRST CLIENT REEL IS READY */}
 
         {/* HOW IT WORKS */}
         <section id="how" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
@@ -337,14 +430,26 @@ export function DesignooAgencyHome() {
                 </h2>
               </div>
               <span className="rounded-full bg-[#D4FF3F] px-4 py-2 text-xs font-bold text-black">
-                12 Reels · 7 days
+                12 Reels · Ready to post
               </span>
             </div>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
               {[
-                { n: "01", t: "Send Clips", d: "Send 10–15 raw clips via Google Drive / Email." },
-                { n: "02", t: "We Edit", d: "Hooks, captions, audio, covers, CTA. 1 round of edits." },
-                { n: "03", t: "You Post + Book", d: "Post 3–4 per week in our order. We never log in." },
+                {
+                  n: "01",
+                  t: "Send Bay Clips",
+                  d: "Send 10–15 raw phone clips from your shop via Google Drive or email.",
+                },
+                {
+                  n: "02",
+                  t: "We Edit for Bookings",
+                  d: "Scroll-stopping hooks, captions, trending audio, covers, and CTA. 1 round of edits.",
+                },
+                {
+                  n: "03",
+                  t: "You Post + Fill Bays",
+                  d: "Post 3–4 Reels per week in our exact order. We never ask for logins.",
+                },
               ].map((s) => (
                 <article key={s.n} className="rounded-[24px] border border-white/10 bg-[#0A0A0B] p-6">
                   <div className="flex items-center justify-between">
@@ -362,11 +467,11 @@ export function DesignooAgencyHome() {
         {/* PRICING */}
         <section id="pricing" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold text-[#D4FF3F]">Pricing · NZD, simple</p>
+            <p className="text-sm font-semibold text-[#D4FF3F]">Pricing · Simple &amp; transparent</p>
             <h2 className="font-display mt-3 text-[clamp(2rem,5vw,3.2rem)] font-extrabold tracking-tight">
               Pick your start
             </h2>
-            <p className="mt-3 text-[#A1A1AA]">One ceramic job pays for the whole batch.</p>
+            <p className="mt-3 text-[#A1A1AA]">One ceramic coating or PPF job pays for the entire batch.</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-3 lg:items-stretch">
             <article className="flex flex-col rounded-[28px] border border-white/10 bg-[#111114] p-6 sm:p-7">
@@ -374,15 +479,15 @@ export function DesignooAgencyHome() {
                 PAID TEST
               </span>
               <h3 className="font-display mt-5 text-2xl font-extrabold">Test</h3>
-              <p className="mt-3 text-5xl font-extrabold">
-                $99 <span className="text-base font-semibold text-[#A1A1AA]">NZD</span>
+              <p className="mt-3 text-5xl font-extrabold">$99</p>
+              <p className="mt-3 leading-relaxed text-[#A1A1AA]">
+                3 detailing Reels. Try us first — 100% credited if you upgrade to a batch.
               </p>
-              <p className="mt-3 leading-relaxed text-[#A1A1AA]">3 Reels. Try us. Credited if you continue.</p>
               {form.plan === "Test $99" && (
                 <p className="mt-3 w-fit rounded-full bg-white px-3 py-1 text-xs font-bold text-black">SELECTED</p>
               )}
               <button type="button" onClick={() => choosePlan("Test $99")} className="mt-auto pt-6">
-                <span className="block w-full rounded-full border border-white/15 py-3.5 text-sm font-semibold hover:bg-white/10">
+                <span className="block w-full rounded-full border border-white/15 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10">
                   Try 3 Reels for $99
                 </span>
               </button>
@@ -393,18 +498,16 @@ export function DesignooAgencyHome() {
                 MOST POPULAR
               </span>
               <h3 className="font-display mt-5 text-2xl font-extrabold">Batch</h3>
-              <p className="mt-3 text-5xl font-extrabold">
-                $399 <span className="text-base font-semibold text-black/70">NZD</span>
-              </p>
-              <p className="mt-3 leading-relaxed text-black/75">
-                12 Reels. 7 days, 1 round edits, captions + covers.
+              <p className="mt-3 text-5xl font-extrabold">$399</p>
+              <p className="mt-3 leading-relaxed text-black/80">
+                12 detailing Reels, custom hooks, captions, covers, 1 round of edits &amp; posting order.
               </p>
               {form.plan === "Batch $399" && (
                 <p className="mt-3 w-fit rounded-full bg-black px-3 py-1 text-xs font-bold text-white">SELECTED</p>
               )}
               <button type="button" onClick={() => choosePlan("Batch $399")} className="mt-auto pt-6">
-                <span className="block w-full rounded-full bg-black py-3.5 text-sm font-semibold text-white">
-                  Get my batch
+                <span className="block w-full rounded-full bg-black py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
+                  Get my 12-Reel batch
                 </span>
               </button>
             </article>
@@ -415,14 +518,16 @@ export function DesignooAgencyHome() {
               </span>
               <h3 className="font-display mt-5 text-2xl font-extrabold">Monthly</h3>
               <p className="mt-3 text-5xl font-extrabold">
-                $499 <span className="text-base font-semibold text-[#A1A1AA]">NZD / mo</span>
+                $499 <span className="text-base font-semibold text-[#A1A1AA]">/ mo</span>
               </p>
-              <p className="mt-3 leading-relaxed text-[#A1A1AA]">12 Reels / month. No contract. Cancel anytime.</p>
+              <p className="mt-3 leading-relaxed text-[#A1A1AA]">
+                12 fresh detailing Reels every month. No lock-in contract. Cancel anytime.
+              </p>
               {form.plan === "Monthly $499" && (
                 <p className="mt-3 w-fit rounded-full bg-white px-3 py-1 text-xs font-bold text-black">SELECTED</p>
               )}
               <button type="button" onClick={() => choosePlan("Monthly $499")} className="mt-auto pt-6">
-                <span className="block w-full rounded-full border border-white/15 py-3.5 text-sm font-semibold hover:bg-white/10">
+                <span className="block w-full rounded-full border border-white/15 py-3.5 text-sm font-semibold transition-colors hover:bg-white/10">
                   Go monthly after batch
                 </span>
               </button>
@@ -471,10 +576,12 @@ export function DesignooAgencyHome() {
             <h2 className="font-display mx-auto max-w-2xl text-[clamp(2rem,5vw,3.4rem)] font-extrabold leading-[1.02] tracking-tight">
               Ready to fill your calendar?
             </h2>
-            <p className="mx-auto mt-3 max-w-xl text-black/75">Send 10 clips. Get 12 Reels. Book more ceramics.</p>
+            <p className="mx-auto mt-3 max-w-xl text-black/75">
+              Send 10 bay clips. Get 12 Reels. Book more ceramic &amp; PPF jobs.
+            </p>
             <a
               href="#inquiry"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 text-sm font-bold text-white shadow-xl"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-7 py-4 text-sm font-bold text-white shadow-xl transition-opacity hover:opacity-90"
             >
               Start My Batch — $399 <ArrowRight className="h-4 w-4" />
             </a>
@@ -484,35 +591,35 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* INQUIRY + CITIES */}
+        {/* INQUIRY */}
         <section id="inquiry" className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 sm:pb-20">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
             <div>
               <p className="text-sm font-semibold text-[#D4FF3F]">Start your batch</p>
               <h2 className="font-display mt-3 text-[clamp(2rem,5vw,3rem)] font-extrabold leading-tight tracking-tight">
-                Tell us about your studio
+                Tell us about your detailing studio
               </h2>
               <p className="mt-3 leading-relaxed text-[#A1A1AA]">
-                Tell us about your studio and the plan you want. We reply within 24 hours. NZ time.
+                Tell us what services you want more bookings for and pick your plan. We reply in minutes.
               </p>
               <div className="mt-6 space-y-3 text-sm font-semibold">
                 <p className="flex items-center gap-2">
                   <Clock3 className="h-4 w-4 text-[#D4FF3F]" /> Delivered in 24 hours
                 </p>
                 <p className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-[#D4FF3F]" /> Captions + trending audio included
+                  <Check className="h-4 w-4 text-[#D4FF3F]" /> Hooks, captions &amp; trending audio included
                 </p>
                 <p className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-[#D4FF3F]" /> No contract
+                  <Check className="h-4 w-4 text-[#D4FF3F]" /> No contract · Zero account logins
                 </p>
               </div>
               <div className="mt-7 rounded-[20px] border border-white/10 bg-[#111114] p-5">
-                <p className="text-sm font-semibold text-[#A1A1AA]">Cities</p>
+                <p className="text-sm font-semibold text-[#D4FF3F]">Car Detailing Focus</p>
                 <h3 className="mt-2 text-xl font-bold">
-                  Now taking detailing studios across New Zealand
+                  Built exclusively for car detailing studios worldwide
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#A1A1AA]">
-                  Now taking 9 studios for the first batch to keep delivery at 7 days.
+                  We cap each batch at 9 detailing shops so every ceramic, paint correction, interior, and PPF reel gets full attention.
                 </p>
               </div>
             </div>
@@ -539,26 +646,26 @@ export function DesignooAgencyHome() {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block text-sm font-semibold">City</span>
+                  <span className="mb-1.5 block text-sm font-semibold">Studio name</span>
                   <input
-                    required
-                    value={form.city}
-                    onChange={(e) => setForm({ ...form, city: e.target.value })}
+                    value={form.studio}
+                    onChange={(e) => setForm({ ...form, studio: e.target.value })}
                     className={inputCls}
-                    placeholder="Your city / town"
+                    placeholder="Apex Auto Detailing"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1.5 block text-sm font-semibold">What you do</span>
+                  <span className="mb-1.5 block text-sm font-semibold">Primary service</span>
                   <select
                     value={form.service}
                     onChange={(e) => setForm({ ...form, service: e.target.value })}
                     className={selectCls}
                   >
-                    <option>Ceramic</option>
-                    <option>Correction</option>
+                    <option>Ceramic Coating</option>
+                    <option>Paint Correction</option>
                     <option>PPF</option>
-                    <option>Interior</option>
+                    <option>Full Interior</option>
+                    <option>All Detailing Services</option>
                   </select>
                 </label>
                 <label className="block sm:col-span-2">
@@ -598,7 +705,7 @@ export function DesignooAgencyHome() {
               )}
               <button
                 type="submit"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#D4FF3F] py-4 font-bold text-black"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#D4FF3F] py-4 font-bold text-black transition-colors hover:bg-[#E2FF6B]"
               >
                 Send inquiry <ArrowRight className="h-4 w-4" />
               </button>
@@ -628,11 +735,11 @@ export function DesignooAgencyHome() {
                 />
               </a>
               <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#A1A1AA]">
-                Short-Form Video and Social Media Agency for NZ Detailing.
+                Short-Form Video &amp; Social Media Studio for Car Detailing Shops.
               </p>
               <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#D4FF3F]/25 bg-[#D4FF3F]/10 px-3 py-1 text-xs font-semibold text-[#D4FF3F]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D4FF3F]" />
-                7-Day Reel Turnaround
+                Car Detailing Reels Studio
               </div>
               <div className="mt-5 flex items-center gap-3">
                 <a
@@ -673,26 +780,41 @@ export function DesignooAgencyHome() {
             <div>
               <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Product</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
-                <button type="button" onClick={() => choosePlan("Batch $399")} className="block transition-colors hover:text-[#D4FF3F]">
+                <button
+                  type="button"
+                  onClick={() => choosePlan("Batch $399")}
+                  className="block transition-colors hover:text-[#D4FF3F]"
+                >
                   Batch $399
                 </button>
-                <button type="button" onClick={() => choosePlan("Monthly $499")} className="block transition-colors hover:text-[#D4FF3F]">
+                <button
+                  type="button"
+                  onClick={() => choosePlan("Monthly $499")}
+                  className="block transition-colors hover:text-[#D4FF3F]"
+                >
                   Monthly $499
                 </button>
-                <button type="button" onClick={() => choosePlan("Test $99")} className="block transition-colors hover:text-[#D4FF3F]">
+                <button
+                  type="button"
+                  onClick={() => choosePlan("Test $99")}
+                  className="block transition-colors hover:text-[#D4FF3F]"
+                >
                   Test $99
                 </button>
               </div>
             </div>
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Cities</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-white/90">Formats</h3>
               <div className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
-                <a href="#inquiry" className="block transition-colors hover:text-[#D4FF3F]">
-                  NZ-wide
+                <a href="#batch" className="block transition-colors hover:text-[#D4FF3F]">
+                  Ceramic Coating
                 </a>
-                <p className="text-xs leading-relaxed text-[#A1A1AA]/80">
-                  Hamilton · Christchurch · Dunedin · + all NZ
-                </p>
+                <a href="#batch" className="block transition-colors hover:text-[#D4FF3F]">
+                  Paint Correction
+                </a>
+                <a href="#batch" className="block transition-colors hover:text-[#D4FF3F]">
+                  PPF &amp; Interior
+                </a>
               </div>
             </div>
             <div>
@@ -720,8 +842,11 @@ export function DesignooAgencyHome() {
           <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-[#A1A1AA] sm:flex-row">
             <p className="[overflow-wrap:anywhere]">© 2026 Designoo — designoo.xyz</p>
             <div className="flex items-center gap-5">
-              <a href="#work" className="transition-colors hover:text-white">
-                Work
+              <a href="#batch" className="transition-colors hover:text-white">
+                Formats
+              </a>
+              <a href="#how" className="transition-colors hover:text-white">
+                How it works
               </a>
               <a href="#pricing" className="transition-colors hover:text-white">
                 Pricing

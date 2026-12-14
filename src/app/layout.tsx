@@ -15,18 +15,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Turn Clips Into Bookings | NZ Detailing Reels Studio",
+  title: "Designoo — Car Detailing Reels Studio | Turn Clips Into Bookings",
   description:
-    "Short-Form Video & Social Media Agency for NZ detailing shops. 12 Reels in 7 days — hooks, captions, covers and posting order.",
+    "Short-Form Video & Social Media Agency built exclusively for car detailing studios. 12 Reels — hooks, captions, covers and posting order.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Turn Clips Into Bookings",
+    title: "Designoo — Car Detailing Reels Studio",
     description:
-      "12 Reels in 7 days for NZ detailing shops. No contract, no logins needed.",
+      "Turn raw phone clips into 12 booking-focused Reels for your car detailing studio. No contract, no logins needed.",
     type: "website",
     url: "https://designoo.xyz",
   },
