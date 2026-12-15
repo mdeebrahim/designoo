@@ -7,16 +7,16 @@ import {
   ChevronDown,
   Clock3,
   Film,
-  Globe,
   Layers,
   Menu,
   MessageCircle,
   Play,
   Send,
-  ShieldCheck,
   Sparkles,
   Star,
+  UploadCloud,
   Video,
+  Wand2,
   X,
 } from "lucide-react";
 import { buildWhatsAppUrl } from "@/config/site";
@@ -26,30 +26,40 @@ const HERO_CARDS = [
     label: "Paint Correction",
     time: "0:15",
     metric: "Swirl Removal",
+    hook: "“Watch 4 years of tunnel-wash swirls vanish under the scan light.”",
+    structure: "2s 50/50 tape pull → DA rotary close-up → LED reflection reveal → DM CTA",
     image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
   },
   {
     label: "PPF Install",
     time: "0:18",
     metric: "Stone Chip Shield",
+    hook: "“This Porsche bumper will never see a rock chip again.”",
+    structure: "Slip spray macro → seamless squeegee pass → tucked edge check → Quote CTA",
     image: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
   },
   {
     label: "Ceramic Coating",
     time: "0:12",
     metric: "Hydrophobic Beads",
+    hook: "“Watch water run straight off a fresh 5-year ceramic coat.”",
+    structure: "High-pressure hose bead test → gloss depth pan → package breakdown",
     image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
   },
   {
     label: "Interior Steam",
     time: "0:15",
     metric: "Cabin Reset",
+    hook: "“This family SUV took 3 hours — watch the cabin reset in 15 seconds.”",
+    structure: "ASMR brush + steam extraction → matte leather wipe → clean reveal",
     image: "/assets/0eaf888cd473cb0b-image_search_2_car_interior_detailing_steam_cleaning.png",
   },
   {
     label: "Mirror Gloss",
     time: "0:11",
     metric: "Showroom Finish",
+    hook: "“Uncut reflection walkaround straight out of our coating bay.”",
+    structure: "Beat-drop roll-out → fender mirror reflection → handover booking callout",
     image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
   },
 ];
@@ -62,28 +72,126 @@ const TRUST_SERVICES = [
   "Wheel & Caliper",
   "Showroom Handover",
   "Headlight Restoration",
+  "Engine Bay Detail",
 ];
 
-const WHY_CHOOSE = [
+function WhyIllustration({ variant }: { variant: "roi" | "niche" | "bespoke" | "speed" }) {
+  if (variant === "roi") {
+    return (
+      <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="whyRoiGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FF4777" />
+            <stop offset="1" stopColor="#AA53FE" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#whyRoiGrad)" fillOpacity="0.12" />
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#FFFFFF" stroke="#FF4777" strokeOpacity="0.25" />
+        <path
+          d="M21 38L28 31L33 35L43 24"
+          stroke="url(#whyRoiGrad)"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="M37 24H43V30" stroke="#FF4777" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="21" cy="38" r="2.5" fill="#AA53FE" />
+        <circle cx="43" cy="24" r="2.5" fill="#FF4777" />
+      </svg>
+    );
+  }
+  if (variant === "niche") {
+    return (
+      <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="whyNicheGrad" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#FF7C53" />
+            <stop offset="1" stopColor="#FF4777" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#whyNicheGrad)" fillOpacity="0.12" />
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#FFFFFF" stroke="#FF4777" strokeOpacity="0.25" />
+        <path
+          d="M32 19L43 23.5V31.5C43 38.5 38.2 43.8 32 45.5C25.8 43.8 21 38.5 21 31.5V23.5L32 19Z"
+          fill="url(#whyNicheGrad)"
+          fillOpacity="0.16"
+          stroke="url(#whyNicheGrad)"
+          strokeWidth="2.4"
+          strokeLinejoin="round"
+        />
+        <path d="M27.5 32L30.8 35.2L37 28.8" stroke="#111114" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (variant === "bespoke") {
+    return (
+      <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="whyCutGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#AA53FE" />
+            <stop offset="1" stopColor="#FF4777" />
+          </linearGradient>
+        </defs>
+        <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#whyCutGrad)" fillOpacity="0.12" />
+        <rect x="12" y="12" width="40" height="40" rx="12" fill="#FFFFFF" stroke="#AA53FE" strokeOpacity="0.25" />
+        <rect x="20" y="21" width="24" height="17" rx="4" fill="url(#whyCutGrad)" fillOpacity="0.15" stroke="url(#whyCutGrad)" strokeWidth="2.2" />
+        <path d="M29.5 26.2L36 29.5L29.5 32.8V26.2Z" fill="#FF4777" />
+        <path d="M21 43H43" stroke="#111114" strokeWidth="2.2" strokeLinecap="round" />
+        <circle cx="34" cy="43" r="2.5" fill="#FF4777" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="whySpeedGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FF4777" />
+          <stop offset="1" stopColor="#FF7C53" />
+        </linearGradient>
+      </defs>
+      <rect x="6" y="6" width="52" height="52" rx="16" fill="url(#whySpeedGrad)" fillOpacity="0.12" />
+      <rect x="12" y="12" width="40" height="40" rx="12" fill="#FFFFFF" stroke="#FF4777" strokeOpacity="0.25" />
+      <circle cx="32" cy="32" r="11" fill="url(#whySpeedGrad)" fillOpacity="0.14" stroke="url(#whySpeedGrad)" strokeWidth="2.4" />
+      <path d="M32 26V32.5L36.5 35" stroke="#111114" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="43" cy="21" r="3" fill="#FF4777" />
+    </svg>
+  );
+}
+
+const WHY_CHOOSE: {
+  num: string;
+  tag: string;
+  title: string;
+  desc: string;
+  variant: "roi" | "niche" | "bespoke" | "speed";
+}[] = [
   {
-    title: "Booking-First Quality",
-    desc: "We edit detailing clips to drive real DMs and quote requests—because clean transitions mean nothing unless they fill your bays.",
-    icon: Sparkles,
+    num: "01",
+    tag: "BOOKING ROI",
+    title: "Conversion-First Edits",
+    desc: "We don't just slap filters on raw video. Every hook, sound cue, and reveal is paced to pull ceramic and PPF quote DMs.",
+    variant: "roi",
   },
   {
-    title: "100% Detailing Focus",
-    desc: "We understand 2-stage paint correction, SiO₂ curing, self-healing PPF, and steam extraction—zero hand-holding required.",
-    icon: ShieldCheck,
+    num: "02",
+    tag: "AUTO SPECIALISTS",
+    title: "100% Detailing Fluency",
+    desc: "We know 2-stage paint correction, SiO₂ flash times, tucked PPF edges, and steam extraction—zero hand-holding needed.",
+    variant: "niche",
   },
   {
-    title: "Custom Cut, No Templates",
-    desc: "Every Reel is built around your shop’s actual bay footage, with tailored opening hooks, pacing, and sound design.",
-    icon: Layers,
+    num: "03",
+    tag: "BESPOKE CUTS",
+    title: "Real Bay Clips, Zero Templates",
+    desc: "Every Reel is custom-cut from your own smartphone footage with branded covers, clean captions, and bespoke audio timing.",
+    variant: "bespoke",
   },
   {
-    title: "Zero Logins & Fast Delivery",
-    desc: "Send phone clips via Drive or email and receive ready-to-post vertical files in 24 hours. Works for detailing shops anywhere.",
-    icon: Globe,
+    num: "04",
+    tag: "ZERO LOGINS",
+    title: "24h Turnaround Anywhere",
+    desc: "Drop clips via Google Drive or email and receive finished 9:16 files ready to post—built for detailing shops worldwide.",
+    variant: "speed",
   },
 ];
 
@@ -163,30 +271,39 @@ const SPECIALTIES = [
 
 const WORKFLOW_TABS: Record<
   string,
-  { step: string; title: string; desc: string }[]
+  { step: string; title: string; desc: string; icon: "upload" | "wand" | "film" | "layers" | "send" }[]
 > = {
   "12-Reel Batch": [
-    { step: "01", title: "Send Bay Clips", desc: "Upload 10–15 raw smartphone clips from your shop via Google Drive or email." },
-    { step: "02", title: "Hook & Sequence", desc: "We map out retention-tested opening lines and format mix (Ceramic, PPF, Correction, Interior)." },
-    { step: "03", title: "Pro Edit & Color", desc: "Beat-synced cuts, paint-pop grading, speed ramps, and tactile detailing sound design." },
-    { step: "04", title: "Captions & Covers", desc: "On-screen dynamic captions, custom thumbnail covers, and ready-to-paste descriptions." },
-    { step: "05", title: "Deliver & Book", desc: "Receive all finished Reels + exact posting order in 24h–7d with zero account logins." },
+    { step: "01", title: "Send Bay Clips", desc: "Upload 10–15 raw smartphone clips from your shop via Google Drive or email.", icon: "upload" },
+    { step: "02", title: "Hook & Sequence", desc: "We map retention-tested opening lines across Ceramic, PPF, Correction, and Interior.", icon: "wand" },
+    { step: "03", title: "Pro Edit & Color", desc: "Beat-synced cuts, paint-pop grading, speed ramps, and crisp detailing sound design.", icon: "film" },
+    { step: "04", title: "Captions & Covers", desc: "Dynamic on-screen captions, custom thumbnail covers, and ready-to-paste copy.", icon: "layers" },
+    { step: "05", title: "Deliver & Book", desc: "Get all finished Reels + exact posting order in 24h with zero account logins.", icon: "send" },
   ],
   "Paid Ad Creatives": [
-    { step: "01", title: "Offer Brief", desc: "Pick your highest-margin package—ceramic coating, PPF, or full correction." },
-    { step: "02", title: "3-Hook Variants", desc: "We script 3 distinct scroll-stoppers so you can test what pulls the cheapest leads." },
-    { step: "03", title: "Proof Assembly", desc: "Fast visual proof stacking beading tests, LED swirl reveals, and shop trust shots." },
-    { step: "04", title: "Direct-Response CTA", desc: "Clean on-screen offer callouts built for Instagram DM and WhatsApp lead forms." },
-    { step: "05", title: "Launch Ready", desc: "Delivered in 9:16 vertical MP4s ready to drop straight into Meta or TikTok Ads." },
+    { step: "01", title: "Offer Brief", desc: "Pick your highest-margin package—ceramic coating, PPF, or 2-stage correction.", icon: "upload" },
+    { step: "02", title: "3-Hook Variants", desc: "We script 3 distinct scroll-stoppers so you can test what pulls the cheapest leads.", icon: "wand" },
+    { step: "03", title: "Proof Assembly", desc: "Visual proof stacking beading tests, LED swirl reveals, and shop trust shots.", icon: "film" },
+    { step: "04", title: "Booking CTA", desc: "Clean on-screen offer callouts built for Instagram DM and WhatsApp lead forms.", icon: "layers" },
+    { step: "05", title: "Launch Ready", desc: "Delivered in 9:16 vertical MP4s ready to drop straight into Meta or TikTok Ads.", icon: "send" },
   ],
   "Monthly Partner": [
-    { step: "01", title: "Shot List", desc: "Monthly filming checklist tailored to upcoming cars booked into your detailing bays." },
-    { step: "02", title: "Drop Raw Footage", desc: "Upload phone clips throughout the week whenever you finish a standout vehicle." },
-    { step: "03", title: "Consistent Editing", desc: "12 fresh detailing Reels produced every month matching your studio's brand look." },
-    { step: "04", title: "1 Revision Round", desc: "Quick polish tweaks on text, pacing, or music so every frame reflects your standards." },
-    { step: "05", title: "Zero Lock-In", desc: "Simple month-to-month plan with priority 24-hour delivery. Cancel anytime." },
+    { step: "01", title: "Shot List", desc: "Monthly filming checklist tailored to upcoming vehicles booked into your bays.", icon: "upload" },
+    { step: "02", title: "Drop Footage", desc: "Upload phone clips throughout the week whenever you wrap up a standout car.", icon: "wand" },
+    { step: "03", title: "Consistent Editing", desc: "12 fresh detailing Reels produced every month matching your studio's brand look.", icon: "film" },
+    { step: "04", title: "1 Revision Round", desc: "Quick polish tweaks on text, pacing, or music so every frame matches your standards.", icon: "layers" },
+    { step: "05", title: "Zero Lock-In", desc: "Simple month-to-month plan with priority 24-hour delivery. Cancel anytime.", icon: "send" },
   ],
 };
+
+function WorkflowStepIcon({ kind }: { kind: "upload" | "wand" | "film" | "layers" | "send" }) {
+  const cls = "h-5 w-5 text-white";
+  if (kind === "upload") return <UploadCloud className={cls} />;
+  if (kind === "wand") return <Wand2 className={cls} />;
+  if (kind === "film") return <Film className={cls} />;
+  if (kind === "layers") return <Layers className={cls} />;
+  return <Send className={cls} />;
+}
 
 const FAQS = [
   {
@@ -237,6 +354,7 @@ export function DesignooAgencyHome() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeWorkflow, setActiveWorkflow] = useState<string>("12-Reel Batch");
   const [showAllSpecialties, setShowAllSpecialties] = useState(false);
+  const [selectedHeroIdx, setSelectedHeroIdx] = useState<number>(2);
   const [quickWaMsg, setQuickWaMsg] = useState("");
   const [form, setForm] = useState<Inquiry>({
     name: "",
@@ -296,6 +414,7 @@ export function DesignooAgencyHome() {
 
   const visibleSpecialties = showAllSpecialties ? SPECIALTIES : SPECIALTIES.slice(0, 3);
   const workflowSteps = WORKFLOW_TABS[activeWorkflow];
+  const activeCard = HERO_CARDS[selectedHeroIdx];
 
   const inputCls =
     "w-full rounded-2xl border border-[#DDD] bg-white px-4 py-3.5 text-[15px] font-normal text-black outline-none placeholder:text-[#898989] focus:border-[#FF4777] focus:ring-2 focus:ring-[#FF4777]/15";
@@ -449,21 +568,23 @@ export function DesignooAgencyHome() {
             </p>
           </div>
 
-          {/* STAGGERED OVERLAPPING VIDEO CARD SHOWCASE */}
+          {/* STAGGERED INTERACTIVE OVERLAPPING VIDEO CARD SHOWCASE */}
           <div className="mx-auto mt-10 max-w-6xl px-4 pb-8 sm:mt-14 sm:px-6 sm:pb-12">
-            <div className="no-scrollbar flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-2 pb-2 pt-4 sm:justify-center sm:gap-0">
+            <div className="no-scrollbar flex snap-x snap-mandatory items-end gap-3 overflow-x-auto px-2 pb-4 pt-4 sm:justify-center sm:gap-0">
               {HERO_CARDS.map((card, idx) => {
-                const isCenter = idx === 2;
-                const isNear = idx === 1 || idx === 3;
+                const isSelected = idx === selectedHeroIdx;
+                const isNear = Math.abs(idx - selectedHeroIdx) === 1;
                 return (
-                  <article
+                  <button
+                    type="button"
                     key={card.label}
-                    className={`group relative w-[165px] shrink-0 snap-center overflow-hidden rounded-[22px] border border-white/40 bg-[#0D0E11] shadow-2xl transition-transform duration-300 hover:-translate-y-1.5 sm:w-[205px] ${
-                      isCenter
-                        ? "z-30 aspect-[9/15] sm:mx-[-14px]"
+                    onClick={() => setSelectedHeroIdx(idx)}
+                    className={`group relative w-[165px] shrink-0 snap-center overflow-hidden rounded-[22px] border text-left shadow-2xl transition-all duration-300 sm:w-[205px] ${
+                      isSelected
+                        ? "z-30 aspect-[9/15] border-[#FF4777] ring-4 ring-white/40 sm:mx-[-14px]"
                         : isNear
-                        ? "z-20 aspect-[9/14] sm:mx-[-10px] sm:translate-y-4"
-                        : "z-10 aspect-[9/13] opacity-95 sm:translate-y-8"
+                        ? "z-20 aspect-[9/14] border-white/40 opacity-95 hover:-translate-y-1 sm:mx-[-10px] sm:translate-y-4"
+                        : "z-10 aspect-[9/13] border-white/30 opacity-85 hover:-translate-y-1 sm:translate-y-8"
                     }`}
                   >
                     <img
@@ -472,16 +593,19 @@ export function DesignooAgencyHome() {
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/30"
+                      className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/35"
                       aria-hidden="true"
                     />
+                    <span className="absolute left-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                      9:16
+                    </span>
                     <span className="absolute right-3 top-3 rounded-full bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
                       {card.time}
                     </span>
                     <div className="absolute inset-0 grid place-items-center">
                       <span
                         className={`grid place-items-center rounded-full transition-transform duration-300 group-hover:scale-110 ${
-                          isCenter
+                          isSelected
                             ? "burnwe-pink-shadow h-12 w-12 bg-[#FF4777] text-white"
                             : "h-10 w-10 bg-white/95 text-black"
                         }`}
@@ -489,15 +613,32 @@ export function DesignooAgencyHome() {
                         <Play className="ml-0.5 h-4 w-4 fill-current" />
                       </span>
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 p-3.5 text-left text-white">
+                    <div className="absolute inset-x-0 bottom-0 p-3.5 text-white">
                       <p className="text-[11px] font-medium uppercase tracking-wider text-white/75">
                         {card.metric}
                       </p>
                       <p className="text-sm font-semibold">{card.label}</p>
                     </div>
-                  </article>
+                  </button>
                 );
               })}
+            </div>
+
+            {/* Interactive Reel Script Pill */}
+            <div className="mx-auto mt-2 flex max-w-3xl flex-col items-start justify-between gap-3 rounded-2xl border border-black/10 bg-white/85 px-5 py-3.5 text-left shadow-lg backdrop-blur-md sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FF4777]">
+                  Selected Format · {activeCard.label} ({activeCard.time})
+                </p>
+                <p className="mt-0.5 text-sm font-medium text-black">{activeCard.hook}</p>
+                <p className="mt-0.5 text-xs font-light text-[#40434B]">{activeCard.structure}</p>
+              </div>
+              <a
+                href="#inquiry"
+                className="shrink-0 rounded-full bg-black px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-85"
+              >
+                Use This Format →
+              </a>
             </div>
           </div>
         </section>
@@ -509,9 +650,12 @@ export function DesignooAgencyHome() {
               Dedicated Short-Form Production For High-Ticket Detailing Bays Worldwide
             </p>
             <div className="burnwe-marquee-mask mt-6 overflow-hidden py-2">
-              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-base font-semibold tracking-tight text-black/80 sm:text-lg">
-                {TRUST_SERVICES.map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
+              <div className="animate-burnwe-marquee items-center gap-4">
+                {[...TRUST_SERVICES, ...TRUST_SERVICES].map((item, i) => (
+                  <span
+                    key={`${item}-${i}`}
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full border border-black/10 bg-[#F9F7F7] px-4 py-2 text-sm font-medium text-black/85"
+                  >
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF4777]" />
                     {item}
                   </span>
@@ -532,10 +676,13 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* WHY CHOOSE DESIGNoo? */}
-        <section id="why" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
+        {/* WHY CHOOSE DESIGNOO? — RICH FROSTED GLASS + LAYERED SVG ARTWORK OVER AMBIENT GLOW */}
+        <section id="why" className="burnwe-ambient-wash relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF4777]/20 bg-white/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#FF4777] backdrop-blur">
+              The Designoo Edge
+            </span>
+            <h2 className="mt-4 text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
               Why Choose Designoo?
             </h2>
             <p className="mt-4 text-[17px] font-light leading-relaxed text-[#40434B]">
@@ -543,26 +690,32 @@ export function DesignooAgencyHome() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article
-                  key={item.title}
-                  className="rounded-[22px] border border-[#E5E5E5] bg-white p-7 transition-shadow hover:shadow-lg"
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY_CHOOSE.map((item) => (
+              <article
+                key={item.title}
+                className="burnwe-glass-card group relative flex flex-col overflow-hidden rounded-[24px] p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <WhyIllustration variant={item.variant} />
+                  <span className="rounded-full border border-black/10 bg-white/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#40434B]">
+                    {item.num} · {item.tag}
+                  </span>
+                </div>
+                <h3 className="mt-6 text-[20px] font-bold leading-snug text-black">{item.title}</h3>
+                <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">{item.desc}</p>
+                <div
+                  className="mt-auto pt-6"
+                  aria-hidden="true"
                 >
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl border border-[#FF4777]/20 bg-[#FF4777]/10 text-[#FF4777]">
-                    <Icon className="h-6 w-6 stroke-[1.75]" />
-                  </div>
-                  <h3 className="mt-6 text-[20px] font-bold leading-snug text-black">{item.title}</h3>
-                  <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">{item.desc}</p>
-                </article>
-              );
-            })}
+                  <div className="h-[3px] w-10 rounded-full bg-gradient-to-r from-[#AA53FE] via-[#FF4777] to-[#FF7C53] opacity-50 transition-all duration-300 group-hover:w-full group-hover:opacity-100" />
+                </div>
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* HIGHLIGHT BANNER CARD (BURNWE DARK MOCKUP BANNER STYLE) */}
+        {/* HIGHLIGHT BANNER CARD */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
           <div className="relative overflow-hidden rounded-[25px] bg-[#0D0E11] px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
             <div
@@ -578,7 +731,7 @@ export function DesignooAgencyHome() {
                   From Raw Smartphone Clips to Studio-Grade Detailing Reels
                 </h3>
                 <p className="mt-4 text-[16px] font-light leading-relaxed text-white/75">
-                  Just send 10–15 clips from your phone—swirls, foam washes, ceramic application, or PPF squeeging. We deliver 12 retention-edited Reels with hooks, captions, covers, and posting order.
+                  Just send 10–15 clips from your phone—swirls, foam washes, ceramic application, or PPF squeegee passes. We deliver 12 retention-edited Reels with hooks, captions, covers, and posting order.
                 </p>
               </div>
               <div className="w-full max-w-sm rounded-[20px] border border-white/10 bg-white/5 p-6 backdrop-blur">
@@ -627,7 +780,7 @@ export function DesignooAgencyHome() {
             {VIDEO_TYPES.map((card) => (
               <article
                 key={card.title}
-                className="group overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white p-4 transition-shadow hover:shadow-xl"
+                className="group overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#0D0E11]">
                   <img
@@ -639,11 +792,11 @@ export function DesignooAgencyHome() {
                     className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15"
                     aria-hidden="true"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold text-black">
+                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-black shadow-sm">
                     {card.tag}
                   </span>
-                  <span className="absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-full bg-white text-black shadow-lg transition-transform group-hover:scale-110">
-                    <Play className="ml-0.5 h-4 w-4 fill-black" />
+                  <span className="burnwe-pink-shadow absolute bottom-3 left-3 grid h-11 w-11 place-items-center rounded-full bg-white text-black transition-all duration-300 group-hover:scale-110 group-hover:bg-[#FF4777] group-hover:text-white">
+                    <Play className="ml-0.5 h-4 w-4 fill-current" />
                   </span>
                 </div>
                 <div className="px-2 pb-2 pt-5">
@@ -713,21 +866,14 @@ export function DesignooAgencyHome() {
             {visibleSpecialties.map((spec, idx) => {
               const reversed = idx % 2 === 1;
               return (
-                <div
-                  key={spec.title}
-                  className="grid items-stretch gap-6 lg:grid-cols-2"
-                >
+                <div key={spec.title} className="grid items-stretch gap-6 lg:grid-cols-2">
                   {/* 3-Tile Media Collage */}
-                  <div
-                    className={`grid grid-cols-2 gap-3 ${
-                      reversed ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
+                  <div className={`grid grid-cols-2 gap-3 ${reversed ? "lg:order-2" : "lg:order-1"}`}>
                     <div className="overflow-hidden rounded-[20px] border border-black/5 bg-[#0D0E11]">
                       <img
                         src={spec.primaryImage}
                         alt={spec.title}
-                        className="h-full min-h-[260px] w-full object-cover"
+                        className="h-full min-h-[260px] w-full object-cover transition-transform duration-500 hover:scale-105"
                       />
                     </div>
                     <div className="grid grid-rows-2 gap-3">
@@ -735,26 +881,29 @@ export function DesignooAgencyHome() {
                         <img
                           src={spec.topImage}
                           alt={`${spec.title} detail`}
-                          className="h-full min-h-[125px] w-full object-cover"
+                          className="h-full min-h-[125px] w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </div>
                       <div className="overflow-hidden rounded-[20px] border border-black/5 bg-[#0D0E11]">
                         <img
                           src={spec.bottomImage}
                           alt={`${spec.title} finish`}
-                          className="h-full min-h-[125px] w-full object-cover"
+                          className="h-full min-h-[125px] w-full object-cover transition-transform duration-500 hover:scale-105"
                         />
                       </div>
                     </div>
                   </div>
 
-                  {/* Spacious Light Text Panel */}
+                  {/* Spacious Frosted Text Panel */}
                   <div
-                    className={`flex flex-col justify-center rounded-[20px] border border-[#E5E5E5] bg-white p-7 sm:p-10 ${
+                    className={`burnwe-glass-card flex flex-col justify-center rounded-[22px] p-7 sm:p-10 ${
                       reversed ? "lg:order-1" : "lg:order-2"
                     }`}
                   >
-                    <h3 className="text-[28px] font-bold leading-[1.2] text-black sm:text-[32px]">
+                    <span className="w-fit rounded-full bg-[#FF4777]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#FF4777]">
+                      Detailing Vertical
+                    </span>
+                    <h3 className="mt-4 text-[28px] font-bold leading-[1.2] text-black sm:text-[32px]">
                       {spec.title}
                     </h3>
                     <p className="mt-4 text-[16px] font-light leading-relaxed text-[#40434B]">
@@ -764,7 +913,7 @@ export function DesignooAgencyHome() {
                       {spec.bullets.map((b) => (
                         <li
                           key={b}
-                          className="rounded-full border border-black/10 bg-[#F9F7F7] px-3.5 py-1.5 text-xs font-medium text-black"
+                          className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-black shadow-sm"
                         >
                           {b}
                         </li>
@@ -787,14 +936,21 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* SKIP THE FORM, LET'S TALK — WHATSAPP SPLIT */}
+        {/* SKIP THE FORM, LET'S TALK — WHATSAPP SPLIT WITH AUDIO WAVE STUDIO GRAPHIC */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="rounded-[26px] border border-[#E5E5E5] bg-white p-6 sm:p-10 lg:p-12">
+          <div className="burnwe-ambient-wash rounded-[28px] border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-10 lg:p-12">
             <div className="grid items-center gap-8 lg:grid-cols-2">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FF4777]/10 px-3.5 py-1 text-xs font-semibold text-[#FF4777]">
-                  <MessageCircle className="h-3.5 w-3.5" /> Direct Chat
-                </span>
+                <div className="inline-flex items-center gap-3 rounded-full border border-[#FF4777]/20 bg-white/90 px-4 py-1.5 text-xs font-semibold text-[#FF4777] shadow-sm">
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  <span>Direct WhatsApp Studio Line</span>
+                  <span className="flex items-end gap-0.5" aria-hidden="true">
+                    <span className="h-2 w-0.5 rounded-full bg-[#FF4777]" />
+                    <span className="h-3.5 w-0.5 rounded-full bg-[#AA53FE]" />
+                    <span className="h-2.5 w-0.5 rounded-full bg-[#FF4777]" />
+                    <span className="h-3 w-0.5 rounded-full bg-[#FF7C53]" />
+                  </span>
+                </div>
                 <h2 className="mt-4 text-[clamp(1.9rem,4vw,2.6rem)] font-normal leading-tight text-black">
                   Skip the Form, Let’s Talk
                 </h2>
@@ -811,7 +967,7 @@ export function DesignooAgencyHome() {
                       key={prompt}
                       type="button"
                       onClick={() => setQuickWaMsg(`Hi Designoo! Interested in: ${prompt}`)}
-                      className="rounded-full border border-[#DDD] bg-[#F9F7F7] px-3.5 py-1.5 text-xs font-medium text-black/80 transition-colors hover:border-[#FF4777] hover:text-[#FF4777]"
+                      className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-black/85 shadow-sm transition-all hover:border-[#FF4777] hover:text-[#FF4777]"
                     >
                       + {prompt}
                     </button>
@@ -821,14 +977,16 @@ export function DesignooAgencyHome() {
 
               <form
                 onSubmit={sendQuickWhatsApp}
-                className="rounded-[22px] bg-[#0D0E11] p-6 text-white shadow-xl sm:p-7"
+                className="rounded-[24px] bg-[#0D0E11] p-6 text-white shadow-2xl sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                     <span className="text-sm font-medium">WhatsApp Message</span>
                   </div>
-                  <span className="text-xs text-white/60">Replies in minutes</span>
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/75">
+                    Replies in minutes
+                  </span>
                 </div>
                 <textarea
                   rows={3}
@@ -851,8 +1009,8 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* WORKFLOW TABS + HORIZONTAL CARDS */}
-        <section id="workflow" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24">
+        {/* WORKFLOW TABS + DIMENSIONAL STEP CARDS */}
+        <section id="workflow" className="burnwe-ambient-wash mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
               Designoo Reel Creation Workflow
@@ -872,8 +1030,8 @@ export function DesignooAgencyHome() {
                   onClick={() => setActiveWorkflow(tab)}
                   className={`rounded-full px-6 py-2.5 text-sm font-medium transition-all ${
                     active
-                      ? "bg-black text-white shadow-md"
-                      : "border border-[#DDD] bg-white text-black/80 hover:border-black/40"
+                      ? "bg-black text-white shadow-lg"
+                      : "border border-black/15 bg-white/80 text-black/80 backdrop-blur hover:border-black/40"
                   }`}
                 >
                   {tab}
@@ -882,17 +1040,28 @@ export function DesignooAgencyHome() {
             })}
           </div>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-5">
+          <div className="relative mt-12 grid gap-4 md:grid-cols-5">
+            <div
+              className="pointer-events-none absolute left-10 right-10 top-12 hidden h-[2px] bg-gradient-to-r from-[#AA53FE]/30 via-[#FF4777]/45 to-[#FF7C53]/30 md:block"
+              aria-hidden="true"
+            />
             {workflowSteps.map((item, idx) => (
               <div key={item.step} className="relative flex flex-col">
-                <article className="flex-1 rounded-[20px] border border-[#E5E5E5] bg-white p-5 transition-shadow hover:shadow-md">
-                  <span className="burnwe-stat-gradient text-2xl font-semibold">{item.step}</span>
-                  <h3 className="mt-4 text-lg font-bold text-black">{item.title}</h3>
+                <article className="burnwe-glass-card relative z-10 flex flex-1 flex-col rounded-[22px] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                  <div className="flex items-center justify-between">
+                    <span className="burnwe-pink-shadow grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-[#AA53FE] via-[#FF4777] to-[#FF7C53]">
+                      <WorkflowStepIcon kind={item.icon} />
+                    </span>
+                    <span className="text-xs font-semibold tracking-widest text-black/40">
+                      STEP {item.step}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 text-[17px] font-bold text-black">{item.title}</h3>
                   <p className="mt-2 text-sm font-light leading-relaxed text-[#40434B]">{item.desc}</p>
                 </article>
                 {idx < workflowSteps.length - 1 && (
                   <span
-                    className="hidden place-items-center md:absolute md:-right-3.5 md:top-1/2 md:z-10 md:grid md:h-7 md:w-7 md:-translate-y-1/2 md:rounded-full md:bg-black md:text-white"
+                    className="hidden place-items-center md:absolute md:-right-3.5 md:top-1/2 md:z-20 md:grid md:h-7 md:w-7 md:-translate-y-1/2 md:rounded-full md:bg-black md:text-white md:shadow-md"
                     aria-hidden="true"
                   >
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -903,7 +1072,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* PRICING SECTION */}
+        {/* PRICING SECTION WITH FULL DELIVERABLE BREAKDOWNS */}
         <section id="pricing" className="border-y border-black/5 bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
@@ -919,15 +1088,26 @@ export function DesignooAgencyHome() {
             </div>
 
             <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
-              <article className="flex flex-col rounded-[24px] border border-[#E5E5E5] bg-[#F9F7F7] p-7">
+              <article className="flex flex-col rounded-[26px] border border-[#E5E5E5] bg-[#F9F7F7] p-7 transition-shadow hover:shadow-lg">
                 <span className="w-fit rounded-full border border-black/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#40434B]">
                   PAID TEST
                 </span>
                 <h3 className="mt-5 text-2xl font-bold text-black">Test</h3>
                 <p className="mt-2 text-5xl font-light tracking-tight text-black">$99</p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">
-                  3 custom detailing Reels. Test our editing speed &amp; hooks—100% credited if you continue.
+                  Try us on 3 bay Reels before committing to a full batch.
                 </p>
+                <ul className="mt-6 space-y-2.5 border-t border-black/10 pt-5 text-sm font-normal text-[#40434B]">
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 3 Custom Detailing Reels
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Scroll-Stopping Hooks + Captions
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 100% Credited Toward Full Batch
+                  </li>
+                </ul>
                 <button
                   type="button"
                   onClick={() => choosePlan("Test $99")}
@@ -939,15 +1119,26 @@ export function DesignooAgencyHome() {
                 </button>
               </article>
 
-              <article className="relative flex flex-col rounded-[24px] bg-[#0D0E11] p-7 text-white shadow-2xl">
+              <article className="relative flex flex-col rounded-[26px] bg-[#0D0E11] p-7 text-white shadow-2xl ring-2 ring-[#FF4777]/40">
                 <span className="w-fit rounded-full bg-gradient-to-r from-[#AA53FE] to-[#FF4777] px-3.5 py-1 text-xs font-semibold text-white">
                   MOST POPULAR
                 </span>
                 <h3 className="mt-5 text-2xl font-bold">Batch</h3>
                 <p className="burnwe-coral-gradient mt-2 text-5xl font-light tracking-tight">$399</p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-white/80">
-                  12 detailing Reels with retention hooks, captions, cover art, 1 revision round &amp; posting order.
+                  Complete 12-Reel content drop engineered to fill detailing bays.
                 </p>
+                <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-sm font-light text-white/90">
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Reels (Ceramic, Correction, PPF, Interior)
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Custom Covers, Captions &amp; Trending Audio
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 1 Revision Round + Exact Posting Order
+                  </li>
+                </ul>
                 <button
                   type="button"
                   onClick={() => choosePlan("Batch $399")}
@@ -959,7 +1150,7 @@ export function DesignooAgencyHome() {
                 </button>
               </article>
 
-              <article className="flex flex-col rounded-[24px] border border-[#E5E5E5] bg-[#F9F7F7] p-7">
+              <article className="flex flex-col rounded-[26px] border border-[#E5E5E5] bg-[#F9F7F7] p-7 transition-shadow hover:shadow-lg">
                 <span className="w-fit rounded-full border border-black/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#40434B]">
                   MONTHLY
                 </span>
@@ -968,8 +1159,19 @@ export function DesignooAgencyHome() {
                   $499 <span className="text-base font-normal text-[#40434B]">/ mo</span>
                 </p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">
-                  12 fresh detailing Reels every month. Priority 24h turnaround, zero contract. Cancel anytime.
+                  Ongoing monthly content engine for busy multi-bay shops.
                 </p>
+                <ul className="mt-6 space-y-2.5 border-t border-black/10 pt-5 text-sm font-normal text-[#40434B]">
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Fresh Detailing Reels Every Month
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Priority 24-Hour Editing Queue
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> No Lock-In Contract · Cancel Anytime
+                  </li>
+                </ul>
                 <button
                   type="button"
                   onClick={() => choosePlan("Monthly $499")}
@@ -1076,7 +1278,7 @@ export function DesignooAgencyHome() {
                   </p>
                 </div>
 
-                <div className="mt-8 rounded-[20px] border border-[#E5E5E5] bg-[#F9F7F7] p-6">
+                <div className="burnwe-glass-card mt-8 rounded-[22px] p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#FF4777]">
                     Car Detailing Focus
                   </p>
