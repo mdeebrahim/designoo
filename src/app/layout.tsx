@@ -10,18 +10,18 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Video Marketing Agency for Car Detailing Studios",
+  title: "Designoo — Done-For-You Video & Social Media Agency for Car Detailing Studios",
   description:
-    "Short-form video & Reels production built exclusively for car detailing studios. Turn raw bay clips into high-ticket ceramic, paint correction, and PPF bookings.",
+    "Done-for-you short-form video, Reels editing, and social media management built exclusively for car detailing studios. Turn bay clips into ceramic, correction, and PPF bookings.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Video Marketing Agency for Car Detailing Studios",
+    title: "Designoo — Done-For-You Car Detailing Marketing Agency",
     description:
-      "Turn raw phone clips into 12 booking-focused Reels for your car detailing studio. Delivered fast with zero logins required.",
+      "You film raw bay clips on your phone. We handle editing, hooks, covers, captions, and full done-for-you posting across Reels, TikTok, and Shorts.",
     type: "website",
     url: "https://designoo.xyz",
   },

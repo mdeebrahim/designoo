@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import {
   ArrowRight,
+  Calculator,
   Check,
   ChevronDown,
   Clock3,
@@ -43,7 +44,7 @@ const HERO_CARDS = [
     time: "0:12",
     metric: "Hydrophobic Beads",
     hook: "“Watch water run straight off a fresh 5-year ceramic coat.”",
-    structure: "High-pressure hose bead test → gloss depth pan → package breakdown",
+    structure: "High-pressure hose bead test → gloss depth pan → package booking callout",
     image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
   },
   {
@@ -59,23 +60,23 @@ const HERO_CARDS = [
     time: "0:11",
     metric: "Showroom Finish",
     hook: "“Uncut reflection walkaround straight out of our coating bay.”",
-    structure: "Beat-drop roll-out → fender mirror reflection → handover booking callout",
+    structure: "Beat-drop roll-out → fender mirror reflection → handover booking CTA",
     image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
   },
 ];
 
 const TRUST_SERVICES = [
-  "Ceramic Coating",
-  "Paint Correction",
-  "Paint Protection Film",
-  "Interior Steam",
-  "Wheel & Caliper",
-  "Showroom Handover",
-  "Headlight Restoration",
-  "Engine Bay Detail",
+  "Done-For-You Editing",
+  "Ceramic Coating Reels",
+  "Paint Correction Reveals",
+  "PPF Wrap Edits",
+  "Scheduled Publishing",
+  "Interior Steam ASMR",
+  "Custom Covers & Hooks",
+  "Meta & TikTok Ads",
 ];
 
-function WhyIllustration({ variant }: { variant: "roi" | "niche" | "bespoke" | "speed" }) {
+function WhyIllustration({ variant }: { variant: "roi" | "niche" | "bespoke" | "dfy" }) {
   if (variant === "roi") {
     return (
       <svg viewBox="0 0 64 64" className="h-16 w-16" fill="none" aria-hidden="true">
@@ -163,73 +164,101 @@ const WHY_CHOOSE: {
   tag: string;
   title: string;
   desc: string;
-  variant: "roi" | "niche" | "bespoke" | "speed";
+  variant: "roi" | "niche" | "bespoke" | "dfy";
 }[] = [
   {
     num: "01",
     tag: "BOOKING ROI",
     title: "Conversion-First Edits",
-    desc: "We don't just slap filters on raw video. Every hook, sound cue, and reveal is paced to pull ceramic and PPF quote DMs.",
+    desc: "We don't just slap filters on raw video. Every hook, sound cue, and reveal is engineered to pull ceramic and PPF quote DMs.",
     variant: "roi",
   },
   {
     num: "02",
     tag: "AUTO SPECIALISTS",
     title: "100% Detailing Fluency",
-    desc: "We know 2-stage paint correction, SiO₂ flash times, tucked PPF edges, and steam extraction—zero hand-holding needed.",
+    desc: "We know 2-stage paint correction, SiO₂ flash times, tucked PPF edges, and steam extraction—zero hand-holding required.",
     variant: "niche",
   },
   {
     num: "03",
-    tag: "BESPOKE CUTS",
-    title: "Real Bay Clips, Zero Templates",
-    desc: "Every Reel is custom-cut from your own smartphone footage with branded covers, clean captions, and bespoke audio timing.",
+    tag: "HANDS-OFF DFY",
+    title: "Done-For-You Publishing",
+    desc: "From scripting hooks and custom covers to writing captions and scheduling posts—you stay in the bay while your feed grows.",
     variant: "bespoke",
   },
   {
     num: "04",
-    tag: "ZERO LOGINS",
-    title: "24h Turnaround Anywhere",
-    desc: "Drop clips via Google Drive or email and receive finished 9:16 files ready to post—built for detailing shops worldwide.",
-    variant: "speed",
+    tag: "24H FIRST EDIT",
+    title: "Built For Busy Shops",
+    desc: "Drop raw smartphone clips in WhatsApp or Drive in 5 minutes a week. First Reel ready in 24 hours—zero long-term contracts.",
+    variant: "dfy",
   },
 ];
 
-const VIDEO_TYPES = [
+type VideoFormat = {
+  title: string;
+  desc: string;
+  tag: string;
+  hook: string;
+  sequence: string;
+  goal: string;
+  image: string;
+};
+
+const VIDEO_TYPES: VideoFormat[] = [
   {
     title: "Ceramic Water-Beading Reels",
     desc: "Macro hydrophobic close-ups paired with retention hooks that convince daily drivers and enthusiasts to book coating packages.",
     tag: "4 Reels / Batch",
+    hook: "“Watch why ceramic-coated paint practically washes itself.”",
+    sequence: "0–2s: High-pressure bead macro → 2–8s: Paint gloss walkaround → 8–12s: DM quote callout",
+    goal: "Drives $800–$1,500 Ceramic Coating Inquiries",
     image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
   },
   {
     title: "50/50 Paint Correction Reveals",
     desc: "Satisfying tape-line swirl comparisons under studio inspection lights that visually prove why pro machine polishing is worth paying for.",
     tag: "3 Reels / Batch",
+    hook: "“Think automatic car washes don't hurt your paint? Look closely.”",
+    sequence: "0–3s: Scangrip swirl reveal → 3–10s: Rotary cutting & jeweling → 10–15s: Mirror peel",
+    goal: "Books Multi-Stage Paint Correction Bays",
     image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
   },
   {
     title: "PPF Installation Showcases",
     desc: "Crisp slip-solution squeegee passes and edge-tuck details engineered to attract new-car buyers and exotic owners.",
     tag: "2 Reels / Batch",
+    hook: "“First stop straight from the dealership: full-front PPF protection.”",
+    sequence: "0–3s: Film stretch over hood → 3–12s: Squeegee & razorless tuck → 12–18s: Invisible finish",
+    goal: "Attracts $1,800+ Front & Track PPF Buyers",
     image: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
   },
   {
     title: "Interior Steam Transformations",
     desc: "High-retention before-and-after extraction cuts that consistently pull organic views and keep your mid-week schedule booked.",
     tag: "3 Reels / Batch",
+    hook: "“3 kids, 2 dogs, and 4 years of coffee spills—fixed in one afternoon.”",
+    sequence: "0–2s: Stained seat close-up → 2–10s: ASMR steam extractor pass → 10–15s: OEM matte finish",
+    goal: "Drives High-Volume Organic Local Reach",
     image: "/assets/0eaf888cd473cb0b-image_search_2_car_interior_detailing_steam_cleaning.png",
   },
   {
     title: "Paid Social Ad Creatives",
     desc: "Sub-20-second Meta, Instagram, and TikTok ad hooks structured with clear problem-proof-CTA pacing to lower your cost per quote.",
     tag: "Ad-Ready 9:16",
+    hook: "“Picked up a new car this month? Protect the clearcoat before rock chips start.”",
+    sequence: "0–3s: Target car callout → 3–13s: Fast bay proof montage → 13–18s: Free Quote button CTA",
+    goal: "Lowers Cost Per Lead on Meta & TikTok Ads",
     image: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
   },
   {
     title: "Showroom Reveal & Handover",
     desc: "Dramatic final walkarounds that showcase reflection depth and build instant buyer trust for premium protection packages.",
     tag: "Trust Builder",
+    hook: "“Why this 5-year ceramic package comes out deeper than factory paint.”",
+    sequence: "0–3s: Bay doors opening → 3–9s: Slow-pan fender depth → 9–12s: Key handover & warranty note",
+    goal: "Builds Authority & Closes High-Ticket Leads",
     image: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
   },
 ];
@@ -237,8 +266,8 @@ const VIDEO_TYPES = [
 const SPECIALTIES = [
   {
     title: "Ceramic Coatings & Sealants",
-    desc: "Car owners don't buy 'SiO₂ chemistry'—they buy deep wet gloss and effortless washing. We cut your beading tests, infrared curing clips, and gloss meter checks into tight visual stories that turn views into coating inquiries.",
-    bullets: ["Hydrophobic water-sheet hooks", "Maintenance vs. 5-year education", "Quote CTA overlays"],
+    desc: "Car owners don't buy 'SiO₂ chemistry'—they buy deep wet gloss and effortless washing. We cut your beading tests, infrared curing clips, and gloss meter checks into tight visual stories and publish them for consistent coating leads.",
+    bullets: ["Hydrophobic water-sheet hooks", "Maintenance vs. 5-year education", "Done-for-you captions & CTA"],
     primaryImage: "/assets/fcfc90a3bad0c859-image_search_0_ceramic_coating_water_beading_black_car_close_up.png",
     topImage: "/assets/d6d1de76b1c00fb0-image_search_1_car_paint_correction_polishing_detailing_studio.png",
     bottomImage: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
@@ -261,7 +290,7 @@ const SPECIALTIES = [
   },
   {
     title: "Interior Restoration & Steam",
-    desc: "Satisfying foam agitation, stain extraction, and matte leather conditioning naturally trigger saves and shares. We turn messy seat rescues into fast-paced organic reach engines for your local market.",
+    desc: "Satisfying foam agitation, stain extraction, and matte leather conditioning naturally trigger saves and shares. We turn messy seat rescues into fast-paced organic reach engines that feed your shop's booking pipeline.",
     bullets: ["ASMR brush & steam audio", "Before / after split frames", "Family & daily driver hooks"],
     primaryImage: "/assets/0eaf888cd473cb0b-image_search_2_car_interior_detailing_steam_cleaning.png",
     topImage: "/assets/9765cb0644483049-image_search_3_paint_protection_film_ppf_installation_car.png",
@@ -273,26 +302,26 @@ const WORKFLOW_TABS: Record<
   string,
   { step: string; title: string; desc: string; icon: "upload" | "wand" | "film" | "layers" | "send" }[]
 > = {
+  "Done-For-You Monthly": [
+    { step: "01", title: "1-Hour Shot Guide", desc: "Get a simple filming checklist tailored to cars rolling into your bays this week.", icon: "upload" },
+    { step: "02", title: "Drop Raw Clips", desc: "Send 10–15 casual smartphone clips via Google Drive or WhatsApp—zero editing by you.", icon: "wand" },
+    { step: "03", title: "Pro Edit & Color", desc: "Retention hooks, paint-pop color grading, sound design, and dynamic captions.", icon: "film" },
+    { step: "04", title: "Covers & Copy", desc: "Bespoke cover frames, SEO captions, hashtags, and quote CTA optimization.", icon: "layers" },
+    { step: "05", title: "Scheduled & Posted", desc: "We schedule and publish across IG Reels, TikTok & FB via secure partner access.", icon: "send" },
+  ],
   "12-Reel Batch": [
-    { step: "01", title: "Send Bay Clips", desc: "Upload 10–15 raw smartphone clips from your shop via Google Drive or email.", icon: "upload" },
-    { step: "02", title: "Hook & Sequence", desc: "We map retention-tested opening lines across Ceramic, PPF, Correction, and Interior.", icon: "wand" },
-    { step: "03", title: "Pro Edit & Color", desc: "Beat-synced cuts, paint-pop grading, speed ramps, and crisp detailing sound design.", icon: "film" },
-    { step: "04", title: "Captions & Covers", desc: "Dynamic on-screen captions, custom thumbnail covers, and ready-to-paste copy.", icon: "layers" },
-    { step: "05", title: "Deliver & Book", desc: "Get all finished Reels + exact posting order in 24h with zero account logins.", icon: "send" },
+    { step: "01", title: "Send Bay Clips", desc: "Drop 10–15 raw clips from your shop into a shared Drive folder or WhatsApp.", icon: "upload" },
+    { step: "02", title: "Hook & Sequence", desc: "We script retention-tested openers across Ceramic, PPF, Correction, and Interior.", icon: "wand" },
+    { step: "03", title: "Pro Edit & Grade", desc: "Beat-synced cuts, metallic paint pop, speed ramps, and tactile detailing audio.", icon: "film" },
+    { step: "04", title: "1 Revision Round", desc: "Quick tweaks on pacing, overlay wording, or clip choices until every frame pops.", icon: "layers" },
+    { step: "05", title: "Published or Ready", desc: "We schedule them for you via Meta/TikTok access or deliver ready-to-post files.", icon: "send" },
   ],
   "Paid Ad Creatives": [
     { step: "01", title: "Offer Brief", desc: "Pick your highest-margin package—ceramic coating, PPF, or 2-stage correction.", icon: "upload" },
-    { step: "02", title: "3-Hook Variants", desc: "We script 3 distinct scroll-stoppers so you can test what pulls the cheapest leads.", icon: "wand" },
+    { step: "02", title: "3-Hook Variants", desc: "We cut 3 distinct scroll-stoppers so you can test what pulls the cheapest leads.", icon: "wand" },
     { step: "03", title: "Proof Assembly", desc: "Visual proof stacking beading tests, LED swirl reveals, and shop trust shots.", icon: "film" },
     { step: "04", title: "Booking CTA", desc: "Clean on-screen offer callouts built for Instagram DM and WhatsApp lead forms.", icon: "layers" },
-    { step: "05", title: "Launch Ready", desc: "Delivered in 9:16 vertical MP4s ready to drop straight into Meta or TikTok Ads.", icon: "send" },
-  ],
-  "Monthly Partner": [
-    { step: "01", title: "Shot List", desc: "Monthly filming checklist tailored to upcoming vehicles booked into your bays.", icon: "upload" },
-    { step: "02", title: "Drop Footage", desc: "Upload phone clips throughout the week whenever you wrap up a standout car.", icon: "wand" },
-    { step: "03", title: "Consistent Editing", desc: "12 fresh detailing Reels produced every month matching your studio's brand look.", icon: "film" },
-    { step: "04", title: "1 Revision Round", desc: "Quick polish tweaks on text, pacing, or music so every frame matches your standards.", icon: "layers" },
-    { step: "05", title: "Zero Lock-In", desc: "Simple month-to-month plan with priority 24-hour delivery. Cancel anytime.", icon: "send" },
+    { step: "05", title: "Ad-Ready 9:16", desc: "Delivered ready to launch in Meta Ads Manager or TikTok Spark Ads.", icon: "send" },
   ],
 };
 
@@ -305,38 +334,44 @@ function WorkflowStepIcon({ kind }: { kind: "upload" | "wand" | "film" | "layers
   return <Send className={cls} />;
 }
 
+const ROI_PACKAGES = [
+  { id: "correction", label: "Paint Correction", ticket: 750 },
+  { id: "ceramic", label: "Ceramic Coating", ticket: 1200 },
+  { id: "ppf", label: "Front / Full PPF", ticket: 2200 },
+];
+
 const FAQS = [
   {
+    q: "How does 'Done-For-You' work without disrupting our detailing bays?",
+    a: "You spend ~5 minutes a week capturing quick vertical clips on any phone while working on cars, then drop them in your shared folder or WhatsApp. We handle scripting, editing, captions, covers, and scheduled publishing.",
+  },
+  {
+    q: "How do you post for us without needing my personal password?",
+    a: "We use Meta Business Suite / Partner Access (or official scheduling tools) so you grant publishing permission cleanly without ever handing over your personal login credentials. Prefer to post yourself? We can also hand over the ready-to-post queue.",
+  },
+  {
     q: "Do I need a professional camera or lighting rig?",
-    a: "No. Modern smartphones filmed under your regular bay lights work great. Just shoot vertical clips of water beading, polishing passes, steam extraction, and final reflections.",
+    a: "No. Modern smartphones filmed under your regular bay scan lights work great for hydrophobic beading, polishing passes, steam extraction, and final reflections.",
   },
   {
     q: "What if I don't have clips filmed yet?",
-    a: "We send you a concise 1-hour detailing shot list so you can capture 10–15 high-converting clips during your normal daily workflow.",
+    a: "Right after onboarding, we send you a concise 1-hour detailing shot list so anyone in your shop can capture 10–15 high-converting clips during normal jobs.",
   },
   {
-    q: "Do you need my Instagram or TikTok password?",
-    a: "Never. We send you finished MP4 Reels, cover frames, captions, and the posting order via Google Drive or email so your accounts stay 100% safe.",
+    q: "How fast do we see our first edited Reel?",
+    a: "Your first edited Reel arrives within 24 hours so you can approve the pacing, font style, and color look before we roll out the rest of your batch.",
   },
   {
-    q: "How fast will I get my finished Reels?",
-    a: "Initial edits and test packs are delivered in 24 hours, with clean communication throughout on WhatsApp or email.",
+    q: "Do you work with detailing shops in any country?",
+    a: "Yes. We partner with independent bays and multi-bay detailing studios worldwide—everything is tailored to your brand name, currency/packages, and target car owners.",
   },
   {
-    q: "Can you edit Reels for any location worldwide?",
-    a: "Yes. We work with independent and multi-bay car detailing studios anywhere—everything is customized to your shop name, packages, and visual style.",
-  },
-  {
-    q: "Are revisions included if I want a caption or clip tweaked?",
-    a: "Yes. Every batch includes a dedicated revision round so hooks, text overlays, and clip selections match your exact detailing terminology.",
-  },
-  {
-    q: "What detailing services convert best on Reels?",
-    a: "Ceramic coating water-beading tests, 50/50 paint correction swirl reveals, self-healing PPF installs, and deep interior steam transformations.",
+    q: "Are revisions included if we want a caption or clip adjusted?",
+    a: "Yes. Every batch and monthly plan includes dedicated revisions so hooks, technical detailing terms, and clip choices match your exact shop standards.",
   },
   {
     q: "How do payments and contracts work?",
-    a: "Upfront via Bank Transfer, Wise, or PayPal. Zero long-term contracts—start with a $99 test or $399 batch and cancel monthly anytime.",
+    a: "Upfront via Bank Transfer, Wise, or PayPal. Zero long-term lock-in contracts—start with a $99 test or $399 batch and cancel monthly anytime.",
   },
 ];
 
@@ -352,9 +387,12 @@ type Inquiry = {
 export function DesignooAgencyHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [activeWorkflow, setActiveWorkflow] = useState<string>("12-Reel Batch");
+  const [activeWorkflow, setActiveWorkflow] = useState<string>("Done-For-You Monthly");
   const [showAllSpecialties, setShowAllSpecialties] = useState(false);
   const [selectedHeroIdx, setSelectedHeroIdx] = useState<number>(2);
+  const [modalFormat, setModalFormat] = useState<VideoFormat | null>(null);
+  const [selectedRoiId, setSelectedRoiId] = useState<string>("ceramic");
+  const [extraJobsPerMonth, setExtraJobsPerMonth] = useState<number>(2);
   const [quickWaMsg, setQuickWaMsg] = useState("");
   const [form, setForm] = useState<Inquiry>({
     name: "",
@@ -372,8 +410,13 @@ export function DesignooAgencyHome() {
     setMenuOpen(false);
   }
 
-  function choosePlan(plan: string) {
-    setForm((f) => ({ ...f, plan }));
+  function choosePlan(plan: string, note?: string) {
+    setForm((f) => ({
+      ...f,
+      plan,
+      message: note ?? f.message,
+    }));
+    setModalFormat(null);
     goTo("inquiry");
   }
 
@@ -381,7 +424,7 @@ export function DesignooAgencyHome() {
     e.preventDefault();
     const text =
       quickWaMsg.trim() ||
-      "Hi Designoo! I run a car detailing studio and want to turn bay clips into booking Reels.";
+      "Hi Designoo! I run a car detailing studio and want your Done-For-You Reels + social management.";
     window.open(buildWhatsAppUrl(text), "_blank", "noopener,noreferrer");
   }
 
@@ -394,7 +437,7 @@ export function DesignooAgencyHome() {
       return;
     }
 
-    const msg = `Hi Designoo! I'd like to start a car detailing Reels batch.\n\n• Name: ${form.name.trim()}${
+    const msg = `Hi Designoo! I'd like to get started with Done-For-You car detailing Reels.\n\n• Name: ${form.name.trim()}${
       form.studio.trim() ? `\n• Studio: ${form.studio.trim()}` : ""
     }\n• Instagram: ${form.instagram.trim()}\n• Focus: ${form.service}\n• Plan: ${form.plan}${
       form.message.trim() ? `\n• Notes: ${form.message.trim()}` : ""
@@ -415,6 +458,9 @@ export function DesignooAgencyHome() {
   const visibleSpecialties = showAllSpecialties ? SPECIALTIES : SPECIALTIES.slice(0, 3);
   const workflowSteps = WORKFLOW_TABS[activeWorkflow];
   const activeCard = HERO_CARDS[selectedHeroIdx];
+  const activeRoiPkg = ROI_PACKAGES.find((p) => p.id === selectedRoiId) ?? ROI_PACKAGES[1];
+  const projectedRevenue = activeRoiPkg.ticket * extraJobsPerMonth;
+  const roiMultiple = (projectedRevenue / 499).toFixed(1);
 
   const inputCls =
     "w-full rounded-2xl border border-[#DDD] bg-white px-4 py-3.5 text-[15px] font-normal text-black outline-none placeholder:text-[#898989] focus:border-[#FF4777] focus:ring-2 focus:ring-[#FF4777]/15";
@@ -445,7 +491,7 @@ export function DesignooAgencyHome() {
               Formats
             </a>
             <a href="#why" className="inline-flex items-center gap-1.5 transition-colors hover:text-[#FF4777]">
-              Services <span className="h-1.5 w-1.5 rounded-full bg-[#FF4777]" />
+              Done-For-You <span className="h-1.5 w-1.5 rounded-full bg-[#FF4777]" />
             </a>
             <a href="#workflow" className="transition-colors hover:text-[#FF4777]">
               Workflow
@@ -491,7 +537,7 @@ export function DesignooAgencyHome() {
                 onClick={() => goTo("why")}
                 className="rounded-xl px-3 py-3 text-left hover:bg-black/5"
               >
-                Services
+                Done-For-You
               </button>
               <button
                 type="button"
@@ -532,16 +578,16 @@ export function DesignooAgencyHome() {
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/80 px-4 py-1.5 text-xs font-medium text-black shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-[#FF4777]" />
-              Car Detailing Video Marketing Agency
+              Done-For-You Video Agency For Car Detailing Studios
             </div>
 
             <h1 className="mx-auto mt-6 max-w-4xl text-[clamp(2.2rem,5.5vw,3.85rem)] font-normal leading-[1.12] tracking-[-0.02em] text-black">
-              Video Marketing Agency For{" "}
+              Done-For-You Video Marketing For{" "}
               <span className="font-semibold">Car Detailing Studios</span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-[17px] font-light leading-[1.6] text-[#27272A] sm:text-lg">
-              Turn raw bay clips into scroll-stopping Reels &amp; ad videos with specialists who understand ceramic coatings, paint correction, and PPF—and convert viewers into booked bays.
+              You focus on detailing cars. Send us raw smartphone bay clips and we handle everything—hooks, editing, covers, captions, and scheduled posting to bring in ceramic, correction, and PPF bookings.
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -564,7 +610,7 @@ export function DesignooAgencyHome() {
             </div>
 
             <p className="mt-5 text-xs font-normal text-black/75 [overflow-wrap:anywhere]">
-              No contract · Paid upfront · Delivered in 24 hours · Clips via Google Drive / Email
+              Done-For-You Editing + Publishing · First Reel in 24 hours · No Long-Term Contracts
             </p>
           </div>
 
@@ -633,12 +679,13 @@ export function DesignooAgencyHome() {
                 <p className="mt-0.5 text-sm font-medium text-black">{activeCard.hook}</p>
                 <p className="mt-0.5 text-xs font-light text-[#40434B]">{activeCard.structure}</p>
               </div>
-              <a
-                href="#inquiry"
+              <button
+                type="button"
+                onClick={() => choosePlan("Batch $399", `Interested in ${activeCard.label} Reel formats`)}
                 className="shrink-0 rounded-full bg-black px-4 py-2 text-xs font-medium text-white transition-opacity hover:opacity-85"
               >
                 Use This Format →
-              </a>
+              </button>
             </div>
           </div>
         </section>
@@ -647,7 +694,7 @@ export function DesignooAgencyHome() {
         <section className="border-b border-black/5 bg-white py-12">
           <div className="mx-auto max-w-6xl px-4 text-center sm:px-6">
             <p className="text-sm font-normal text-[#40434B]">
-              Dedicated Short-Form Production For High-Ticket Detailing Bays Worldwide
+              Full Done-For-You Social Media &amp; Video Production For Detailing Bays Worldwide
             </p>
             <div className="burnwe-marquee-mask mt-6 overflow-hidden py-2">
               <div className="animate-burnwe-marquee items-center gap-4">
@@ -670,7 +717,7 @@ export function DesignooAgencyHome() {
                 ))}
               </div>
               <p className="text-sm font-medium text-black">
-                Booking-Focused Car Detailing Video Editing · Zero Logins Required
+                Done-For-You Editing, Captions, Covers &amp; Scheduled Posting
               </p>
             </div>
           </div>
@@ -680,13 +727,13 @@ export function DesignooAgencyHome() {
         <section id="why" className="burnwe-ambient-wash relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF4777]/20 bg-white/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#FF4777] backdrop-blur">
-              The Designoo Edge
+              Done-For-You Agency
             </span>
             <h2 className="mt-4 text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
               Why Choose Designoo?
             </h2>
             <p className="mt-4 text-[17px] font-light leading-relaxed text-[#40434B]">
-              Most video editors don’t understand automotive finishes. We turn your everyday shop clips into high-trust Reels built exclusively for detailing buyers.
+              You run the polishers and coat the paint—we handle the entire video &amp; social media pipeline from raw clips to posted Reels.
             </p>
           </div>
 
@@ -704,10 +751,7 @@ export function DesignooAgencyHome() {
                 </div>
                 <h3 className="mt-6 text-[20px] font-bold leading-snug text-black">{item.title}</h3>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">{item.desc}</p>
-                <div
-                  className="mt-auto pt-6"
-                  aria-hidden="true"
-                >
+                <div className="mt-auto pt-6" aria-hidden="true">
                   <div className="h-[3px] w-10 rounded-full bg-gradient-to-r from-[#AA53FE] via-[#FF4777] to-[#FF7C53] opacity-50 transition-all duration-300 group-hover:w-full group-hover:opacity-100" />
                 </div>
               </article>
@@ -715,64 +759,76 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* HIGHLIGHT BANNER CARD */}
+        {/* DONE-FOR-YOU SPLIT BANNER: 5 MINS FROM YOU vs EVERYTHING HANDLED BY US */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="relative overflow-hidden rounded-[25px] bg-[#0D0E11] px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
+          <div className="relative overflow-hidden rounded-[26px] bg-[#0D0E11] px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
             <div
               className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gradient-to-br from-[#AA53FE]/30 via-[#FF4777]/30 to-[#FF7C53]/20 blur-3xl"
               aria-hidden="true"
             />
-            <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-xl">
+            <div className="relative grid items-center gap-8 lg:grid-cols-2">
+              <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#AA53FE] via-[#FF4777] to-[#FF7C53] px-4 py-1.5 text-xs font-semibold text-white">
-                  Built For Car Detailing Bays
+                  100% Done-For-You Detailing Engine
                 </span>
                 <h3 className="mt-5 text-[clamp(1.75rem,3.5vw,2.35rem)] font-semibold leading-tight">
-                  From Raw Smartphone Clips to Studio-Grade Detailing Reels
+                  5 Minutes From Your Bay. Everything Else Handled By Us.
                 </h3>
                 <p className="mt-4 text-[16px] font-light leading-relaxed text-white/75">
-                  Just send 10–15 clips from your phone—swirls, foam washes, ceramic application, or PPF squeegee passes. We deliver 12 retention-edited Reels with hooks, captions, covers, and posting order.
+                  Detailing owners shouldn’t stay up late editing videos or figuring out captions. Drop raw clips from your phone—we turn them into a full month of booked-bay content and publish on schedule.
                 </p>
-              </div>
-              <div className="w-full max-w-sm rounded-[20px] border border-white/10 bg-white/5 p-6 backdrop-blur">
-                <div className="flex items-center justify-between text-xs text-white/70">
-                  <span>DELIVERABLE SUMMARY</span>
-                  <span className="font-semibold text-[#FF4777]">24H DELIVERY</span>
+                <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                    Your Only Job (5 Mins / Week)
+                  </p>
+                  <p className="mt-1.5 text-sm font-normal text-white">
+                    Shoot 10–15 raw clips on your phone between jobs → Drop them in WhatsApp or Google Drive.
+                  </p>
                 </div>
-                <ul className="mt-4 space-y-2.5 text-sm font-light text-white/90">
+              </div>
+
+              <div className="rounded-[22px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur sm:p-7">
+                <div className="flex items-center justify-between text-xs text-white/70">
+                  <span>HANDLED DONE-FOR-YOU BY DESIGNOO</span>
+                  <span className="font-semibold text-[#FF4777]">FIRST EDIT IN 24H</span>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm font-light text-white/95">
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Vertical 9:16 Reels
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Hook Scripting &amp; Story Pacing
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Scroll-Stopping Hooks &amp; Captions
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Pro 9:16 Editing, Paint-Pop Color &amp; Audio
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Custom Reel Covers + Posting Order
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Custom Reel Covers, Dynamic Captions &amp; Tags
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> No Instagram/TikTok Logins Needed
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Scheduled Publishing via Secure Partner Access
+                  </li>
+                  <li className="flex items-center gap-2.5">
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Dedicated Revision Round Included
                   </li>
                 </ul>
                 <button
                   type="button"
                   onClick={() => goTo("pricing")}
-                  className="mt-6 w-full rounded-full bg-white py-3 text-sm font-medium text-black transition-opacity hover:opacity-90"
+                  className="mt-6 w-full rounded-full bg-white py-3.5 text-sm font-medium text-black transition-opacity hover:opacity-90"
                 >
-                  See Batch Pricing
+                  See Done-For-You Plans
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* VIDEOS THAT DRIVE RESULTS (3x2 GRID) */}
+        {/* VIDEOS THAT DRIVE RESULTS (3x2 CLICKABLE FORMAT CARDS -> OPENS PREVIEW MODAL) */}
         <section id="formats" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 sm:pb-24">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
               Videos That Drive Bookings
             </h2>
             <p className="mt-4 text-[17px] font-light leading-relaxed text-[#40434B]">
-              Every format inside a Designoo batch is engineered to turn local car owners from passive viewers into ceramic, correction, and PPF quote requests.
+              Click any format below to preview the exact hook script, shot breakdown, and booking goal we produce for your shop.
             </p>
           </div>
 
@@ -780,7 +836,16 @@ export function DesignooAgencyHome() {
             {VIDEO_TYPES.map((card) => (
               <article
                 key={card.title}
-                className="group overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                onClick={() => setModalFormat(card)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setModalFormat(card);
+                  }
+                }}
+                className="group cursor-pointer overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#FF4777]/40 hover:shadow-xl"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#0D0E11]">
                   <img
@@ -800,8 +865,11 @@ export function DesignooAgencyHome() {
                   </span>
                 </div>
                 <div className="px-2 pb-2 pt-5">
-                  <h3 className="text-[20px] font-bold leading-snug text-black">{card.title}</h3>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[20px] font-bold leading-snug text-black">{card.title}</h3>
+                  </div>
                   <p className="mt-2.5 text-[15px] font-light leading-relaxed text-[#40434B]">{card.desc}</p>
+                  <p className="mt-3 text-xs font-semibold text-[#FF4777]">Preview Hook Breakdown →</p>
                 </div>
               </article>
             ))}
@@ -828,23 +896,23 @@ export function DesignooAgencyHome() {
                   24h
                 </p>
                 <p className="mt-3 text-[16px] font-light text-white/80">
-                  Fast initial turnaround delivery
+                  First Reel edited &amp; ready to review
                 </p>
               </div>
               <div>
                 <p className="burnwe-coral-gradient text-5xl font-extralight tracking-tight sm:text-6xl">
-                  4
+                  5m
                 </p>
                 <p className="mt-3 text-[16px] font-light text-white/80">
-                  Proven detailing reel formats
+                  Your weekly time to drop raw clips
                 </p>
               </div>
               <div>
                 <p className="burnwe-coral-gradient text-5xl font-extralight tracking-tight sm:text-6xl">
-                  0
+                  100%
                 </p>
                 <p className="mt-3 text-[16px] font-light text-white/80">
-                  Account passwords or logins needed
+                  Done-for-you editing &amp; scheduling
                 </p>
               </div>
             </div>
@@ -936,7 +1004,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* SKIP THE FORM, LET'S TALK — WHATSAPP SPLIT WITH AUDIO WAVE STUDIO GRAPHIC */}
+        {/* SKIP THE FORM, LET'S TALK — WHATSAPP SPLIT */}
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 sm:pb-24">
           <div className="burnwe-ambient-wash rounded-[28px] border border-[#E5E5E5] bg-white p-6 shadow-sm sm:p-10 lg:p-12">
             <div className="grid items-center gap-8 lg:grid-cols-2">
@@ -959,9 +1027,9 @@ export function DesignooAgencyHome() {
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {[
-                    "Ceramic & PPF Reels batch",
+                    "Full Done-For-You Monthly ($499)",
+                    "12-Reel Batch ($399)",
                     "Try 3 Reels for $99",
-                    "Need a filming shot list",
                   ].map((prompt) => (
                     <button
                       key={prompt}
@@ -1013,10 +1081,10 @@ export function DesignooAgencyHome() {
         <section id="workflow" className="burnwe-ambient-wash mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24">
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
-              Designoo Reel Creation Workflow
+              Done-For-You Reel Workflow
             </h2>
             <p className="mt-4 text-[17px] font-light leading-relaxed text-[#40434B]">
-              A clean, repeatable pipeline from raw phone footage to ready-to-post detailing Reels—with clear revisions and zero guesswork.
+              A clean, hands-off pipeline from raw bay footage to published detailing Reels—with clear revisions and zero guesswork.
             </p>
           </div>
 
@@ -1072,7 +1140,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* PRICING SECTION WITH FULL DELIVERABLE BREAKDOWNS */}
+        {/* PRICING SECTION + INTERACTIVE BAY ROI CALCULATOR */}
         <section id="pricing" className="border-y border-black/5 bg-white py-16 sm:py-24">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="mx-auto max-w-2xl text-center">
@@ -1080,14 +1148,74 @@ export function DesignooAgencyHome() {
                 Simple Pricing
               </p>
               <h2 className="mt-3 text-[clamp(2rem,4.5vw,2.875rem)] font-normal leading-tight text-black">
-                Pick Your Starting Package
+                Pick Your Done-For-You Package
               </h2>
               <p className="mt-3 text-[17px] font-light text-[#40434B]">
-                One ceramic coating or PPF job pays for the entire batch.
+                One ceramic coating or PPF booking pays for your entire content engine.
               </p>
             </div>
 
-            <div className="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+            {/* Interactive Bay ROI Estimator */}
+            <div className="mx-auto mt-10 max-w-4xl rounded-[24px] border border-black/10 bg-[#F9F7F7] p-5 sm:p-7">
+              <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                <div className="flex-1">
+                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#FF4777]">
+                    <Calculator className="h-3.5 w-3.5" /> Quick Bay ROI Check
+                  </div>
+                  <p className="mt-2 text-sm font-medium text-black">Select your core detailing ticket:</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {ROI_PACKAGES.map((pkg) => {
+                      const active = pkg.id === selectedRoiId;
+                      return (
+                        <button
+                          key={pkg.id}
+                          type="button"
+                          onClick={() => setSelectedRoiId(pkg.id)}
+                          className={`rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                            active
+                              ? "bg-black text-white shadow"
+                              : "border border-black/15 bg-white text-black hover:border-black/40"
+                          }`}
+                        >
+                          {pkg.label} (~${pkg.ticket.toLocaleString()})
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-medium text-[#40434B]">
+                    <span>Extra monthly bookings from Reels:</span>
+                    <div className="inline-flex rounded-full border border-black/10 bg-white p-0.5">
+                      {[1, 2, 4].map((count) => (
+                        <button
+                          key={count}
+                          type="button"
+                          onClick={() => setExtraJobsPerMonth(count)}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                            extraJobsPerMonth === count ? "bg-[#FF4777] text-white" : "text-black/75"
+                          }`}
+                        >
+                          +{count} {count === 1 ? "job" : "jobs"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="rounded-[18px] bg-[#0D0E11] px-6 py-5 text-white md:min-w-[260px]">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">
+                    Estimated Added Revenue
+                  </p>
+                  <p className="burnwe-coral-gradient mt-1 text-3xl font-semibold">
+                    +${projectedRevenue.toLocaleString()} / mo
+                  </p>
+                  <p className="mt-1.5 text-xs font-light text-white/75">
+                    Covers the $499/mo plan <strong className="font-semibold text-white">{roiMultiple}x over</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-3 lg:items-stretch">
               <article className="flex flex-col rounded-[26px] border border-[#E5E5E5] bg-[#F9F7F7] p-7 transition-shadow hover:shadow-lg">
                 <span className="w-fit rounded-full border border-black/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#40434B]">
                   PAID TEST
@@ -1095,14 +1223,14 @@ export function DesignooAgencyHome() {
                 <h3 className="mt-5 text-2xl font-bold text-black">Test</h3>
                 <p className="mt-2 text-5xl font-light tracking-tight text-black">$99</p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">
-                  Try us on 3 bay Reels before committing to a full batch.
+                  Try our editing speed &amp; hooks on 3 bay Reels before scaling.
                 </p>
                 <ul className="mt-6 space-y-2.5 border-t border-black/10 pt-5 text-sm font-normal text-[#40434B]">
                   <li className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 3 Custom Detailing Reels
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Scroll-Stopping Hooks + Captions
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> First Edit Ready in 24 Hours
                   </li>
                   <li className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 100% Credited Toward Full Batch
@@ -1126,17 +1254,17 @@ export function DesignooAgencyHome() {
                 <h3 className="mt-5 text-2xl font-bold">Batch</h3>
                 <p className="burnwe-coral-gradient mt-2 text-5xl font-light tracking-tight">$399</p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-white/80">
-                  Complete 12-Reel content drop engineered to fill detailing bays.
+                  Complete 12-Reel content drop ready to book ceramic &amp; PPF bays.
                 </p>
                 <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5 text-sm font-light text-white/90">
                   <li className="flex items-center gap-2.5">
                     <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Reels (Ceramic, Correction, PPF, Interior)
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Custom Covers, Captions &amp; Trending Audio
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Custom Covers, Captions &amp; Audio
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 1 Revision Round + Exact Posting Order
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Optional Done-For-You Scheduling Included
                   </li>
                 </ul>
                 <button
@@ -1152,24 +1280,24 @@ export function DesignooAgencyHome() {
 
               <article className="flex flex-col rounded-[26px] border border-[#E5E5E5] bg-[#F9F7F7] p-7 transition-shadow hover:shadow-lg">
                 <span className="w-fit rounded-full border border-black/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#40434B]">
-                  MONTHLY
+                  FULL DONE-FOR-YOU
                 </span>
                 <h3 className="mt-5 text-2xl font-bold text-black">Monthly</h3>
                 <p className="mt-2 text-5xl font-light tracking-tight text-black">
                   $499 <span className="text-base font-normal text-[#40434B]">/ mo</span>
                 </p>
                 <p className="mt-3 text-[15px] font-light leading-relaxed text-[#40434B]">
-                  Ongoing monthly content engine for busy multi-bay shops.
+                  Hands-off editing, captions &amp; publishing engine for busy shops.
                 </p>
                 <ul className="mt-6 space-y-2.5 border-t border-black/10 pt-5 text-sm font-normal text-[#40434B]">
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Fresh Detailing Reels Every Month
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> 12 Fresh Reels + Scheduled Publishing
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Priority 24-Hour Editing Queue
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> IG, TikTok &amp; FB Reel Optimization
                   </li>
                   <li className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> No Lock-In Contract · Cancel Anytime
+                    <Check className="h-4 w-4 shrink-0 text-[#FF4777]" /> Priority 24h Queue · Cancel Anytime
                   </li>
                 </ul>
                 <button
@@ -1178,7 +1306,7 @@ export function DesignooAgencyHome() {
                   className="mt-auto pt-8"
                 >
                   <span className="block w-full rounded-full border-2 border-black py-3.5 text-sm font-medium text-black transition-colors hover:bg-black hover:text-white">
-                    Go Monthly After Batch
+                    Start Done-For-You Monthly
                   </span>
                 </button>
               </article>
@@ -1200,13 +1328,13 @@ export function DesignooAgencyHome() {
               </div>
               <div className="flex flex-col items-center">
                 <Video className="h-7 w-7 stroke-[1.5] text-white/80" />
-                <p className="burnwe-stat-gradient mt-3 text-4xl font-extralight sm:text-5xl">4 Formats</p>
-                <p className="mt-1 text-sm font-light text-white/75">Ceramic · Correction · PPF · Interior</p>
+                <p className="burnwe-stat-gradient mt-3 text-4xl font-extralight sm:text-5xl">Done-For-You</p>
+                <p className="mt-1 text-sm font-light text-white/75">Editing · Captions · Publishing</p>
               </div>
               <div className="flex flex-col items-center">
                 <Clock3 className="h-7 w-7 stroke-[1.5] text-white/80" />
                 <p className="burnwe-coral-gradient mt-3 text-4xl font-extralight sm:text-5xl">24 Hours</p>
-                <p className="mt-1 text-sm font-light text-white/75">Fast Turnaround Delivery</p>
+                <p className="mt-1 text-sm font-light text-white/75">First Reel Turnaround</p>
               </div>
             </div>
           </div>
@@ -1257,7 +1385,7 @@ export function DesignooAgencyHome() {
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#FF4777]">
-                  Start Your Batch
+                  Start Done-For-You
                 </p>
                 <h2 className="mt-3 text-[clamp(1.9rem,4vw,2.75rem)] font-normal leading-tight text-black">
                   Let’s Turn Your Bay Clips Into Bookings
@@ -1268,13 +1396,13 @@ export function DesignooAgencyHome() {
 
                 <div className="mt-7 space-y-3 text-sm font-medium text-black">
                   <p className="flex items-center gap-2.5">
-                    <Clock3 className="h-4 w-4 text-[#FF4777]" /> Delivered in 24 hours
+                    <Clock3 className="h-4 w-4 text-[#FF4777]" /> First edited Reel delivered in 24 hours
                   </p>
                   <p className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 text-[#FF4777]" /> Hooks, captions &amp; trending audio included
+                    <Check className="h-4 w-4 text-[#FF4777]" /> Hooks, captions, covers &amp; publishing handled
                   </p>
                   <p className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 text-[#FF4777]" /> No contract · Zero account logins
+                    <Check className="h-4 w-4 text-[#FF4777]" /> Secure partner access · No personal passwords
                   </p>
                 </div>
 
@@ -1283,10 +1411,10 @@ export function DesignooAgencyHome() {
                     Car Detailing Focus
                   </p>
                   <h3 className="mt-2 text-lg font-bold text-black">
-                    Exclusively for Auto Detailing Studios
+                    Built Exclusively for Auto Detailing Studios
                   </h3>
                   <p className="mt-2 text-sm font-light leading-relaxed text-[#40434B]">
-                    We cap each intake batch at 9 detailing shops so every ceramic, paint correction, interior, and PPF reel gets dedicated craft.
+                    We cap each onboarding intake at 9 detailing shops so every ceramic, paint correction, interior, and PPF reel gets dedicated craft.
                   </p>
                 </div>
               </div>
@@ -1415,7 +1543,7 @@ export function DesignooAgencyHome() {
                 />
               </a>
               <p className="mt-4 max-w-xs text-sm font-light leading-relaxed text-[#40434B]">
-                Short-Form Video &amp; Reels Production Studio built exclusively for car detailing shops.
+                Done-For-You Short-Form Video &amp; Social Media Agency built exclusively for car detailing shops.
               </p>
               <div className="mt-5 flex items-center gap-3">
                 <a
@@ -1467,7 +1595,7 @@ export function DesignooAgencyHome() {
                   PPF &amp; Wrap Videos
                 </a>
                 <a href="#formats" className="block transition-colors hover:text-[#FF4777]">
-                  Interior Steam Edits
+                  Done-For-You Publishing
                 </a>
               </div>
             </div>
@@ -1494,7 +1622,7 @@ export function DesignooAgencyHome() {
                   onClick={() => choosePlan("Monthly $499")}
                   className="block transition-colors hover:text-[#FF4777]"
                 >
-                  Monthly Partner — $499
+                  Done-For-You Monthly — $499
                 </button>
               </div>
             </div>
@@ -1544,6 +1672,86 @@ export function DesignooAgencyHome() {
           </div>
         </div>
       </footer>
+
+      {/* FLOATING WHATSAPP QUICK-CHAT BUTTON */}
+      <a
+        href={buildWhatsAppUrl("Hi Designoo! I run a car detailing studio and want to learn about your Done-For-You Reels packages.")}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#0D0E11] px-4 py-3 text-xs font-medium text-white shadow-2xl transition-transform hover:scale-105"
+      >
+        <span className="h-2 w-2 rounded-full bg-[#25D366]" />
+        <span>WhatsApp Chat</span>
+      </a>
+
+      {/* INTERACTIVE VIDEO FORMAT PREVIEW MODAL */}
+      {modalFormat && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-label={modalFormat.title}
+          onClick={() => setModalFormat(null)}
+        >
+          <div
+            className="w-full max-w-lg overflow-hidden rounded-[26px] bg-white text-black shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative h-56 w-full bg-[#0D0E11]">
+              <img src={modalFormat.image} alt={modalFormat.title} className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              <span className="absolute left-5 top-5 rounded-full bg-[#FF4777] px-3 py-1 text-xs font-semibold text-white">
+                {modalFormat.tag}
+              </span>
+              <button
+                type="button"
+                onClick={() => setModalFormat(null)}
+                aria-label="Close modal"
+                className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-black/60 text-white hover:bg-black"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <div className="absolute inset-x-5 bottom-4 text-white">
+                <h3 className="text-xl font-bold">{modalFormat.title}</h3>
+                <p className="text-xs font-light text-white/80">{modalFormat.goal}</p>
+              </div>
+            </div>
+            <div className="p-6">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#FF4777]">
+                  Sample Retention Hook
+                </p>
+                <p className="mt-1 text-base font-medium text-black">{modalFormat.hook}</p>
+              </div>
+              <div className="mt-4 rounded-2xl border border-black/10 bg-[#F9F7F7] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#40434B]">
+                  Done-For-You Edit Sequence
+                </p>
+                <p className="mt-1 text-sm font-light leading-relaxed text-black">{modalFormat.sequence}</p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    choosePlan("Batch $399", `I want to include ${modalFormat.title} in my batch.`)
+                  }
+                  className="flex-1 rounded-full bg-black py-3 text-sm font-medium text-white hover:opacity-90"
+                >
+                  Include In My Batch →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setModalFormat(null)}
+                  className="rounded-full border border-black/15 px-5 py-3 text-sm font-medium text-black hover:bg-black/5"
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
