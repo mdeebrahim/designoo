@@ -455,25 +455,44 @@ export function DesignooAgencyHome() {
       )}
 
       <main id="top">
-        {/* 1. FULL-BLEED HERO (.cr-hero) */}
-        <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pt-20 text-center">
-          <img
-            src="/assets/hajj-makkah-hero.jpg"
-            alt="Masjid al-Haram in Makkah at golden dusk"
-            className="absolute inset-0 h-full w-full scale-105 object-cover"
-          />
+        {/* 1. HERO SECTION — PURE BLACK WITH ANIMATED GEOMETRIC ORBITS & STAGGERED REVEAL */}
+        <section className="cr-grid-lines relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black px-5 pt-20 text-center">
+          {/* Subtle animated ambient lime glow */}
           <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.48) 55%, #000000 100%)",
-            }}
+            className="animate-cr-orb-drift pointer-events-none absolute left-1/2 top-1/4 h-[340px] w-[580px] rounded-full bg-[#A3B838]/15 blur-[130px]"
             aria-hidden="true"
           />
 
+          {/* Subtle rotating Islamic geometric star & orbital rings */}
+          <div
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+            aria-hidden="true"
+          >
+            <div className="relative flex h-[440px] w-[440px] items-center justify-center sm:h-[620px] sm:w-[620px]">
+              <div className="animate-cr-spin absolute inset-0 rounded-full border border-dashed border-[#A3B838]/20 [animation-duration:40s]" />
+              <div className="animate-cr-spin absolute inset-10 rounded-full border border-white/[0.06] [animation-direction:reverse] [animation-duration:28s]" />
+              <svg
+                viewBox="0 0 120 120"
+                className="animate-cr-spin h-56 w-56 text-[#A3B838]/[0.07] [animation-duration:60s] sm:h-72 sm:w-72"
+                fill="none"
+              >
+                <rect x="25" y="25" width="70" height="70" stroke="currentColor" strokeWidth="1.2" />
+                <rect
+                  x="25"
+                  y="25"
+                  width="70"
+                  height="70"
+                  transform="rotate(45 60 60)"
+                  stroke="currentColor"
+                  strokeWidth="1.2"
+                />
+              </svg>
+            </div>
+          </div>
+
           <div className="relative z-10 mx-auto max-w-6xl">
-            <div className="mb-5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[2px] text-[#E5E5E5]">
-              <span className="h-2 w-2 rounded-full bg-[#A3B838]" />
+            <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[2px] text-[#E5E5E5]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3B838]" />
               <span className="font-arabic text-base text-[#A3B838]" dir="rtl">
                 بِسْمِ اللَّهِ
               </span>
@@ -481,19 +500,41 @@ export function DesignooAgencyHome() {
             </div>
 
             <h1 className="text-[clamp(44px,7.2vw,116px)] leading-[0.98] tracking-[-0.05em]">
-              <span className="block font-semibold text-white">Inspiring Pilgrims with</span>
-              <span className="block font-light text-[#C9C9C9]">Creative Storytelling</span>
+              <span className="animate-cr-fade-up block font-semibold text-white [animation-delay:120ms]">
+                Inspiring Pilgrims with
+              </span>
+              <span className="animate-cr-fade-up block font-light text-[#C9C9C9] [animation-delay:240ms]">
+                Creative Storytelling
+              </span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#C9C9C9] sm:text-base">
+            <p className="animate-cr-fade-up mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#A5A5A5] [animation-delay:360ms] sm:text-base">
               Short-form Reels, WhatsApp package flyers, hotel walkthrough edits, and seasonal launch campaigns crafted exclusively for Hajj &amp; Umrah agencies.
             </p>
 
-            <div className="mt-9 flex justify-center">
+            <div className="animate-cr-fade-up mt-9 flex flex-wrap items-center justify-center gap-4 [animation-delay:480ms]">
               <a href="#projects" className="cr-btn-curve">
                 <span>Portfolio</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
+            </div>
+
+            {/* Subtle Floating Deliverable Pills */}
+            <div className="animate-cr-fade-up mt-12 flex flex-wrap items-center justify-center gap-3 [animation-delay:600ms]">
+              {[
+                { label: "9:16 Umrah Reels", delay: "0s" },
+                { label: "Package Posters & Flyers", delay: "0.8s" },
+                { label: "Vocals-Only Audio", delay: "1.6s" },
+              ].map((pill) => (
+                <span
+                  key={pill.label}
+                  style={{ animationDelay: pill.delay }}
+                  className="animate-cr-float-slow rounded-full border border-white/15 bg-[#0C0C0C]/90 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[1.4px] text-[#C9C9C9]"
+                >
+                  <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-[#A3B838]" />
+                  {pill.label}
+                </span>
+              ))}
             </div>
           </div>
 
