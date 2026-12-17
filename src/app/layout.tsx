@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Amiri, Plus_Jakarta_Sans } from "next/font/google";
+import { Amiri, Inter } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-sans",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -17,25 +17,25 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Creative Video & Design Agency for Hajj & Umrah Agencies",
+  title: "Designoo — Creative Video, Reels & Poster Studio for Hajj & Umrah Agencies",
   description:
-    "Reels, short videos, package posters, and seasonal launch creatives built exclusively for Hajj & Umrah travel agencies.",
+    "All-inclusive creative marketing, short-form Reels editing, package posters, and Ramadan/Hajj launch campaigns built exclusively for Hajj & Umrah agencies.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Creative Studio for Hajj & Umrah Agencies",
+    title: "Designoo — Hajj & Umrah Creative Agency",
     description:
-      "Turn pilgrimage clips and package details into high-trust Hajj & Umrah Reels, flyers, and social campaigns.",
+      "Dignified short-form Reels, WhatsApp package flyers, and full campaign design built exclusively for Hajj & Umrah tour operators.",
     type: "website",
     url: "https://designoo.xyz",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F2F24",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,11 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${jakarta.variable} ${amiri.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${inter.variable} ${amiri.variable}`} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

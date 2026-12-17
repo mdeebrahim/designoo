@@ -3,15 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --emerald-top: #0f2f24;
-  --emerald-mid: #1a4b3a;
-  --emerald-bright: #2b6a53;
-  --obsidian: #070908;
-  --obsidian-card: #131715;
-  --obsidian-line: #222825;
-  --hairline: #e6eae8;
-  --ink: #111413;
-  --muted-gray: #6b7270;
+  --cr-black: #000000;
+  --cr-dark: #0c0c0c;
+  --cr-card: #111111;
+  --cr-lime: #a3b838;
+  --cr-grey: #a5a5a5;
+  --cr-line: rgba(255, 255, 255, 0.12);
 }
 
 html {
@@ -20,9 +17,9 @@ html {
 
 body {
   margin: 0;
-  background-color: #ffffff;
-  color: var(--ink);
-  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background-color: var(--cr-black);
+  color: #ffffff;
+  font-family: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -30,30 +27,158 @@ body {
   font-family: var(--font-arabic), "Amiri", serif;
 }
 
-/* Dribbble 26585082 fluted dark-emerald gradient dissolving cleanly into white */
-.dribbble-emerald-hero {
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.03) 0px,
-      rgba(255, 255, 255, 0.03) 1px,
-      rgba(0, 0, 0, 0.09) 1px,
-      rgba(0, 0, 0, 0.09) 36px,
-      rgba(43, 106, 83, 0.14) 36px,
-      rgba(43, 106, 83, 0.14) 72px
-    ),
-    linear-gradient(
-      180deg,
-      #0f2f24 0%,
-      #163f31 38%,
-      #1f5441 64%,
-      rgba(255, 255, 255, 0.85) 88%,
-      #ffffff 100%
-    );
+/* Subtle vertical grid overlay inspired by dawayerstudio.com menu/dark surfaces */
+.cr-grid-lines {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 1px,
+    transparent 1px,
+    transparent 150px
+  );
 }
 
-.dribbble-footer-glow {
-  background:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(28, 79, 59, 0.55) 0%, rgba(7, 9, 8, 0) 75%),
-    #060807;
+/* Header switch-text pill */
+.cr-btn-switch {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  background-color: #ffffff;
+  color: #111111;
+  font-weight: 600;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cr-btn-switch:hover {
+  background-color: var(--cr-lime);
+  transform: translateY(-2px);
+}
+
+/* Expanding lime-circle pill CTA (.btn-curve) */
+.cr-btn-curve {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px 14px 26px;
+  border-radius: 50px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 1;
+  transition: color 0.3s ease-in-out;
+}
+
+.cr-btn-curve::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50px;
+  background-color: var(--cr-lime);
+  z-index: -1;
+  transition: width 0.3s ease-in-out;
+}
+
+.cr-btn-curve:hover {
+  color: #111111;
+}
+
+.cr-btn-curve:hover::before {
+  width: 100%;
+}
+
+/* Explore all projects winged button (.cr-more-btn) */
+.cr-more-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 10px 10px 28px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  font-weight: 600;
+  z-index: 1;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.cr-more-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cr-lime);
+  clip-path: circle(0% at calc(100% - 38px) 50%);
+  z-index: -1;
+  transition: clip-path 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cr-more-btn:hover {
+  color: #111111;
+  border-color: var(--cr-lime);
+}
+
+.cr-more-btn:hover::before {
+  clip-path: circle(150% at calc(100% - 38px) 50%);
+}
+
+/* Scroll down capsule animation */
+@keyframes cr-scroll {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.animate-cr-scroll {
+  animation: cr-scroll 1.6s infinite;
+}
+
+/* Showreel pulse ring */
+@keyframes cr-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-cr-pulse {
+  animation: cr-pulse 2s ease-out infinite;
+}
+
+/* Rotating circular CTA badge text */
+@keyframes cr-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cr-spin {
+  animation: cr-spin 14s linear infinite;
+}
+
+.group:hover .animate-cr-spin {
+  animation-duration: 5s;
 }
