@@ -1,34 +1,48 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Amiri, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const poppins = Poppins({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const amiri = Amiri({
+  subsets: ["arabic"],
+  weight: ["400", "700"],
+  variable: "--font-arabic",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Done-For-You Video & Social Media Agency for Car Detailing Studios",
+  title: "Designoo — Creative Video & Design Agency for Hajj & Umrah Agencies",
   description:
-    "Done-for-you short-form video, Reels editing, and social media management built exclusively for car detailing studios. Turn bay clips into ceramic, correction, and PPF bookings.",
+    "Dedicated creative studio for Hajj & Umrah travel agencies. Done-for-you short-form Reels, package posters, hotel walkthrough edits, and seasonal campaign visuals.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Done-For-You Car Detailing Marketing Agency",
+    title: "Designoo — Creative Studio for Hajj & Umrah Agencies",
     description:
-      "You film raw bay clips on your phone. We handle editing, hooks, covers, captions, and full done-for-you posting across Reels, TikTok, and Shorts.",
+      "Turn pilgrimage clips and package details into high-trust Hajj & Umrah Reels, posters, and full social campaigns.",
     type: "website",
     url: "https://designoo.xyz",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F9F7F7",
+  themeColor: "#081C15",
   width: "device-width",
   initialScale: 1,
 };
@@ -39,7 +53,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={poppins.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${jakarta.variable} ${amiri.variable}`}
+      suppressHydrationWarning
+    >
       <body>{children}</body>
     </html>
   );

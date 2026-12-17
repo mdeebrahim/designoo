@@ -3,12 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f9f7f7;
-  --ink: #000000;
-  --muted: #40434b;
-  --accent: #ff4777;
-  --accent-purple: #aa53fe;
-  --accent-coral: #ff7c53;
+  --ivory: #faf7f0;
+  --sand: #f2ece1;
+  --emerald-deep: #081c15;
+  --emerald-card: #0d2b20;
+  --gold: #c8a24b;
+  --gold-light: #e6cb81;
+  --ink: #0d1b16;
+  --sage-muted: #4a5952;
 }
 
 html {
@@ -17,77 +19,45 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg-canvas);
+  background-color: var(--ivory);
   color: var(--ink);
-  font-family: var(--font-poppins), "Poppins", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans), "Plus Jakarta Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-.burnwe-hero-gradient {
-  background: linear-gradient(
-    180deg,
-    #ffffff 14%,
-    #fdf6ef 28%,
-    #ffdfa8 46%,
-    #ff9575 72%,
-    #f56aa6 100%
-  );
+.font-editorial {
+  font-family: var(--font-display), "Cormorant Garamond", Georgia, serif;
 }
 
-.burnwe-ambient-wash {
-  background:
-    radial-gradient(circle at 15% 25%, rgba(255, 195, 160, 0.28), transparent 45%),
-    radial-gradient(circle at 55% 65%, rgba(255, 71, 119, 0.14), transparent 50%),
-    radial-gradient(circle at 85% 30%, rgba(170, 83, 254, 0.16), transparent 45%);
+.font-arabic {
+  font-family: var(--font-arabic), "Amiri", serif;
 }
 
-.burnwe-glass-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 20px 50px -22px rgba(17, 17, 20, 0.12),
-    0 2px 10px -2px rgba(255, 71, 119, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+.islamic-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C8A24B' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M40 0L49 31L80 40L49 49L40 80L31 49L0 40L31 31Z'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
 }
 
-.burnwe-stat-gradient {
-  background: linear-gradient(90deg, #aa53fe 0%, #ff4777 100%);
+.islamic-lattice-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23081C15' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M40 0L49 31L80 40L49 49L40 80L31 49L0 40L31 31Z'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(110deg, #c8a24b 0%, #f3dea0 48%, #c8a24b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.burnwe-coral-gradient {
-  background: linear-gradient(90deg, #ff4777 0%, #ff7c53 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.arch-card-mask {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
 }
 
-.burnwe-pink-shadow {
-  box-shadow: 0 17px 24px -14px rgba(255, 71, 119, 0.75);
-}
-
-.burnwe-marquee-mask {
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000000 14%,
-    #000000 86%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000000 14%,
-    #000000 86%,
-    transparent 100%
-  );
-}
-
-@keyframes burnwe-marquee {
+@keyframes soft-marquee {
   0% {
     transform: translateX(0%);
   }
@@ -96,21 +66,17 @@ body {
   }
 }
 
-.animate-burnwe-marquee {
+.animate-soft-marquee {
   display: flex;
   width: max-content;
-  animation: burnwe-marquee 26s linear infinite;
+  animation: soft-marquee 30s linear infinite;
 }
 
-.animate-burnwe-marquee:hover {
+.animate-soft-marquee:hover {
   animation-play-state: paused;
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.marquee-edge-fade {
+  mask-image: linear-gradient(90deg, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
 }
