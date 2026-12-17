@@ -378,6 +378,7 @@ const FAQS = [
 type Inquiry = {
   name: string;
   studio: string;
+  city: string;
   instagram: string;
   service: string;
   plan: string;
@@ -397,6 +398,7 @@ export function DesignooAgencyHome() {
   const [form, setForm] = useState<Inquiry>({
     name: "",
     studio: "",
+    city: "",
     instagram: "",
     service: "Ceramic Coating",
     plan: "Batch $399",
@@ -439,7 +441,7 @@ export function DesignooAgencyHome() {
 
     const msg = `Hi Designoo! I'd like to get started with Done-For-You car detailing Reels.\n\n• Name: ${form.name.trim()}${
       form.studio.trim() ? `\n• Studio: ${form.studio.trim()}` : ""
-    }\n• Instagram: ${form.instagram.trim()}\n• Focus: ${form.service}\n• Plan: ${form.plan}${
+    }${form.city.trim() ? `\n• City: ${form.city.trim()}` : ""}\n• Instagram: ${form.instagram.trim()}\n• Focus: ${form.service}\n• Plan: ${form.plan}${
       form.message.trim() ? `\n• Notes: ${form.message.trim()}` : ""
     }`;
 
@@ -448,6 +450,7 @@ export function DesignooAgencyHome() {
     setForm({
       name: "",
       studio: "",
+      city: "",
       instagram: "",
       service: "Ceramic Coating",
       plan: "Batch $399",
@@ -1408,13 +1411,13 @@ export function DesignooAgencyHome() {
 
                 <div className="burnwe-glass-card mt-8 rounded-[22px] p-6">
                   <p className="text-xs font-semibold uppercase tracking-wider text-[#FF4777]">
-                    Car Detailing Focus
+                    Cities
                   </p>
                   <h3 className="mt-2 text-lg font-bold text-black">
-                    Built Exclusively for Auto Detailing Studios
+                    Now taking detailing studios across New Zealand
                   </h3>
                   <p className="mt-2 text-sm font-light leading-relaxed text-[#40434B]">
-                    We cap each onboarding intake at 9 detailing shops so every ceramic, paint correction, interior, and PPF reel gets dedicated craft.
+                    Now taking 9 studios for the first batch to keep delivery at 7 days.
                   </p>
                 </div>
               </div>
@@ -1445,12 +1448,12 @@ export function DesignooAgencyHome() {
                     />
                   </label>
                   <label className="block">
-                    <span className="mb-1.5 block text-sm font-medium text-black">Studio name</span>
+                    <span className="mb-1.5 block text-sm font-medium text-black">City</span>
                     <input
-                      value={form.studio}
-                      onChange={(e) => setForm({ ...form, studio: e.target.value })}
+                      value={form.city}
+                      onChange={(e) => setForm({ ...form, city: e.target.value })}
                       className={inputCls}
-                      placeholder="Apex Auto Detailing"
+                      placeholder="Your city / town"
                     />
                   </label>
                   <label className="block">
@@ -1624,6 +1627,18 @@ export function DesignooAgencyHome() {
                 >
                   Done-For-You Monthly — $499
                 </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-black">Cities</h3>
+              <div className="mt-4 space-y-2.5 text-sm font-light text-[#40434B]">
+                <a href="#inquiry" className="block transition-colors hover:text-[#FF4777]">
+                  NZ-wide
+                </a>
+                <p className="text-xs text-[#40434B]/80">
+                  First batch includes shops in Hamilton, Christchurch &amp; Dunedin
+                </p>
               </div>
             </div>
 
