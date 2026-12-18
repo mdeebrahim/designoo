@@ -243,20 +243,3 @@ body {
     0 24px 60px -24px rgba(0, 0, 0, 0.85),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
-
-@keyframes cr-hero-swap {
-  0% {
-    opacity: 0;
-    transform: translateY(16px) scale(0.985);
-    filter: blur(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
-  }
-}
-
-.animate-cr-hero-swap {
-  animation: cr-hero-swap 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
