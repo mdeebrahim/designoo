@@ -227,3 +227,19 @@ body {
 .animate-cr-float-slow {
   animation: cr-float-slow 5.5s ease-in-out infinite;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.cr-luxury-card {
+  background: linear-gradient(180deg, rgba(22, 24, 19, 0.92) 0%, rgba(12, 12, 12, 0.98) 100%);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
