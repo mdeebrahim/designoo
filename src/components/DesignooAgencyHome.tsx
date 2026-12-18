@@ -512,23 +512,24 @@ export function DesignooAgencyHome() {
 
           <div className="relative z-10 mx-auto max-w-5xl">
             <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[1.6px] text-[#E5E5E5] backdrop-blur-md sm:text-xs">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3B838]" />
-              <span>DESIGNOO STUDIO · CREATIVE AGENCY FOR HAJJ &amp; UMRAH</span>
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#A3B838]" />
+              <span>DESIGNOO STUDIO · HAJJ &amp; UMRAH ONLY</span>
             </div>
 
-            <h1 className="animate-cr-fade-up text-[clamp(36px,6.2vw,92px)] font-semibold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
-              The creative agency for{" "}
-              <span className="block font-light text-[#A3B838] sm:inline">Hajj &amp; Umrah agencies.</span>
+            <h1 className="animate-cr-fade-up text-[clamp(34px,6vw,90px)] font-semibold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
+              The creative agency for
+              <br />
+              <span className="font-light text-[#A3B838]">Hajj &amp; Umrah agencies.</span>
             </h1>
 
             <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
               Branding, reels, posters, and ad creatives made only for your niche. You run the tours. We make your agency look premium online.
             </p>
 
-            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-3.5 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
+            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-4 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
               <a
                 href="#inquiry"
-                className="cr-btn-curve w-full justify-center touch-manipulation active:scale-[0.98] sm:w-auto"
+                className="cr-btn-curve touch-manipulation active:scale-[0.98]"
               >
                 <span>Start a project</span>
                 <ArrowRight className="h-4 w-4" />
