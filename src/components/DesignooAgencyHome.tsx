@@ -207,6 +207,17 @@ const PACKAGE_SLIDES = [
   },
 ];
 
+const HERO_HEADLINES = [
+  {
+    top: "The creative agency for",
+    accent: "Hajj & Umrah operators.",
+  },
+  {
+    top: "Videos & posters that help",
+    accent: "you sell more Umrah seats.",
+  },
+];
+
 type Inquiry = {
   name: string;
   agency: string;
@@ -224,6 +235,7 @@ export function DesignooAgencyHome() {
   const [activeModalDesc, setActiveModalDesc] = useState("");
   const [activeModalImg, setActiveModalImg] = useState("");
   const [pkgIdx, setPkgIdx] = useState(1);
+  const [heroIdx, setHeroIdx] = useState(0);
   const [form, setForm] = useState<Inquiry>({
     name: "",
     agency: "",
@@ -243,6 +255,13 @@ export function DesignooAgencyHome() {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setHeroIdx((prev) => (prev + 1) % HERO_HEADLINES.length);
+    }, 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
   function goTo(id: string) {
@@ -512,23 +531,30 @@ export function DesignooAgencyHome() {
 
           <div className="relative z-10 mx-auto max-w-5xl">
             <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[1.6px] text-[#E5E5E5] backdrop-blur-md sm:text-xs">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3B838]" />
-              <span>DESIGNOO STUDIO · CREATIVE AGENCY FOR HAJJ &amp; UMRAH</span>
+              <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#A3B838]" />
+              <span>DESIGNOO STUDIO · HAJJ &amp; UMRAH ONLY</span>
             </div>
 
-            <h1 className="animate-cr-fade-up text-[clamp(36px,6.2vw,92px)] font-semibold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
-              The creative agency for{" "}
-              <span className="block font-light text-[#A3B838] sm:inline">Hajj &amp; Umrah agencies.</span>
-            </h1>
+            <div className="flex min-h-[118px] items-center justify-center sm:min-h-[180px] lg:min-h-[210px]">
+              <h1
+                key={heroIdx}
+                className="animate-cr-hero-swap text-[clamp(34px,6vw,90px)] font-semibold leading-[1.04] tracking-[-0.04em] text-white"
+              >
+                {HERO_HEADLINES[heroIdx].top}{" "}
+                <span className="block font-light text-[#A3B838]">
+                  {HERO_HEADLINES[heroIdx].accent}
+                </span>
+              </h1>
+            </div>
 
             <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
               Branding, reels, posters, and ad creatives made only for your niche. You run the tours. We make your agency look premium online.
             </p>
 
-            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-3.5 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
+            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-4 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
               <a
                 href="#inquiry"
-                className="cr-btn-curve w-full justify-center touch-manipulation active:scale-[0.98] sm:w-auto"
+                className="cr-btn-curve touch-manipulation active:scale-[0.98]"
               >
                 <span>Start a project</span>
                 <ArrowRight className="h-4 w-4" />
@@ -536,7 +562,7 @@ export function DesignooAgencyHome() {
 
               <a
                 href="#services"
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98] sm:w-auto"
+                className="inline-flex w-full max-w-[260px] items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98] sm:w-auto sm:max-w-none"
               >
                 See our services
               </a>
