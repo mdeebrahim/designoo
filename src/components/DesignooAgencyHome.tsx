@@ -560,15 +560,15 @@ export function DesignooAgencyHome() {
         {/* 2. WHO WE ARE (#000) */}
         <section id="about" className="relative overflow-hidden bg-black px-4 pb-10 pt-12 sm:px-10 sm:pt-20">
           <div className="mx-auto grid max-w-[1320px] items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="relative grid grid-cols-12 gap-3 sm:gap-4">
-              <div className="col-span-8 overflow-hidden rounded-[18px] border border-white/10 bg-[#111111] sm:rounded-[20px]">
+            <div className="relative grid grid-cols-12 items-stretch gap-3 sm:gap-4">
+              <div className="col-span-8 h-full overflow-hidden rounded-[18px] border border-white/10 bg-[#111111] sm:rounded-[20px]">
                 <img
                   src="/assets/hajj-creative-posters.jpg"
                   alt="Designoo creative brochures and mobile video editor"
-                  className="aspect-[4/4.3] w-full object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
-              <div className="col-span-4 flex flex-col justify-between gap-3 pt-6 sm:gap-4 sm:pt-10">
+              <div className="col-span-4 flex flex-col justify-between gap-3 sm:gap-4">
                 <div className="overflow-hidden rounded-[16px] border border-white/10 bg-[#111111] sm:rounded-[20px]">
                   <img
                     src="/assets/umrah-reel-story.jpg"
@@ -591,19 +591,22 @@ export function DesignooAgencyHome() {
                 <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> WHO WE ARE
               </h6>
               <h2 className="mt-4 text-[clamp(30px,3.6vw,54px)] font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:mt-5">
-                Not a travel agency. Your creative team.
+                We work behind Hajj &amp; Umrah agencies.
               </h2>
               <p className="mt-5 text-[15px] font-medium leading-[1.75] text-white/90 sm:mt-6 sm:text-[17px]">
-                We do not sell Umrah packages, visas, or hotels.
+                We do not sell packages, visas, or hotels.
               </p>
               <p className="mt-3 text-[15px] leading-[1.8] text-[#A5A5A5] sm:text-[17px] sm:leading-[1.85]">
-                We work behind Hajj and Umrah agencies. We design and edit everything your pilgrims see before they message you on WhatsApp.
+                Designoo is creative support for Hajj and Umrah agencies worldwide. We make your reels, posters, ad creatives, and WhatsApp flyers in English and Arabic.
               </p>
               <p className="mt-3 text-[15px] leading-[1.8] text-[#A5A5A5] sm:text-[17px] sm:leading-[1.85]">
-                Most agencies give good service but look weak online. Messy posters. Unclear prices. Old design. Families do not trust it. We fix your look, so your service looks as good as it really is.
+                You focus on pilgrims, hotels, and departures. We make sure everything they see online looks clear, calm, and premium, so they message you with trust.
               </p>
               <div className="mt-7 sm:mt-8">
-                <a href="#services" className="cr-btn-curve">
+                <a
+                  href="#services"
+                  className="inline-flex touch-manipulation items-center gap-2.5 rounded-full bg-[#A3B838] px-7 py-3.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98]"
+                >
                   <span>See our services</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
