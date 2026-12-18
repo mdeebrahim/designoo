@@ -517,9 +517,9 @@ export function DesignooAgencyHome() {
             </div>
 
             <h1 className="animate-cr-fade-up text-[clamp(34px,6vw,90px)] font-semibold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
-              The creative agency for
+              Your creative team
               <br />
-              <span className="font-light text-[#A3B838]">Hajj &amp; Umrah agencies.</span>
+              <span className="font-light text-[#A3B838]">for Hajj &amp; Umrah agencies.</span>
             </h1>
 
             <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
