@@ -22,59 +22,59 @@ type ServiceCard = {
 
 const SERVICES: ServiceCard[] = [
   {
-    title: "Umrah Reels & Shorts",
+    title: "Umrah Reels",
     tag: "01 · VIDEO",
-    desc: "Serene 9:16 vertical Reels cut from group leader & pilgrim clips with vocals-only nasheeds and bilingual subtitles.",
-    deliverable: "9:16 MP4 · Custom Covers",
+    desc: "Short vertical videos for Instagram, TikTok, and Shorts.",
+    deliverable: "9:16 Vertical · EN & AR",
     image: "/assets/umrah-reel-story.jpg",
   },
   {
-    title: "Package Posters & Flyers",
+    title: "Package Posters",
     tag: "02 · DESIGN",
-    desc: "Clean emerald, ivory & gold package flyers built specifically for WhatsApp family sharing and Instagram feeds.",
-    deliverable: "IG 4:5 · WhatsApp 9:16",
+    desc: "Designs for your feed and WhatsApp, in English and Arabic.",
+    deliverable: "Feed 4:5 · WhatsApp 9:16",
     image: "/assets/hajj-creative-posters.jpg",
   },
   {
-    title: "Haram Hotel Walkthroughs",
+    title: "Hotel Videos",
     tag: "03 · VIDEO EDIT",
-    desc: "Turn casual room & lobby phone videos into polished walkthroughs showing exact walking distance to the Haram.",
-    deliverable: "Animated Distance Maps",
+    desc: "A walkthrough with a simple map showing the distance to the Haram.",
+    deliverable: "Haram Distance Map",
     image: "/assets/umrah-madinah-courtyard.jpg",
   },
   {
-    title: "Ramadan Launch Campaigns",
-    tag: "04 · CAMPAIGN",
-    desc: "Cohesive multi-format promo Reels + matching posters engineered for Ramadan & Last 10 Nights registrations.",
-    deliverable: "6 Promos + 8 Flyers",
+    title: "Ramadan Campaigns",
+    tag: "04 · LAUNCH",
+    desc: "6 reels and 8 flyers, ready for when you open seats.",
+    deliverable: "6 Reels + 8 Flyers",
     image: "/assets/hajj-makkah-hero.jpg",
   },
   {
-    title: "WhatsApp Broadcast Kits",
-    tag: "05 · DESIGN",
-    desc: "High-readability portrait status cards highlighting dates, hotel stars, airlines, and direct booking hotlines.",
-    deliverable: "Fast Price/Date Updates",
+    title: "WhatsApp Kits",
+    tag: "05 · UPDATES",
+    desc: "Quick updates when prices or dates change.",
+    deliverable: "Fast Date & Price Edits",
     image: "/assets/hajj-creative-posters.jpg",
   },
   {
-    title: "Ritual & Nusuk Carousels",
-    tag: "06 · CONTENT",
-    desc: "Save-worthy educational slide decks covering Ihram checklists, Umrah steps, and Ziyarat tips for travelers.",
-    deliverable: "5–8 Slide Carousels",
+    title: "Ritual Carousels",
+    tag: "06 · GUIDES",
+    desc: "Simple guides that answer common pilgrim questions.",
+    deliverable: "Save-Worthy Slides",
     image: "/assets/umrah-madinah-courtyard.jpg",
   },
   {
-    title: "Hajj Registration Ads",
+    title: "Hajj Ads",
     tag: "07 · PAID ADS",
-    desc: "Direct-response ad creatives for Meta and TikTok tailored for early-bird VIP Hajj & family group inquiries.",
+    desc: "Facebook and Instagram ads with 3 different openings to test.",
     deliverable: "3 Hook Variations",
     image: "/assets/hajj-makkah-hero.jpg",
   },
   {
-    title: "Pilgrim Recap Films",
-    tag: "08 · STORYTELLING",
-    desc: "Heartfelt post-trip highlight films & testimonial quote cards that turn returning pilgrims into word-of-mouth trust.",
-    deliverable: "Highlight Reel + Quote Card",
+    title: "Pilgrim Stories",
+    tag: "08 · PROOF",
+    desc: "A short video and quote card from happy returning guests.",
+    deliverable: "Reel + Quote Card",
     image: "/assets/umrah-reel-story.jpg",
   },
 ];
@@ -91,98 +91,102 @@ const PROJECTS: ProjectCard[] = [
   {
     client: "Ramadan Last 10 Nights Launch",
     scope: "Reels · WhatsApp Flyers",
-    tags: ["RAMADAN", "UMRAH REELS"],
+    tags: ["SAMPLE CONCEPT", "RAMADAN"],
     image: "/assets/hajj-makkah-hero.jpg",
     summary:
-      "6 spiritual Reels paired with bilingual departure posters engineered to showcase Haram proximity and direct flights.",
+      "Sample concept: 6 serene vertical reels and 8 departure flyers highlighting Haram walk distance and flight dates.",
   },
   {
     client: "Al-Madinah Hotel Walkthrough Pack",
-    scope: "Video Edit · Route Maps",
-    tags: ["MADINAH", "VIDEO EDIT"],
+    scope: "Hotel Video · Simple Map",
+    tags: ["SAMPLE CONCEPT", "HOTEL VIDEO"],
     image: "/assets/umrah-madinah-courtyard.jpg",
     summary:
-      "Transformed raw smartphone hotel lobby footage into clean trust-building clips highlighting 2-minute Nabawi courtyard access.",
+      "Sample concept: Smartphone lobby and room footage edited with a clear distance map to Al-Masjid an-Nabawi.",
   },
   {
-    client: "5-Star Winter Family Umrah Kit",
-    scope: "Posters · IG Carousels",
-    tags: ["POSTER DESIGN", "WHATSAPP"],
+    client: "Winter Family Umrah Poster Kit",
+    scope: "Package Posters · WhatsApp",
+    tags: ["SAMPLE CONCEPT", "EN + AR"],
     image: "/assets/hajj-creative-posters.jpg",
     summary:
-      "Luxury emerald & gold flyer suite built for effortless family reading across WhatsApp broadcasts and Instagram.",
+      "Sample concept: Clean English and Arabic package flyers built for easy reading when forwarded in family WhatsApp chats.",
   },
   {
-    client: "First-Time Pilgrim Journey Series",
-    scope: "9:16 Reels · Vocals Audio",
-    tags: ["STORYTELLING", "REELS"],
+    client: "First-Time Pilgrim Checklist Series",
+    scope: "Umrah Reels · Ritual Carousels",
+    tags: ["SAMPLE CONCEPT", "REELS"],
     image: "/assets/umrah-reel-story.jpg",
     summary:
-      "Halal vocals-only visual series pairing Ihram preparation checklists with calm Makkah & Madinah dawn imagery.",
+      "Sample concept: Calm voice-only video series answering common Ihram and packing questions for first-time guests.",
   },
   {
-    client: "VIP Dhul-Hijjah Hajj Campaign",
-    scope: "Meta Ads · Promo Film",
-    tags: ["HAJJ", "CAMPAIGN"],
+    client: "Dhul-Hijjah Hajj Ad Creatives",
+    scope: "Hajj Ads · 3 Hook Openings",
+    tags: ["SAMPLE CONCEPT", "HAJJ ADS"],
     image: "/assets/hajj-makkah-hero.jpg",
     summary:
-      "Full registration visual identity featuring scholar intro cuts, Mina/Arafat clarity cards, and inquiry calls-to-action.",
+      "Sample concept: Facebook and Instagram video ads with 3 distinct opening hooks for group registration.",
   },
   {
-    client: "Returning Pilgrim Stories & Reviews",
-    scope: "Highlight Edit · Quote Cards",
-    tags: ["TESTIMONIAL", "REELS"],
+    client: "Returning Guest Story & Quote Card",
+    scope: "Pilgrim Stories · Recap Edit",
+    tags: ["SAMPLE CONCEPT", "STORIES"],
     image: "/assets/umrah-madinah-courtyard.jpg",
     summary:
-      "Warm recap edits turning real family feedback after Ziyarat into high-converting social proof for upcoming seasons.",
+      "Sample concept: Warm post-trip highlight reel and matching quote card from returning Umrah families.",
   },
 ];
 
 const PACKAGE_SLIDES = [
   {
-    badge: "DESIGN KIT",
+    badge: "ONE TIME",
     name: "Poster & Flyer Kit",
     price: "$249",
-    period: "one-time",
-    desc: "Fast turnaround Umrah & Hajj package flyers, WhatsApp status creatives, and Instagram highlight covers.",
+    period: "(one time)",
+    desc: "Everything you need for your next departure.",
     points: [
-      "10 Custom Umrah / Hajj Package Posters",
-      "5 WhatsApp Vertical Broadcast Flyers",
-      "English & Arabic Bilingual Layouts",
+      "10 package posters",
+      "5 WhatsApp flyers",
+      "English and Arabic",
+      "Instagram highlight covers",
+      "2 revision rounds",
     ],
   },
   {
-    badge: "MOST POPULAR · DONE-FOR-YOU",
-    name: "Full Creative Partner",
-    price: "$599",
-    period: "/ month",
-    desc: "Your complete monthly creative team—Reels, package posters, hotel walkthrough edits, and rapid price updates.",
-    points: [
-      "12 Short-Form Reels / TikToks / Shorts",
-      "12 Package Posters & Ritual Carousels",
-      "Priority 24h Updates · Vocals-Only Audio",
-    ],
-  },
-  {
-    badge: "SEASONAL SPRINT",
-    name: "Campaign Launch Sprint",
+    badge: "BEST WAY TO START",
+    name: "Campaign Sprint",
     price: "$399",
-    period: "one-time",
-    desc: "Complete Ramadan, December Holiday, or Hajj seat-opening creative launch bundle.",
+    period: "(one time)",
+    desc: "A full launch for Ramadan, the holidays, or Hajj.",
     points: [
-      "6 Promotional Umrah / Hajj Reels",
-      "8 Launch Flyers + Meta Ad Formats",
-      "Dedicated Revisions + 24–48h Turnaround",
+      "6 reels",
+      "8 flyers and ad sizes",
+      "2 revision rounds",
+      "Ready in 24 to 48 hours",
+    ],
+  },
+  {
+    badge: "MONTHLY",
+    name: "Monthly Partner",
+    price: "$599",
+    period: "per month",
+    desc: "Like having your own design team.",
+    points: [
+      "12 reels",
+      "12 posters and carousels",
+      "Up to 8 price & date updates / mo",
+      "2 revision rounds per item",
     ],
   },
 ];
 
 const CLIENT_TYPES = [
-  "UMRAH OPERATORS",
-  "VIP HAJJ GROUPS",
-  "HARAMAIN TOURS",
-  "RAMADAN RETREATS",
-  "FAMILY PILGRIMAGE",
+  "Umrah operators",
+  "VIP Hajj groups",
+  "Haramain tours",
+  "Ramadan retreats",
+  "Family travel agencies",
 ];
 
 type Inquiry = {
@@ -191,7 +195,7 @@ type Inquiry = {
   handle: string;
   service: string;
   plan: string;
-  message: string;
+  details: string;
 };
 
 export function DesignooAgencyHome() {
@@ -206,9 +210,9 @@ export function DesignooAgencyHome() {
     name: "",
     agency: "",
     handle: "",
-    service: "Reels + Package Posters",
-    plan: "Full Creative Partner ($599/mo)",
-    message: "",
+    service: "Ramadan Campaign (Reels + Flyers)",
+    plan: "Campaign Sprint ($399 one time)",
+    details: "",
   });
   const [formSent, setFormSent] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
@@ -236,7 +240,7 @@ export function DesignooAgencyHome() {
   }
 
   function choosePlan(plan: string, note?: string) {
-    setForm((f) => ({ ...f, plan, message: note ?? f.message }));
+    setForm((f) => ({ ...f, plan, details: note ?? f.details }));
     setShowReelModal(false);
     goTo("inquiry");
   }
@@ -246,13 +250,13 @@ export function DesignooAgencyHome() {
     setFormError(null);
     setFormSent(false);
     if (!form.name.trim() || !form.agency.trim()) {
-      setFormError("Please enter your name and Hajj & Umrah agency name.");
+      setFormError("Please add your name and agency name.");
       return;
     }
-    const msg = `Assalamu Alaikum Designoo! We'd like creative support for our Hajj & Umrah agency.\n\n• Name: ${form.name.trim()}\n• Agency: ${form.agency.trim()}${
-      form.handle.trim() ? `\n• Instagram / Site: ${form.handle.trim()}` : ""
-    }\n• Creative Service: ${form.service}\n• Package: ${form.plan}${
-      form.message.trim() ? `\n• Notes: ${form.message.trim()}` : ""
+    const msg = `Assalamu Alaikum Designoo! Opening seats soon — here is our brief.\n\n• Name: ${form.name.trim()}\n• Agency: ${form.agency.trim()}${
+      form.handle.trim() ? `\n• Instagram / Website: ${form.handle.trim()}` : ""
+    }\n• Need: ${form.service}\n• Package: ${form.plan}${
+      form.details.trim() ? `\n• Departure & Language: ${form.details.trim()}` : ""
     }`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     setFormSent(true);
@@ -260,9 +264,9 @@ export function DesignooAgencyHome() {
       name: "",
       agency: "",
       handle: "",
-      service: "Reels + Package Posters",
-      plan: "Full Creative Partner ($599/mo)",
-      message: "",
+      service: "Ramadan Campaign (Reels + Flyers)",
+      plan: "Campaign Sprint ($399 one time)",
+      details: "",
     });
   }
 
@@ -274,7 +278,7 @@ export function DesignooAgencyHome() {
       {/* FIXED TRANSPARENT HEADER (.cr-header) */}
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-          scrollPct > 4 ? "bg-black/75 py-3.5 backdrop-blur-md" : "bg-transparent py-6"
+          scrollPct > 4 ? "bg-black/80 py-3.5 backdrop-blur-md" : "bg-transparent py-6"
         }`}
       >
         <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 sm:px-10">
@@ -294,10 +298,7 @@ export function DesignooAgencyHome() {
           </a>
 
           <div className="flex items-center gap-4 sm:gap-5">
-            <a
-              href="#inquiry"
-              className="cr-btn-switch px-6 py-3 text-[14px] sm:px-7"
-            >
+            <a href="#inquiry" className="cr-btn-switch px-6 py-3 text-[14px] sm:px-7">
               <span>Let’s talk →</span>
             </a>
 
@@ -351,14 +352,13 @@ export function DesignooAgencyHome() {
           </div>
 
           <div className="mx-auto my-10 grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[8fr_4fr]">
-            {/* Left Info Columns */}
             <div className="order-2 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-3 lg:order-1 lg:border-t-0 lg:pt-0">
               <div>
                 <p className="text-[12px] font-semibold uppercase tracking-[2px] text-[#A3B838]">
-                  NICHE FOCUS
+                  HAJJ &amp; UMRAH ONLY
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5]">
-                  Exclusively serving licensed Hajj &amp; Umrah travel agencies worldwide.
+                  Videos and designs made only for Hajj and Umrah agencies.
                 </p>
               </div>
               <div>
@@ -422,15 +422,14 @@ export function DesignooAgencyHome() {
               </div>
             </div>
 
-            {/* Right Large Navigation List */}
             <nav className="order-1 flex flex-col gap-2 lg:order-2">
               {[
                 { num: "01.", label: "Home", id: "top" },
-                { num: "02.", label: "Philosophy", id: "about" },
-                { num: "03.", label: "Services", id: "services" },
-                { num: "04.", label: "Portfolio", id: "projects" },
+                { num: "02.", label: "About", id: "about" },
+                { num: "03.", label: "What we make", id: "services" },
+                { num: "04.", label: "Our work", id: "projects" },
                 { num: "05.", label: "Packages", id: "packages" },
-                { num: "06.", label: "Contact us", id: "inquiry" },
+                { num: "06.", label: "Contact", id: "inquiry" },
               ].map((link) => (
                 <button
                   key={link.label}
@@ -446,7 +445,7 @@ export function DesignooAgencyHome() {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5 text-xs text-[#A5A5A5]">
-            <p>© 2026 Designoo — Hajj &amp; Umrah Creative Studio</p>
+            <p>© 2026 Designoo Studio — Hajj &amp; Umrah Only</p>
             <p className="font-arabic text-base text-[#A3B838]" dir="rtl">
               لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ
             </p>
@@ -455,15 +454,13 @@ export function DesignooAgencyHome() {
       )}
 
       <main id="top">
-        {/* 1. HERO SECTION — PURE BLACK WITH ANIMATED GEOMETRIC ORBITS & STAGGERED REVEAL */}
+        {/* 1. HERO SECTION — PURE BLACK WITH ANIMATED GEOMETRIC ORBITS & PLAIN WORDS */}
         <section className="cr-grid-lines relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-black px-5 pt-20 text-center">
-          {/* Subtle animated ambient lime glow */}
           <div
             className="animate-cr-orb-drift pointer-events-none absolute left-1/2 top-1/4 h-[340px] w-[580px] rounded-full bg-[#A3B838]/15 blur-[130px]"
             aria-hidden="true"
           />
 
-          {/* Subtle rotating Islamic geometric star & orbital rings */}
           <div
             className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
             aria-hidden="true"
@@ -490,41 +487,47 @@ export function DesignooAgencyHome() {
             </div>
           </div>
 
-          <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="relative z-10 mx-auto max-w-5xl">
             <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[2px] text-[#E5E5E5]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#A3B838]" />
               <span className="font-arabic text-base text-[#A3B838]" dir="rtl">
                 بِسْمِ اللَّهِ
               </span>
-              <span>· HAJJ &amp; UMRAH CREATIVE STUDIO</span>
+              <span>· HAJJ &amp; UMRAH ONLY</span>
             </div>
 
-            <h1 className="text-[clamp(44px,7.2vw,116px)] leading-[0.98] tracking-[-0.05em]">
-              <span className="animate-cr-fade-up block font-semibold text-white [animation-delay:120ms]">
-                Inspiring Pilgrims with
-              </span>
-              <span className="animate-cr-fade-up block font-light text-[#C9C9C9] [animation-delay:240ms]">
-                Creative Storytelling
-              </span>
+            <h1 className="animate-cr-fade-up text-[clamp(38px,6vw,92px)] font-semibold leading-[1.02] tracking-[-0.04em] text-white [animation-delay:120ms]">
+              Videos and posters that help you{" "}
+              <span className="font-light text-[#A3B838]">sell more Umrah seats.</span>
             </h1>
 
-            <p className="animate-cr-fade-up mx-auto mt-6 max-w-xl text-sm leading-relaxed text-[#A5A5A5] [animation-delay:360ms] sm:text-base">
-              Short-form Reels, WhatsApp package flyers, hotel walkthrough edits, and seasonal launch campaigns crafted exclusively for Hajj &amp; Umrah agencies.
+            <p className="animate-cr-fade-up mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:text-lg">
+              Reels, flyers, and hotel videos made only for Hajj and Umrah agencies. English and Arabic. Calm audio, no loud music. First draft in 24 hours.
             </p>
 
-            <div className="animate-cr-fade-up mt-9 flex flex-wrap items-center justify-center gap-4 [animation-delay:480ms]">
-              <a href="#projects" className="cr-btn-curve">
-                <span>Portfolio</span>
+            <div className="animate-cr-fade-up mt-9 flex flex-wrap items-center justify-center gap-5 [animation-delay:400ms]">
+              <button
+                type="button"
+                onClick={() => choosePlan("Campaign Sprint ($399 one time)", "Interested in starting a Ramadan campaign.")}
+                className="cr-btn-curve"
+              >
+                <span>Start my Ramadan campaign</span>
                 <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <a
+                href="#projects"
+                className="rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#A3B838] hover:text-[#A3B838]"
+              >
+                See our work
               </a>
             </div>
 
-            {/* Subtle Floating Deliverable Pills */}
-            <div className="animate-cr-fade-up mt-12 flex flex-wrap items-center justify-center gap-3 [animation-delay:600ms]">
+            <div className="animate-cr-fade-up mt-12 flex flex-wrap items-center justify-center gap-3 [animation-delay:540ms]">
               {[
-                { label: "9:16 Umrah Reels", delay: "0s" },
-                { label: "Package Posters & Flyers", delay: "0.8s" },
-                { label: "Vocals-Only Audio", delay: "1.6s" },
+                { label: "English + Arabic", delay: "0s" },
+                { label: "Voice-Only Audio", delay: "0.8s" },
+                { label: "24h First Draft", delay: "1.6s" },
               ].map((pill) => (
                 <span
                   key={pill.label}
@@ -538,10 +541,9 @@ export function DesignooAgencyHome() {
             </div>
           </div>
 
-          {/* Animated Scroll-Down Mouse Capsule */}
           <a
             href="#showreel"
-            aria-label="Scroll down to showreel"
+            aria-label="Scroll down"
             className="absolute bottom-8 left-1/2 z-10 flex h-[42px] w-[26px] -translate-x-1/2 justify-center rounded-[20px] border border-white/60 pt-2"
           >
             <span className="animate-cr-scroll h-2 w-1 rounded-full bg-[#A3B838]" />
@@ -554,8 +556,8 @@ export function DesignooAgencyHome() {
             <div
               onClick={() =>
                 openDetailModal(
-                  "Hajj & Umrah Creative Showreel",
-                  "Vocals-only nasheeds, calm Haram ambient audio, animated distance-to-Haram maps, and bilingual English/Arabic package overlays—crafted in 24–48h.",
+                  "Sample Umrah Reels & Hotel Walkthroughs",
+                  "Clean design, calm voice-only audio, English & Arabic copy, and simple Haram distance maps—first draft in 24 hours.",
                   "/assets/umrah-madinah-courtyard.jpg"
                 )
               }
@@ -565,8 +567,8 @@ export function DesignooAgencyHome() {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
                   openDetailModal(
-                    "Hajj & Umrah Creative Showreel",
-                    "Vocals-only nasheeds, calm Haram ambient audio, animated distance-to-Haram maps, and bilingual English/Arabic package overlays—crafted in 24–48h.",
+                    "Sample Umrah Reels & Hotel Walkthroughs",
+                    "Clean design, calm voice-only audio, English & Arabic copy, and simple Haram distance maps—first draft in 24 hours.",
                     "/assets/umrah-madinah-courtyard.jpg"
                   );
                 }
@@ -575,12 +577,11 @@ export function DesignooAgencyHome() {
             >
               <img
                 src="/assets/umrah-madinah-courtyard.jpg"
-                alt="Al-Masjid an-Nabawi shaded courtyard showcase"
+                alt="Al-Masjid an-Nabawi shaded courtyard visual"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/20" />
 
-              {/* Centered Pulsing #A3B838 Play Button */}
               <div className="absolute inset-0 grid place-items-center">
                 <div className="relative grid place-items-center">
                   <span className="animate-cr-pulse absolute h-[126px] w-[126px] rounded-full border border-[#A3B838]" />
@@ -591,22 +592,21 @@ export function DesignooAgencyHome() {
               </div>
 
               <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[1.5px] text-white/90">
-                <span>DESIGNOO · VOCALS-ONLY &amp; AMBIENT SHOWREEL</span>
-                <span className="text-[#A3B838]">CLICK TO PREVIEW SPEC</span>
+                <span>DESIGNOO · VOICE-ONLY AUDIO · NO LOUD MUSIC</span>
+                <span className="text-[#A3B838]">SAMPLE CONCEPT PREVIEW</span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 3. ABOUT / PHILOSOPHY SECTION (#000) + GIANT LIME "about" WORD */}
+        {/* 3. ABOUT SECTION (#000) */}
         <section id="about" className="relative overflow-hidden bg-black px-5 pb-10 pt-10 sm:px-10 sm:pt-16">
           <div className="mx-auto grid max-w-[1320px] items-center gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Staggered 3-Photo Collage */}
             <div className="relative grid grid-cols-12 gap-4">
               <div className="col-span-8 overflow-hidden rounded-[20px] bg-[#111111]">
                 <img
                   src="/assets/hajj-creative-posters.jpg"
-                  alt="Hajj and Umrah creative brochures and vertical reel editor"
+                  alt="Hajj and Umrah package brochures and vertical reel editor"
                   className="aspect-[4/4.3] w-full object-cover"
                 />
               </div>
@@ -628,27 +628,28 @@ export function DesignooAgencyHome() {
               </div>
             </div>
 
-            {/* Right Philosophy Copy */}
             <div>
               <h6 className="flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[1.5px] text-white">
-                <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> ABOUT US
+                <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> ABOUT
               </h6>
-              <h2 className="mt-5 text-[clamp(34px,3.6vw,58px)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
-                We are more than just a creative studio.
+              <h2 className="mt-5 text-[clamp(34px,3.6vw,56px)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+                We only work with Hajj and Umrah agencies.
               </h2>
               <p className="mt-6 text-[17px] leading-[1.85] text-[#A5A5A5]">
-                Many generic agencies treat Umrah &amp; Hajj like an ordinary holiday—using noisy background music, rushed templates, and cluttered discount flyers that lose family trust. We build exclusively for Islamic travel operators, pairing serene vocals-only soundscapes and elevated typography with clear Haram distance &amp; package storytelling that resonates deeply with Muslim families.
+                Most travel ads look rushed and noisy. Your customers are planning a trip they’ve waited years for, and they want to trust who they book with.
+              </p>
+              <p className="mt-4 text-[17px] leading-[1.85] text-[#A5A5A5]">
+                So we keep it simple: clean design, calm voice-only audio, and the answers families look for. How far is the hotel from the Haram? What’s included? When do we leave?
               </p>
               <div className="mt-8">
                 <a href="#services" className="cr-btn-curve">
-                  <span>Read More</span>
+                  <span>What we make</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Giant Right-Aligned Decorative Word */}
           <div className="pointer-events-none mt-8 select-none text-right">
             <p className="text-[clamp(100px,21vw,340px)] font-semibold lowercase leading-[0.8] tracking-[-0.065em] text-[#A3B838]">
               about
@@ -656,20 +657,20 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* 4. SERVICES 4-COLUMN GRID (#0C0C0C) */}
+        {/* 4. WHAT WE MAKE FOR YOU (#0C0C0C) */}
         <section id="services" className="bg-[#0C0C0C] px-5 py-20 sm:px-10 sm:py-28">
           <div className="mx-auto max-w-[1360px]">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
                 <h6 className="flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[1.5px] text-white">
-                  <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> ALL INCLUSIVE HAJJ &amp; UMRAH CREATIVE
+                  <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> HAJJ &amp; UMRAH CREATIVE
                 </h6>
-                <h2 className="mt-3 text-[clamp(40px,5.4vw,80px)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
-                  Services
+                <h2 className="mt-3 text-[clamp(38px,5.2vw,76px)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
+                  What we make for you
                 </h2>
               </div>
               <a href="#packages" className="cr-btn-curve">
-                <span>All services</span>
+                <span>See packages</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
             </div>
@@ -698,25 +699,22 @@ export function DesignooAgencyHome() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.88) 100%)",
+                        "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.08) 35%, rgba(0,0,0,0.92) 100%)",
                     }}
                   />
-                  <span className="absolute left-5 top-5 rounded-[30px] border border-white/25 bg-black/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur">
+                  <span className="absolute left-5 top-5 rounded-[30px] border border-white/25 bg-black/45 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur">
                     {svc.tag}
                   </span>
 
-                  {/* Hover Lime Top-Right Circle Arrow */}
                   <span className="absolute right-5 top-5 grid h-[46px] w-[46px] scale-0 place-items-center rounded-full bg-[#A3B838] text-[#111111] transition-transform duration-300 group-hover:scale-100">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
 
                   <div className="absolute inset-x-0 bottom-0 p-6">
-                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#A3B838]">
-                      {svc.deliverable}
-                    </p>
-                    <h3 className="mt-1 text-[22px] font-medium leading-snug tracking-[-0.02em] text-white">
+                    <h3 className="text-[22px] font-semibold leading-snug tracking-[-0.02em] text-white">
                       {svc.title}
                     </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#C9C9C9]">{svc.desc}</p>
                   </div>
                 </article>
               ))}
@@ -724,14 +722,19 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* 5. PROJECTS / PORTFOLIO SHOWCASE (#000) WITH GIANT LIME "projects" */}
+        {/* 5. OUR WORK (#000) — CLEARLY LABELED "SAMPLE CONCEPT" */}
         <section id="projects" className="bg-black px-5 pb-20 pt-16 sm:px-[45px] sm:pb-28 sm:pt-20">
           <div className="mx-auto max-w-[1440px]">
-            <a href="#inquiry" className="inline-block">
-              <h2 className="text-[clamp(86px,18vw,310px)] font-semibold lowercase leading-[0.84] tracking-[-0.065em] text-[#A3B838] transition-opacity hover:opacity-90">
-                projects
-              </h2>
-            </a>
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <a href="#inquiry" className="inline-block">
+                <h2 className="text-[clamp(76px,16vw,260px)] font-semibold lowercase leading-[0.86] tracking-[-0.065em] text-[#A3B838] transition-opacity hover:opacity-90">
+                  our work
+                </h2>
+              </a>
+              <p className="max-w-sm text-sm text-[#A5A5A5]">
+                Sample concepts built to show our layout, pacing, and English/Arabic clarity for Hajj &amp; Umrah agencies.
+              </p>
+            </div>
 
             <div className="mt-12 grid gap-x-7 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
               {PROJECTS.map((proj, idx) => (
@@ -758,7 +761,7 @@ export function DesignooAgencyHome() {
                       {proj.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-[30px] border border-white/90 bg-black/30 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-[6px]"
+                          className="rounded-[30px] border border-white/90 bg-black/45 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-[6px]"
                         >
                           {tag}
                         </span>
@@ -775,37 +778,33 @@ export function DesignooAgencyHome() {
               ))}
             </div>
 
-            {/* Winged Explore Pill CTA */}
             <div className="mt-16 flex flex-col items-center">
               <div className="flex w-full max-w-3xl items-center justify-center gap-6">
                 <span className="hidden h-px flex-1 bg-gradient-to-r from-transparent to-white/25 sm:block" />
                 <a href="#packages" className="cr-more-btn text-base sm:text-[18px]">
-                  <span>Explore all packages</span>
+                  <span>See packages</span>
                   <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#A3B838] text-[#111111]">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </a>
                 <span className="hidden h-px flex-1 bg-gradient-to-l from-transparent to-white/25 sm:block" />
               </div>
-              <p className="mt-3 text-[14px] italic text-[#8C8C8C]">
-                Built exclusively for Hajj &amp; Umrah agencies
-              </p>
             </div>
           </div>
         </section>
 
-        {/* 6. CREATIVE PACKAGES CAROUSEL / SPLIT (#0C0C0C — MATCHING TEAM SECTION CADENCE) */}
+        {/* 6. PACKAGES (#0C0C0C) */}
         <section id="packages" className="bg-[#0C0C0C] px-5 py-20 sm:px-10 sm:py-24">
           <div className="mx-auto grid max-w-[1360px] items-start gap-12 lg:grid-cols-[0.36fr_0.64fr]">
             <div>
               <h6 className="flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[1.5px] text-white">
-                <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> TRANSPARENT PLANS
+                <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> SIMPLE PRICES
               </h6>
               <h2 className="mt-3 text-[clamp(36px,4.6vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
                 Packages
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#A5A5A5]">
-                Start with a poster kit, launch a seasonal sprint, or partner monthly for your full Reels &amp; creative pipeline.
+                Simple prices. Start with a one-time kit, move to monthly when you’re happy.
               </p>
 
               <div className="mt-8 flex gap-3">
@@ -830,69 +829,74 @@ export function DesignooAgencyHome() {
               </div>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
-              {PACKAGE_SLIDES.map((pkg, idx) => {
-                const active = idx === pkgIdx;
-                return (
-                  <article
-                    key={pkg.name}
-                    onClick={() => setPkgIdx(idx)}
-                    className={`flex cursor-pointer flex-col rounded-[20px] border p-6 transition-all duration-300 ${
-                      active
-                        ? "border-[#A3B838] bg-[#14170D] shadow-[0_20px_50px_-20px_rgba(163,184,56,0.3)]"
-                        : "border-white/10 bg-[#111111] hover:border-white/25"
-                    }`}
-                  >
-                    <span className="w-fit rounded-[30px] border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A3B838]">
-                      {pkg.badge}
-                    </span>
-                    <h3 className="mt-5 text-[20px] font-semibold text-white">{pkg.name}</h3>
-                    <p className="mt-2 text-4xl font-semibold tracking-tight text-white">
-                      {pkg.price}{" "}
-                      <span className="text-sm font-normal text-[#A5A5A5]">{pkg.period}</span>
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5]">{pkg.desc}</p>
-                    <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-xs text-white/90">
-                      {pkg.points.map((pt) => (
-                        <li key={pt} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A3B838]" />
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        choosePlan(`${pkg.name} (${pkg.price}${pkg.period === "/ month" ? "/mo" : ""})`);
-                      }}
-                      className={`mt-auto pt-6`}
+            <div>
+              <div className="grid gap-5 md:grid-cols-3">
+                {PACKAGE_SLIDES.map((pkg, idx) => {
+                  const active = idx === pkgIdx;
+                  return (
+                    <article
+                      key={pkg.name}
+                      onClick={() => setPkgIdx(idx)}
+                      className={`flex cursor-pointer flex-col rounded-[20px] border p-6 transition-all duration-300 ${
+                        active
+                          ? "border-[#A3B838] bg-[#14170D] shadow-[0_20px_50px_-20px_rgba(163,184,56,0.3)]"
+                          : "border-white/10 bg-[#111111] hover:border-white/25"
+                      }`}
                     >
-                      <span
-                        className={`block w-full rounded-full py-3 text-center text-xs font-semibold uppercase tracking-wider transition-colors ${
-                          active
-                            ? "bg-[#A3B838] text-[#111111] hover:bg-[#b8cd44]"
-                            : "border border-white/20 text-white hover:border-[#A3B838] hover:text-[#A3B838]"
-                        }`}
-                      >
-                        Select Plan →
+                      <span className="w-fit rounded-[30px] border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A3B838]">
+                        {pkg.badge}
                       </span>
-                    </button>
-                  </article>
-                );
-              })}
+                      <h3 className="mt-5 text-[20px] font-semibold text-white">{pkg.name}</h3>
+                      <p className="mt-2 text-4xl font-semibold tracking-tight text-white">
+                        {pkg.price}{" "}
+                        <span className="text-sm font-normal text-[#A5A5A5]">{pkg.period}</span>
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5]">{pkg.desc}</p>
+                      <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-xs text-white/90">
+                        {pkg.points.map((pt) => (
+                          <li key={pt} className="flex items-start gap-2">
+                            <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#A3B838]" />
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          choosePlan(`${pkg.name} (${pkg.price} ${pkg.period})`);
+                        }}
+                        className="mt-auto pt-6"
+                      >
+                        <span
+                          className={`block w-full rounded-full py-3 text-center text-xs font-semibold uppercase tracking-wider transition-colors ${
+                            active
+                              ? "bg-[#A3B838] text-[#111111] hover:bg-[#b8cd44]"
+                              : "border border-white/20 text-white hover:border-[#A3B838] hover:text-[#A3B838]"
+                          }`}
+                        >
+                          Select Plan →
+                        </span>
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+              <p className="mt-5 text-xs text-[#8C8C8C]">
+                Delivery times start once we have your photos, details, and approvals. Scope is agreed before we begin.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* 7. BORDERED CLIENTS / OPERATOR TYPES STRIP (#000) */}
+        {/* 7. WHO WE WORK WITH (#000) */}
         <section className="bg-black py-20">
           <div className="mx-auto max-w-[1360px] px-5 text-center sm:px-10">
             <h6 className="inline-flex items-center gap-2.5 text-[14px] font-semibold uppercase tracking-[1.5px] text-white">
-              <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> BUILT FOR EVERY PILGRIMAGE OPERATOR
+              <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> HAJJ &amp; UMRAH ONLY
             </h6>
-            <h2 className="mt-3 text-[clamp(38px,5vw,72px)] font-semibold tracking-[-0.035em] text-white">
-              Agencies We Serve
+            <h2 className="mt-3 text-[clamp(36px,5vw,70px)] font-semibold tracking-[-0.035em] text-white">
+              Who we work with
             </h2>
           </div>
 
@@ -900,7 +904,7 @@ export function DesignooAgencyHome() {
             {CLIENT_TYPES.map((name, i) => (
               <div
                 key={name}
-                className={`flex h-[130px] items-center justify-center border-white/12 px-6 text-center text-xs font-semibold uppercase tracking-[2px] text-white/60 transition-all hover:scale-105 hover:text-[#A3B838] ${
+                className={`flex h-[130px] items-center justify-center border-white/12 px-6 text-center text-xs font-semibold uppercase tracking-[2px] text-white/75 transition-all hover:scale-105 hover:text-[#A3B838] ${
                   i < CLIENT_TYPES.length - 1 ? "border-r" : ""
                 } border-b lg:border-b-0`}
               >
@@ -910,7 +914,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* 8. WORK TOGETHER GIANT CTA WITH ROTATING STAMP + WHATSAPP BRIEF FORM */}
+        {/* 8. WORK TOGETHER + CONTACT FORM (#inquiry) */}
         <section
           id="inquiry"
           className="border-t border-white/[0.08] bg-black px-5 pb-20 pt-20 sm:px-10 sm:pt-28"
@@ -921,17 +925,12 @@ export function DesignooAgencyHome() {
                 work
               </span>
 
-              {/* Rotating Circular Stamp */}
               <a
                 href="#brief-form"
                 className="group relative my-2 inline-grid h-[126px] w-[126px] place-items-center rounded-full bg-white text-[#111111] shadow-2xl sm:h-[164px] sm:w-[164px]"
-                aria-label="Start your Hajj & Umrah campaign"
+                aria-label="Send brief"
               >
-                <svg
-                  viewBox="0 0 160 160"
-                  className="animate-cr-spin h-full w-full p-2"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 160 160" className="animate-cr-spin h-full w-full p-2" aria-hidden="true">
                   <defs>
                     <path
                       id="dawayerStampCircle"
@@ -940,7 +939,7 @@ export function DesignooAgencyHome() {
                   </defs>
                   <text className="fill-[#111111] text-[10.5px] font-bold uppercase tracking-[2.4px]">
                     <textPath href="#dawayerStampCircle">
-                      START YOUR CAMPAIGN • HAJJ &amp; UMRAH CREATIVE •
+                      OPENING SEATS SOON • TELL US ABOUT IT •
                     </textPath>
                   </text>
                 </svg>
@@ -954,74 +953,65 @@ export function DesignooAgencyHome() {
               </span>
             </div>
 
-            <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row">
-              <p className="text-lg text-[#A5A5A5]">
-                Have an upcoming Umrah or Hajj season?{" "}
-                <strong className="font-semibold text-white">Tell us about it.</strong>
+            <div className="mt-10 flex flex-col items-center justify-center gap-4">
+              <h2 className="text-2xl font-semibold text-white sm:text-3xl">
+                Opening seats soon? Tell us about it.
+              </h2>
+              <p className="max-w-lg text-base text-[#A5A5A5]">
+                Send us your departure month and we’ll reply on WhatsApp with a plan and a price.
               </p>
-              <a href="#brief-form" className="cr-btn-curve">
-                <span>Start a project</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
             </div>
 
-            {/* Clean Architectural WhatsApp Brief Box */}
             <form
               id="brief-form"
               onSubmit={submitInquiry}
-              className="mx-auto mt-14 max-w-3xl rounded-[20px] border border-white/12 bg-[#0C0C0C] p-6 text-left sm:p-9"
+              className="mx-auto mt-10 max-w-3xl rounded-[20px] border border-white/12 bg-[#0C0C0C] p-6 text-left sm:p-9"
             >
-              <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-xl font-semibold text-white">Agency Creative Brief</h3>
-                <span className="text-xs font-semibold uppercase tracking-[1.5px] text-[#A3B838]">
-                  Replies via WhatsApp
-                </span>
-              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <input
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className={inputCls}
-                  placeholder="Your Name *"
+                  placeholder="Your name *"
                 />
                 <input
                   required
                   value={form.agency}
                   onChange={(e) => setForm({ ...form, agency: e.target.value })}
                   className={inputCls}
-                  placeholder="Hajj & Umrah Agency Name *"
+                  placeholder="Agency name *"
                 />
                 <input
                   value={form.handle}
                   onChange={(e) => setForm({ ...form, handle: e.target.value })}
                   className={inputCls}
-                  placeholder="Instagram / Website (@agency)"
+                  placeholder="Instagram or website"
                 />
                 <select
                   value={form.service}
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
                   className={inputCls}
                 >
-                  <option>Reels + Package Posters</option>
-                  <option>Short-Form Video Editing Only</option>
-                  <option>Package Posters &amp; WhatsApp Flyers</option>
-                  <option>Seasonal Ramadan / Hajj Launch</option>
+                  <option>Ramadan Campaign (Reels + Flyers)</option>
+                  <option>Umrah Reels + Hotel Videos</option>
+                  <option>Package Posters &amp; WhatsApp Kits</option>
+                  <option>Monthly Partner (Full Creative)</option>
                 </select>
                 <select
                   value={form.plan}
                   onChange={(e) => setForm({ ...form, plan: e.target.value })}
                   className={`${inputCls} sm:col-span-2`}
                 >
-                  <option>Full Creative Partner ($599/mo)</option>
-                  <option>Campaign Launch Sprint ($399)</option>
-                  <option>Poster &amp; Flyer Kit ($249)</option>
+                  <option>Campaign Sprint ($399 one time)</option>
+                  <option>Poster &amp; Flyer Kit ($249 one time)</option>
+                  <option>Monthly Partner ($599 per month)</option>
                 </select>
                 <textarea
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  value={form.details}
+                  onChange={(e) => setForm({ ...form, details: e.target.value })}
                   className={`${inputCls} min-h-[100px] resize-y sm:col-span-2`}
-                  placeholder="Tell us your departure month, bilingual EN/AR preference, or sample details..."
+                  placeholder="Departure month and language (English/Arabic)"
                 />
               </div>
 
@@ -1033,7 +1023,7 @@ export function DesignooAgencyHome() {
 
               {formSent && (
                 <p className="mt-4 text-sm font-medium text-[#A3B838]" role="status">
-                  Opened WhatsApp! We will respond shortly, InshaAllah.
+                  Opened WhatsApp! We’ll reply shortly with a plan and a price.
                 </p>
               )}
 
@@ -1041,46 +1031,45 @@ export function DesignooAgencyHome() {
                 type="submit"
                 className="mt-6 w-full rounded-full bg-[#A3B838] py-4 text-sm font-bold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#b5cb42]"
               >
-                Send Agency Brief on WhatsApp →
+                Send my brief on WhatsApp →
               </button>
             </form>
           </div>
         </section>
 
-        {/* 9. NUMBERS / STATS STRIP (.number-sec) */}
+        {/* 9. NUMBERS STRIP */}
         <section className="border-y border-white/12 bg-black px-5 py-16 sm:px-10">
           <div className="mx-auto grid max-w-[1360px] grid-cols-2 gap-8 lg:grid-cols-4">
             {[
-              { num: "24h", label: "First Draft Delivery" },
-              { num: "100%", label: "Vocals-Only Audio" },
-              { num: "EN+AR", label: "Bilingual Layouts" },
-              { num: "8", label: "Creative Deliverables" },
+              { num: "24h", label: "to first draft" },
+              { num: "EN + AR", label: "on every design" },
+              { num: "Voice-only", label: "audio, no loud music" },
+              { num: "100%", label: "Hajj and Umrah only" },
             ].map((stat) => (
               <div key={stat.label} className="relative text-center">
-                <p className="text-[clamp(44px,5vw,76px)] font-semibold leading-none tracking-[-0.04em] text-white">
+                <p className="text-[clamp(34px,4.2vw,62px)] font-semibold leading-none tracking-[-0.04em] text-white">
                   {stat.num}
                 </p>
-                <p className="mt-2 text-sm font-medium text-[#A5A5A5]">{stat.label}</p>
+                <p className="mt-2.5 text-sm font-medium text-[#A5A5A5]">{stat.label}</p>
               </div>
             ))}
           </div>
         </section>
       </main>
 
-      {/* 10. FOOTER (.cr-footer) */}
+      {/* 10. FOOTER */}
       <footer className="bg-black px-5 pb-10 pt-16 sm:px-10">
         <div className="mx-auto max-w-[1360px]">
-          {/* Top Row */}
           <div className="flex flex-wrap items-center justify-between gap-6 border-b border-white/12 pb-10">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[2px] text-[#A3B838]">
-                SEE WHAT WE’VE MADE
+                READY WHEN YOU ARE
               </p>
               <a
-                href="#projects"
+                href="#inquiry"
                 className="group mt-2 inline-flex items-center gap-4 text-[clamp(26px,3.2vw,44px)] font-semibold tracking-tight text-white"
               >
-                <span>Explore our portfolio</span>
+                <span>Start my Ramadan campaign</span>
                 <span className="grid h-[52px] w-[52px] place-items-center rounded-full bg-[#A3B838] text-[#111111] transition-transform group-hover:rotate-45">
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
@@ -1099,18 +1088,17 @@ export function DesignooAgencyHome() {
             />
           </div>
 
-          {/* Middle 3-Column Grid */}
           <div className="grid gap-10 py-12 md:grid-cols-3">
             <div>
-              <h3 className="text-lg font-semibold text-white">Designoo Studio</h3>
+              <h3 className="text-lg font-semibold text-white">Designoo Studio.</h3>
               <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#A5A5A5]">
-                Short-form Reels, package posters, and Ramadan/Hajj creative campaigns built exclusively for Hajj &amp; Umrah agencies.
+                Videos and designs made only for Hajj and Umrah agencies.
               </p>
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">Creative Focus</h3>
+              <h3 className="text-lg font-semibold text-white">Who we serve</h3>
               <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5]">
-                Serving Umrah &amp; Hajj tour operators globally with EN/AR design and halal vocals-only video edits.
+                Umrah operators, VIP Hajj groups, Haramain tours, Ramadan retreats, and family travel agencies.
               </p>
             </div>
             <div className="md:text-right">
@@ -1120,7 +1108,7 @@ export function DesignooAgencyHome() {
               >
                 hello@designoo.xyz
               </a>
-              <p className="mt-2 text-sm text-[#A5A5A5]">Instagram DM @designooxyz</p>
+              <p className="mt-2 text-sm text-[#A5A5A5]">Instagram @designooxyz</p>
               <div className="mt-5 flex gap-3 md:justify-end">
                 <a
                   href="https://www.facebook.com/Designooxyz"
@@ -1159,20 +1147,19 @@ export function DesignooAgencyHome() {
             </div>
           </div>
 
-          {/* Bottom Bar */}
           <div className="flex flex-col items-center justify-between gap-4 border-t border-white/12 pt-6 text-xs text-[#A5A5A5] sm:flex-row">
             <nav className="flex flex-wrap justify-center gap-6">
               <a href="#top" className="hover:text-white">
                 Home
               </a>
               <a href="#about" className="hover:text-white">
-                Philosophy
-              </a>
-              <a href="#projects" className="hover:text-white">
-                Portfolio
+                About
               </a>
               <a href="#services" className="hover:text-white">
-                Services
+                What we make
+              </a>
+              <a href="#projects" className="hover:text-white">
+                Our work
               </a>
               <a href="#packages" className="hover:text-white">
                 Packages
@@ -1186,7 +1173,7 @@ export function DesignooAgencyHome() {
         </div>
       </footer>
 
-      {/* FLOATING BACK-TO-TOP LIME RING BUTTON */}
+      {/* FLOATING BACK-TO-TOP BUTTON */}
       {scrollPct > 12 && (
         <button
           type="button"
@@ -1198,7 +1185,7 @@ export function DesignooAgencyHome() {
         </button>
       )}
 
-      {/* CREATIVE PREVIEW MODAL */}
+      {/* PREVIEW MODAL */}
       {showReelModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
@@ -1223,7 +1210,7 @@ export function DesignooAgencyHome() {
               </button>
               <div className="absolute bottom-4 left-6 right-6">
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[#A3B838]">
-                  HAJJ &amp; UMRAH CREATIVE SPEC
+                  HAJJ &amp; UMRAH SAMPLE CONCEPT
                 </span>
                 <h3 className="mt-1 text-2xl font-semibold text-white">{activeModalTitle}</h3>
               </div>
@@ -1233,11 +1220,11 @@ export function DesignooAgencyHome() {
               <button
                 type="button"
                 onClick={() =>
-                  choosePlan("Full Creative Partner ($599/mo)", `Interested in ${activeModalTitle}`)
+                  choosePlan("Campaign Sprint ($399 one time)", `Interested in ${activeModalTitle}`)
                 }
                 className="mt-6 w-full rounded-full bg-[#A3B838] py-3.5 text-xs font-bold uppercase tracking-wider text-[#111111]"
               >
-                Request This For Your Agency →
+                Start with Campaign Sprint ($399) →
               </button>
             </div>
           </div>
