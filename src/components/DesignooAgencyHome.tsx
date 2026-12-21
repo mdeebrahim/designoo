@@ -7,6 +7,7 @@ import {
   ArrowUp,
   ArrowUpRight,
   Check,
+  ChevronDown,
   MessageCircle,
   Play,
   X,
@@ -71,12 +72,12 @@ const WHY_US = [
   {
     num: "01",
     title: "Only Hajj & Umrah",
-    desc: "We understand your words. Haram distance, quad and triple rooms, ziyarat, last 10 nights, gate numbers. You do not need to explain everything every time.",
+    desc: "We already speak your language: Haram distance, quad and triple rooms, ziyarat, last 10 nights, gate numbers. You do not have to explain everything.",
   },
   {
     num: "02",
     title: "Made for WhatsApp",
-    desc: "Most of your sales happen on WhatsApp. So we design flyers that stay clear when families forward them.",
+    desc: "Most of your inquiries happen on WhatsApp. So we design flyers that stay crisp and readable when families forward them.",
   },
   {
     num: "03",
@@ -103,107 +104,164 @@ const HOW_IT_WORKS = [
   },
 ];
 
-type ConceptCard = {
+type PortfolioItem = {
   title: string;
-  scope: string;
-  tags: string[];
+  caption: string;
+  tag: string;
   image: string;
   summary: string;
 };
 
-const SAMPLE_CONCEPTS: ConceptCard[] = [
+const PORTFOLIO_REELS: PortfolioItem[] = [
   {
-    title: "Ramadan Last 10 Nights Launch",
-    scope: "Video Creative · Flyers",
-    tags: ["SAMPLE CONCEPT", "RAMADAN"],
+    title: "Ramadan Umrah Campaign Reel",
+    caption: "Voice-only · English + Arabic subtitles",
+    tag: "REEL · 9:16",
     image: "/assets/hajj-makkah-hero.jpg",
     summary:
-      "Sample concept: Serene vertical reels and departure flyers built around your Ramadan dates, Haram proximity, and family room options.",
+      "Sample style: Serene 20-second Ramadan campaign reel with calm voice-only audio, hotel proximity callouts, and direct WhatsApp CTA.",
   },
   {
-    title: "Hotel Walkthrough and Map Video",
-    scope: "Hotel Video · Haram Distance",
-    tags: ["SAMPLE CONCEPT", "HOTEL VIDEO"],
-    image: "/assets/umrah-madinah-courtyard.jpg",
-    summary:
-      "Sample concept: Raw smartphone lobby and room clips edited with a clean map showing exact walking distance to the Haram.",
-  },
-  {
-    title: "Family Umrah Poster Kit",
-    scope: "Design Creative · WhatsApp",
-    tags: ["SAMPLE CONCEPT", "EN + AR"],
-    image: "/assets/hajj-creative-posters.jpg",
-    summary:
-      "Sample concept: English and Arabic package flyers structured so prices, quad/triple rooms, and dates stay readable when forwarded.",
-  },
-  {
-    title: "First-Time Pilgrim Checklist Series",
-    scope: "Ritual Carousels · Reels",
-    tags: ["SAMPLE CONCEPT", "GUIDES"],
+    title: "Last 10 Nights Package",
+    caption: "Haram walk distance & departure dates",
+    tag: "REEL · 9:16",
     image: "/assets/umrah-reel-story.jpg",
     summary:
-      "Sample concept: Calm, voice-only educational reels and carousels answering common first-time pilgrim questions.",
+      "Sample style: Emotional vertical storytelling highlighting Last 10 Nights spiritual atmosphere and clear quad/triple room options.",
   },
   {
-    title: "Hajj Ad Creatives with 3 Hooks",
-    scope: "Ad Creative · Meta & IG",
-    tags: ["SAMPLE CONCEPT", "AD CREATIVE"],
-    image: "/assets/hajj-makkah-hero.jpg",
-    summary:
-      "Sample concept: Facebook and Instagram video ads with 3 distinct opening hooks tailored to one Hajj or Umrah offer.",
-  },
-  {
-    title: "Returning Pilgrim Story",
-    scope: "Pilgrim Video · Quote Card",
-    tags: ["SAMPLE CONCEPT", "STORY"],
+    title: "Group Departure Announcement",
+    caption: "Hotel walkthrough + scholar intro",
+    tag: "REEL · 9:16",
     image: "/assets/umrah-madinah-courtyard.jpg",
     summary:
-      "Sample concept: Short returning guest video edit paired with a matching quote card in your agency's visual style.",
+      "Sample style: Clean departure announcement combining Madinah courtyard clips with your group scholar introduction.",
+  },
+];
+
+const PORTFOLIO_WHATSAPP: PortfolioItem[] = [
+  {
+    title: "February Umrah Family Flyer",
+    caption: "Designed to stay clear when families forward them",
+    tag: "WHATSAPP FLYER",
+    image: "/assets/hajj-creative-posters.jpg",
+    summary:
+      "Sample style: High-contrast portrait flyer built for WhatsApp forwarding—flight dates, hotel stars, and WhatsApp hotline read clearly on any phone.",
+  },
+  {
+    title: "Ramadan 5-Star Makkah & Madinah",
+    caption: "English + Arabic bilingual layout",
+    tag: "WHATSAPP FLYER",
+    image: "/assets/hajj-makkah-hero.jpg",
+    summary:
+      "Sample style: Bilingual English & Arabic flyer layout with clean Haram gate distance and included Ziyarat highlights.",
+  },
+  {
+    title: "Early-Bird Hajj Seat Opening",
+    caption: "Clean pricing & quad/triple breakdown",
+    tag: "WHATSAPP FLYER",
+    image: "/assets/umrah-madinah-courtyard.jpg",
+    summary:
+      "Sample style: Calm, trustworthy announcement flyer built for WhatsApp status and family broadcast lists.",
+  },
+];
+
+const PORTFOLIO_POSTERS: PortfolioItem[] = [
+  {
+    title: "Umrah Package Poster (EN + AR)",
+    caption: "English + Arabic versions available",
+    tag: "IG FEED · 4:5",
+    image: "/assets/hajj-creative-posters.jpg",
+    summary:
+      "Sample style: Matching English and Arabic feed posters tailored to your agency's logo, brand colors, and hotel lineup.",
+  },
+  {
+    title: "First-Time Pilgrim Checklist Carousel",
+    caption: "Save-worthy guide for families",
+    tag: "CAROUSEL",
+    image: "/assets/umrah-reel-story.jpg",
+    summary:
+      "Sample style: 6-slide educational carousel answering Ihram, packing, and Nusuk questions with subtle agency branding.",
+  },
+  {
+    title: "VIP Haramain Hotel Showcase",
+    caption: "Distance map + room inclusions",
+    tag: "POSTER",
+    image: "/assets/umrah-madinah-courtyard.jpg",
+    summary:
+      "Sample style: Structured hotel spotlight poster showing exact walking minutes to Masjid al-Haram and Nabawi.",
   },
 ];
 
 const PACKAGE_SLIDES = [
   {
-    badge: "ONE TIME",
+    badge: "ONE-TIME",
     name: "Design Kit",
     price: "$249",
-    period: "one time",
-    desc: "For your next departure.",
+    period: "(One-time)",
+    desc: "Perfect for your next departure",
+    cta: "Select Design Kit →",
     points: [
       "10 package posters",
       "5 WhatsApp flyers",
-      "English and Arabic",
       "Highlight covers",
+      "English + Arabic",
       "2 revision rounds",
     ],
+    extraNote: "Delivered in high-res PNG, PDF & WhatsApp-ready sizes.",
   },
   {
-    badge: "BEST WAY TO START",
+    badge: "★ BEST WAY TO START",
     name: "Campaign Sprint",
     price: "$399",
-    period: "one time",
-    desc: "For Ramadan, holidays, or Hajj launch.",
+    period: "(One-time)",
+    desc: "For Ramadan, holidays, or Hajj launch",
+    cta: "Select Campaign Sprint →",
     points: [
-      "6 reels",
-      "8 flyers and ad sizes",
-      "English and Arabic",
-      "Ready in 24 to 48 hours",
+      "6 professional reels",
+      "8 flyers + ad sizes",
+      "English + Arabic",
+      "First drafts in 24–48 hours",
       "2 revision rounds",
     ],
+    extraNote: "Includes calm voice-only audio & Meta/TikTok ad hook variations.",
   },
   {
-    badge: "EVERY MONTH",
+    badge: "MONTHLY",
     name: "Monthly Creative Partner",
     price: "$599",
-    period: "per month",
-    desc: "Your own creative team, every month.",
+    period: "/month",
+    desc: "Your ongoing creative team",
+    cta: "Become a Monthly Partner →",
     points: [
-      "12 reels",
-      "12 posters and carousels",
-      "Up to 8 price and date updates",
-      "English and Arabic",
-      "2 revision rounds per item",
+      "12 reels every month",
+      "12 posters & carousels",
+      "Up to 8 price/date updates",
+      "English + Arabic",
+      "Priority support + 2 revisions per item",
     ],
+    extraNote: "Cancel anytime. Dedicated WhatsApp channel for quick updates.",
+  },
+];
+
+const MARKETS = ["UK", "USA", "Canada", "UAE", "Pakistan", "Indonesia", "Malaysia"];
+
+const FAQS = [
+  {
+    q: "Do you work with our brand colors and logo?",
+    a: "Yes. Every reel cover, package poster, and WhatsApp flyer is built around your agency's logo, brand colors, and visual identity.",
+  },
+  {
+    q: "Can you update prices or flight dates later?",
+    a: "Yes. In the Monthly Partner plan we include up to 8 price and date updates per month, and we turn around urgent flyer updates quickly on WhatsApp.",
+  },
+  {
+    q: "What if we need more revisions?",
+    a: "Every package includes 2 clean revision rounds so details like hotel names, room tiers, and Arabic copy are 100% accurate. Extra edits can be added anytime.",
+  },
+  {
+    q: "Do you use loud music in Umrah or Hajj videos?",
+    a: "Never. We use calm voice-only audio, vocals-only nasheeds, or serene ambient soundscapes suited for Hajj and Umrah families.",
   },
 ];
 
@@ -224,12 +282,14 @@ export function DesignooAgencyHome() {
   const [activeModalDesc, setActiveModalDesc] = useState("");
   const [activeModalImg, setActiveModalImg] = useState("");
   const [pkgIdx, setPkgIdx] = useState(1);
+  const [expandedPkg, setExpandedPkg] = useState<number | null>(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [form, setForm] = useState<Inquiry>({
     name: "",
     agency: "",
     handle: "",
-    service: "Video + Design Creative",
-    plan: "Campaign Sprint ($399 one time)",
+    service: "Free Sample Flyer / Reel Concept",
+    plan: "Campaign Sprint ($399 One-time)",
     details: "",
   });
   const [formSent, setFormSent] = useState(false);
@@ -263,6 +323,16 @@ export function DesignooAgencyHome() {
     goTo("inquiry");
   }
 
+  function requestFreeSample() {
+    setForm((f) => ({
+      ...f,
+      service: "Free Sample Flyer / Reel Concept",
+      details: f.details || "We'd like a free sample flyer or short reel using one of our Umrah packages.",
+    }));
+    setShowReelModal(false);
+    goTo("inquiry");
+  }
+
   function submitInquiry(e: React.FormEvent) {
     e.preventDefault();
     setFormError(null);
@@ -271,10 +341,10 @@ export function DesignooAgencyHome() {
       setFormError("Please add your name and agency name.");
       return;
     }
-    const msg = `Assalamu Alaikum Designoo! We're a Hajj & Umrah agency looking for a creative team.\n\n• Name: ${form.name.trim()}\n• Agency: ${form.agency.trim()}${
+    const msg = `Assalamu Alaikum Designoo! We're a Hajj & Umrah agency looking for creative support.\n\n• Name: ${form.name.trim()}\n• Agency: ${form.agency.trim()}${
       form.handle.trim() ? `\n• Instagram / Website: ${form.handle.trim()}` : ""
     }\n• Need: ${form.service}\n• Package: ${form.plan}${
-      form.details.trim() ? `\n• Next Departure & Notes: ${form.details.trim()}` : ""
+      form.details.trim() ? `\n• Departure & Language: ${form.details.trim()}` : ""
     }`;
     window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
     setFormSent(true);
@@ -282,8 +352,8 @@ export function DesignooAgencyHome() {
       name: "",
       agency: "",
       handle: "",
-      service: "Video + Design Creative",
-      plan: "Campaign Sprint ($399 one time)",
+      service: "Free Sample Flyer / Reel Concept",
+      plan: "Campaign Sprint ($399 One-time)",
       details: "",
     });
   }
@@ -322,7 +392,7 @@ export function DesignooAgencyHome() {
               href="#inquiry"
               className="cr-btn-switch touch-manipulation px-4 py-2.5 text-[13px] active:scale-95 sm:px-7 sm:py-3 sm:text-[14px]"
             >
-              <span>Start a project →</span>
+              <span>Free Sample →</span>
             </a>
 
             <button
@@ -449,16 +519,16 @@ export function DesignooAgencyHome() {
                 { num: "01.", label: "Home", id: "top" },
                 { num: "02.", label: "Who we are", id: "about" },
                 { num: "03.", label: "Our services", id: "services" },
-                { num: "04.", label: "How it works", id: "process" },
-                { num: "05.", label: "Sample concepts", id: "projects" },
-                { num: "06.", label: "Packages", id: "packages" },
+                { num: "04.", label: "Our work", id: "projects" },
+                { num: "05.", label: "Packages", id: "packages" },
+                { num: "06.", label: "FAQ", id: "faq" },
                 { num: "07.", label: "Contact", id: "inquiry" },
               ].map((link) => (
                 <button
                   key={link.label}
                   type="button"
                   onClick={() => goTo(link.id)}
-                  className="group flex items-baseline gap-4 py-1 text-left text-[28px] font-semibold leading-tight tracking-tight text-white transition-colors hover:text-[#A3B838] sm:text-[42px]"
+                  className="group flex items-baseline gap-4 py-1 text-left text-[28px] font-semibold leading-tight tracking-tight text-white transition-colors hover:text-[#A3B838] sm:text-[40px]"
                 >
                   <span className="text-sm font-semibold text-[#A3B838]">{link.num}</span>
                   <span>{link.label}</span>
@@ -477,7 +547,7 @@ export function DesignooAgencyHome() {
       )}
 
       <main id="top">
-        {/* 1. HERO — CREATIVE AGENCY FIRST */}
+        {/* 1. HERO — RECOMMENDED CALM, CLEAR CREATIVE POSITIONING */}
         <section className="cr-grid-lines relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-5 pb-14 pt-24 text-center sm:pb-20 sm:pt-28">
           <div
             className="animate-cr-orb-drift pointer-events-none absolute left-1/2 top-1/4 h-[260px] w-[360px] rounded-full bg-[#A3B838]/18 blur-[110px] sm:h-[360px] sm:w-[620px] sm:blur-[140px]"
@@ -523,24 +593,25 @@ export function DesignooAgencyHome() {
             </h1>
 
             <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
-              Branding, reels, posters, and ad creatives made only for your niche. You run the tours. We make your agency look premium online.
+              We create calm, premium reels, posters, and WhatsApp flyers — only for agencies like yours. You focus on pilgrims and packages. We make every post look trustworthy and professional.
             </p>
 
-            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-4 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
+            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-3.5 [animation-delay:400ms] sm:mt-9 sm:flex-row sm:gap-5">
               <a
                 href="#inquiry"
-                className="cr-btn-curve touch-manipulation active:scale-[0.98]"
+                className="inline-flex touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-7 py-3.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98]"
               >
-                <span>Start a project</span>
+                <span>Start a Project on WhatsApp</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
 
-              <a
-                href="#services"
-                className="inline-flex w-full items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98] sm:w-auto"
+              <button
+                type="button"
+                onClick={requestFreeSample}
+                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98]"
               >
-                See our services
-              </a>
+                Get a Free Sample Flyer →
+              </button>
             </div>
 
             <p className="animate-cr-fade-up mt-8 text-xs font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:text-sm">
@@ -549,12 +620,26 @@ export function DesignooAgencyHome() {
           </div>
 
           <a
-            href="#about"
+            href="#markets"
             aria-label="Scroll down"
             className="absolute bottom-7 left-1/2 z-10 hidden h-[42px] w-[26px] -translate-x-1/2 justify-center rounded-[20px] border border-white/60 pt-2 sm:flex"
           >
             <span className="animate-cr-scroll h-2 w-1 rounded-full bg-[#A3B838]" />
           </a>
+        </section>
+
+        {/* GLOBAL MARKETS TRUST BAR */}
+        <section id="markets" className="border-y border-white/10 bg-[#0C0C0C] px-4 py-6 sm:px-10">
+          <div className="mx-auto flex max-w-[1320px] flex-col items-center justify-between gap-4 text-center md:flex-row md:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[1.5px] text-[#A3B838]">
+              CREATIVE SUPPORT FOR AGENCIES IN
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-semibold uppercase tracking-[1.8px] text-[#C9C9C9]">
+              {MARKETS.map((m) => (
+                <span key={m}>{m}</span>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* 2. WHO WE ARE (#000) */}
@@ -621,7 +706,7 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* 3. OUR SERVICES — 4 CREATIVE PILLARS (SNAP CAROUSEL ON MOBILE, 4-COL GRID ON DESKTOP) */}
+        {/* 3. OUR SERVICES — 4 CREATIVE PILLARS */}
         <section id="services" className="bg-[#0C0C0C] px-4 py-16 sm:px-10 sm:py-28">
           <div className="mx-auto max-w-[1360px]">
             <div className="flex flex-wrap items-end justify-between gap-5">
@@ -635,7 +720,10 @@ export function DesignooAgencyHome() {
               </div>
               <div className="flex items-center gap-4">
                 <span className="text-xs font-medium text-[#A3B838] md:hidden">Swipe →</span>
-                <a href="#packages" className="cr-btn-curve hidden sm:inline-flex">
+                <a
+                  href="#packages"
+                  className="hidden items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-[#A3B838] hover:text-[#A3B838] sm:inline-flex"
+                >
                   <span>See packages</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
@@ -646,13 +734,7 @@ export function DesignooAgencyHome() {
               {SERVICE_PILLARS.map((pillar) => (
                 <article
                   key={pillar.title}
-                  onClick={() =>
-                    openDetailModal(
-                      pillar.title,
-                      pillar.items.join(" · "),
-                      pillar.image
-                    )
-                  }
+                  onClick={() => openDetailModal(pillar.title, pillar.items.join(" · "), pillar.image)}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
@@ -702,7 +784,6 @@ export function DesignooAgencyHome() {
         {/* 4. WHY AGENCIES WORK WITH US + HOW IT WORKS (#000) */}
         <section id="process" className="bg-black px-4 py-16 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-[1360px]">
-            {/* Why Agencies Work With Us */}
             <div>
               <h6 className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[1.5px] text-white sm:text-[14px]">
                 <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> WHY AGENCIES WORK WITH US
@@ -713,21 +794,15 @@ export function DesignooAgencyHome() {
 
               <div className="mt-10 grid gap-5 md:grid-cols-3">
                 {WHY_US.map((item) => (
-                  <article
-                    key={item.title}
-                    className="cr-luxury-card rounded-[22px] border border-white/10 p-6 sm:p-8"
-                  >
+                  <article key={item.title} className="cr-luxury-card rounded-[22px] border border-white/10 p-6 sm:p-8">
                     <span className="text-sm font-bold text-[#A3B838]">{item.num}</span>
                     <h3 className="mt-4 text-xl font-semibold text-white">{item.title}</h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5] sm:text-[15px]">
-                      {item.desc}
-                    </p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5] sm:text-[15px]">{item.desc}</p>
                   </article>
                 ))}
               </div>
             </div>
 
-            {/* How It Works */}
             <div className="mt-16 border-t border-white/12 pt-16 sm:mt-24 sm:pt-20">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
@@ -738,7 +813,10 @@ export function DesignooAgencyHome() {
                     Three simple steps
                   </h2>
                 </div>
-                <a href="#inquiry" className="cr-btn-curve">
+                <a
+                  href="#inquiry"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#A3B838] px-6 py-3 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42]"
+                >
                   <span>Start a project</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
@@ -746,17 +824,12 @@ export function DesignooAgencyHome() {
 
               <div className="mt-10 grid gap-5 md:grid-cols-3">
                 {HOW_IT_WORKS.map((step) => (
-                  <article
-                    key={step.step}
-                    className="rounded-[22px] border border-white/12 bg-[#0C0C0C] p-6 sm:p-8"
-                  >
+                  <article key={step.step} className="rounded-[22px] border border-white/12 bg-[#0C0C0C] p-6 sm:p-8">
                     <span className="inline-grid h-11 w-11 place-items-center rounded-full bg-[#A3B838] text-sm font-bold text-[#111111]">
                       {step.step}
                     </span>
                     <h3 className="mt-5 text-2xl font-semibold text-white">{step.title}</h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#A5A5A5] sm:text-[15px]">
-                      {step.desc}
-                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#A5A5A5] sm:text-[15px]">{step.desc}</p>
                   </article>
                 ))}
               </div>
@@ -764,68 +837,180 @@ export function DesignooAgencyHome() {
           </div>
         </section>
 
-        {/* 5. OUR WORK — SAMPLE CONCEPTS (#0C0C0C) */}
-        <section id="projects" className="bg-[#0C0C0C] px-4 pb-16 pt-16 sm:px-[45px] sm:pb-28 sm:pt-24">
-          <div className="mx-auto max-w-[1440px]">
+        {/* 5. OUR WORK — 3-ROW STRUCTURED PORTFOLIO (REELS, WHATSAPP FLYERS IN PHONE FRAME, POSTERS) */}
+        <section id="projects" className="bg-[#0C0C0C] px-4 py-16 sm:px-10 sm:py-24">
+          <div className="mx-auto max-w-[1360px]">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h6 className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[1.5px] text-white sm:text-[14px]">
                   <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> OUR WORK
                 </h6>
-                <h2 className="mt-2 text-[clamp(44px,9vw,140px)] font-semibold lowercase leading-[0.88] tracking-[-0.055em] text-[#A3B838]">
-                  sample concepts
+                <h2 className="mt-2.5 text-[clamp(34px,5vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
+                  Real examples of our calm,{" "}
+                  <span className="font-light text-[#A3B838]">premium style</span>
                 </h2>
               </div>
-              <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
-                <p className="max-w-md text-xs leading-relaxed text-[#A5A5A5] sm:text-sm">
-                  Concepts to show our style, layout, and clarity. Your projects will use your brand, your hotels, and your departures.
-                </p>
-                <span className="shrink-0 text-xs font-medium text-[#A3B838] md:hidden">Swipe →</span>
+              <span className="rounded-full border border-white/15 bg-black/60 px-4 py-1.5 text-xs font-medium text-[#C9C9C9]">
+                Sample style – your brand colors &amp; hotels will be used
+              </span>
+            </div>
+
+            {/* ROW 1 — REELS */}
+            <div className="mt-12">
+              <div className="flex items-center justify-between">
+                <h3 className="text-sm font-semibold uppercase tracking-[1.6px] text-[#A3B838]">
+                  01 · Vertical Reels (9:16)
+                </h3>
+                <span className="text-xs text-[#A5A5A5] md:hidden">Swipe →</span>
+              </div>
+              <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+                {PORTFOLIO_REELS.map((item) => (
+                  <article
+                    key={item.title}
+                    onClick={() => openDetailModal(item.title, item.summary, item.image)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openDetailModal(item.title, item.summary, item.image);
+                      }
+                    }}
+                    className="group w-[76vw] max-w-[320px] shrink-0 snap-start cursor-pointer md:w-auto md:max-w-none"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-white/10 bg-[#111111]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />
+                      <span className="absolute left-3.5 top-3.5 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                        {item.tag}
+                      </span>
+                      <span className="absolute inset-0 m-auto grid h-12 w-12 place-items-center rounded-full bg-[#A3B838] text-[#111111] shadow-xl transition-transform group-hover:scale-110">
+                        <Play className="ml-0.5 h-5 w-5 fill-current" />
+                      </span>
+                    </div>
+                    <h4 className="mt-3 text-base font-semibold text-white group-hover:text-[#A3B838]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-[#A5A5A5]">{item.caption}</p>
+                  </article>
+                ))}
               </div>
             </div>
 
-            <div className="no-scrollbar -mx-4 mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 md:mx-0 md:mt-14 md:grid md:grid-cols-2 md:gap-x-7 md:gap-y-14 md:overflow-visible md:px-0 lg:grid-cols-3">
-              {SAMPLE_CONCEPTS.map((proj, idx) => (
-                <article
-                  key={proj.title}
-                  onClick={() => openDetailModal(proj.title, proj.summary, proj.image)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      openDetailModal(proj.title, proj.summary, proj.image);
-                    }
-                  }}
-                  className={`group w-[82vw] max-w-[340px] shrink-0 snap-start cursor-pointer md:w-auto md:max-w-none ${
-                    idx % 3 === 1 ? "lg:mt-10" : ""
-                  }`}
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-white/10 bg-[#111111]">
-                    <img
-                      src={proj.image}
-                      alt={proj.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.08]"
-                    />
-                    <div className="absolute inset-x-0 bottom-3.5 flex flex-wrap justify-center gap-2 px-3">
-                      {proj.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-[30px] border border-white/85 bg-black/55 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white backdrop-blur-[6px]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+            {/* ROW 2 — WHATSAPP FLYERS INSIDE PHONE FORWARD PREVIEW FRAME */}
+            <div className="mt-14 border-t border-white/10 pt-12">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold uppercase tracking-[1.6px] text-[#A3B838]">
+                  02 · WhatsApp Flyers (Forward-Ready)
+                </h3>
+                <p className="text-xs text-[#A5A5A5]">
+                  Designed to stay clear when families forward them
+                </p>
+              </div>
+              <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+                {PORTFOLIO_WHATSAPP.map((item) => (
+                  <article
+                    key={item.title}
+                    onClick={() => openDetailModal(item.title, item.summary, item.image)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openDetailModal(item.title, item.summary, item.image);
+                      }
+                    }}
+                    className="cr-luxury-card group w-[78vw] max-w-[330px] shrink-0 snap-start cursor-pointer rounded-[22px] border border-white/12 p-4 transition-all hover:border-[#A3B838]/60 md:w-auto md:max-w-none"
+                  >
+                    <div className="flex items-center justify-between border-b border-white/10 pb-2.5 text-[11px]">
+                      <span className="flex items-center gap-2 font-semibold text-emerald-400">
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" /> WhatsApp Preview
+                      </span>
+                      <span className="text-[#8C8C8C]">Forwarded</span>
                     </div>
-                  </div>
-                  <div className="mt-3.5 text-center">
-                    <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-white transition-colors group-hover:text-[#A3B838] sm:text-[19px]">
-                      {proj.title}
-                    </h3>
-                    <p className="mt-1 text-[13px] italic text-[#8C8C8C] sm:text-[14px]">{proj.scope}</p>
-                  </div>
-                </article>
-              ))}
+                    <div className="relative mt-3 aspect-[4/3] overflow-hidden rounded-[14px] bg-[#111111]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/75 px-3 py-1 text-[10px] font-semibold text-[#A3B838] backdrop-blur">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h4 className="mt-3.5 text-base font-semibold text-white group-hover:text-[#A3B838]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-[#A5A5A5]">{item.caption}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* ROW 3 — PACKAGE POSTERS & CAROUSELS */}
+            <div className="mt-14 border-t border-white/10 pt-12">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold uppercase tracking-[1.6px] text-[#A3B838]">
+                  03 · Package Posters &amp; Carousels
+                </h3>
+                <p className="text-xs text-[#A5A5A5]">English + Arabic versions available</p>
+              </div>
+              <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
+                {PORTFOLIO_POSTERS.map((item) => (
+                  <article
+                    key={item.title}
+                    onClick={() => openDetailModal(item.title, item.summary, item.image)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openDetailModal(item.title, item.summary, item.image);
+                      }
+                    }}
+                    className="group w-[76vw] max-w-[320px] shrink-0 snap-start cursor-pointer md:w-auto md:max-w-none"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] border border-white/10 bg-[#111111]">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                      <span className="absolute left-3.5 top-3.5 rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h4 className="mt-3 text-base font-semibold text-white group-hover:text-[#A3B838]">
+                      {item.title}
+                    </h4>
+                    <p className="mt-0.5 text-xs text-[#A5A5A5]">{item.caption}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom Free Sample Lead Magnet CTA */}
+            <div className="mt-14 flex flex-col items-center justify-between gap-4 rounded-[22px] border border-[#A3B838]/30 bg-black p-6 text-center sm:flex-row sm:px-8 sm:text-left">
+              <div>
+                <p className="text-base font-semibold text-white sm:text-lg">
+                  Want to see how your agency would look?
+                </p>
+                <p className="mt-1 text-xs text-[#A5A5A5] sm:text-sm">
+                  Send us one hotel photo + package details — we’ll prepare a free sample flyer or reel concept.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={requestFreeSample}
+                className="shrink-0 rounded-full bg-[#A3B838] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#b5cb42]"
+              >
+                Get a Free Sample →
+              </button>
             </div>
           </div>
         </section>
@@ -838,13 +1023,12 @@ export function DesignooAgencyHome() {
                 <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> PACKAGES
               </h6>
               <h2 className="mt-2.5 text-[clamp(34px,4.5vw,58px)] font-semibold leading-[1.06] tracking-[-0.035em] text-white">
-                Simple packages for agencies
+                Simple packages built for agencies
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-[#A5A5A5]">
-                Start with a one-time kit or sprint, or partner monthly as your agency grows.
+                Start with one departure or work with us every month.
               </p>
 
-              {/* Mobile Package Switcher Pills */}
               <div className="mt-6 flex flex-wrap gap-2 md:hidden">
                 {PACKAGE_SLIDES.map((pkg, idx) => (
                   <button
@@ -888,6 +1072,7 @@ export function DesignooAgencyHome() {
               <div className="grid gap-5 md:grid-cols-3">
                 {PACKAGE_SLIDES.map((pkg, idx) => {
                   const active = idx === pkgIdx;
+                  const isExpanded = expandedPkg === idx;
                   return (
                     <article
                       key={pkg.name}
@@ -915,6 +1100,24 @@ export function DesignooAgencyHome() {
                           </li>
                         ))}
                       </ul>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setExpandedPkg(isExpanded ? null : idx);
+                        }}
+                        className="mt-4 flex items-center gap-1.5 text-left text-[11px] font-semibold text-[#A3B838]"
+                      >
+                        <span>What’s included</span>
+                        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
+                      </button>
+                      {isExpanded && (
+                        <p className="mt-2 rounded-xl bg-black/50 p-3 text-xs leading-relaxed text-[#A5A5A5]">
+                          {pkg.extraNote}
+                        </p>
+                      )}
+
                       <button
                         type="button"
                         onClick={(e) => {
@@ -930,7 +1133,7 @@ export function DesignooAgencyHome() {
                               : "border border-white/20 text-white hover:border-[#A3B838] hover:text-[#A3B838]"
                           }`}
                         >
-                          Select Plan →
+                          {pkg.cta}
                         </span>
                       </button>
                     </article>
@@ -938,16 +1141,59 @@ export function DesignooAgencyHome() {
                 })}
               </div>
               <p className="mt-5 text-xs leading-relaxed text-[#8C8C8C]">
-                Delivery times start once we have your photos, details, and approvals. Scope is agreed before we begin.
+                Delivery starts once we receive your photos, package details, and brand guidelines. All prices are fixed.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 7. CONTACT (#inquiry) */}
+        {/* SHORT FAQ SECTION (#0C0C0C) */}
+        <section id="faq" className="border-t border-white/10 bg-[#0C0C0C] px-4 py-16 sm:px-10 sm:py-24">
+          <div className="mx-auto max-w-5xl">
+            <div className="text-center">
+              <h6 className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[1.5px] text-white sm:text-[14px]">
+                <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> COMMON QUESTIONS
+              </h6>
+              <h2 className="mt-2.5 text-[clamp(30px,4.5vw,56px)] font-semibold tracking-[-0.035em] text-white">
+                Quick Answers
+              </h2>
+            </div>
+
+            <div className="mt-10 grid gap-3.5 md:grid-cols-2">
+              {FAQS.map((item, idx) => {
+                const open = openFaq === idx;
+                return (
+                  <div
+                    key={item.q}
+                    className="h-fit overflow-hidden rounded-[18px] border border-white/12 bg-black"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(open ? null : idx)}
+                      aria-expanded={open}
+                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                    >
+                      <span className="text-sm font-semibold text-white sm:text-[15px]">{item.q}</span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 text-[#A3B838] transition-transform ${open ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {open && (
+                      <p className="border-t border-white/10 px-5 pb-4 pt-3 text-sm leading-relaxed text-[#A5A5A5]">
+                        {item.a}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 7. FINAL CTA + WHATSAPP BRIEF FORM (#inquiry) */}
         <section
           id="inquiry"
-          className="border-t border-white/[0.08] bg-[#0C0C0C] px-4 pb-16 pt-16 sm:px-10 sm:pb-24 sm:pt-24"
+          className="border-t border-white/[0.08] bg-black px-4 pb-16 pt-16 sm:px-10 sm:pb-24 sm:pt-24"
         >
           <div className="mx-auto max-w-[1360px] text-center">
             <div className="relative flex flex-wrap items-center justify-center gap-x-4">
@@ -984,11 +1230,11 @@ export function DesignooAgencyHome() {
             </div>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10">
-              <h2 className="text-2xl font-semibold text-white sm:text-3xl">
-                Need a creative team for your agency?
+              <h2 className="max-w-3xl text-2xl font-semibold text-white sm:text-4xl">
+                Need a creative team that already understands Hajj &amp; Umrah?
               </h2>
-              <p className="max-w-lg text-sm text-[#A5A5A5] sm:text-base">
-                Tell us about your agency and your next departure. We will reply on WhatsApp with a plan and a fixed price.
+              <p className="max-w-xl text-sm text-[#A5A5A5] sm:text-base">
+                Send us your next departure details and we’ll reply on WhatsApp with a clear plan and fixed price — usually within a few hours.
               </p>
             </div>
 
@@ -1023,6 +1269,7 @@ export function DesignooAgencyHome() {
                   onChange={(e) => setForm({ ...form, service: e.target.value })}
                   className={inputCls}
                 >
+                  <option>Free Sample Flyer / Reel Concept</option>
                   <option>Video + Design Creative</option>
                   <option>Video Creative (Reels &amp; Hotel Videos)</option>
                   <option>Design Creative (Posters &amp; WhatsApp Flyers)</option>
@@ -1033,9 +1280,9 @@ export function DesignooAgencyHome() {
                   onChange={(e) => setForm({ ...form, plan: e.target.value })}
                   className={`${inputCls} sm:col-span-2`}
                 >
-                  <option>Campaign Sprint ($399 one time)</option>
-                  <option>Design Kit ($249 one time)</option>
-                  <option>Monthly Creative Partner ($599 per month)</option>
+                  <option>Campaign Sprint ($399 One-time)</option>
+                  <option>Design Kit ($249 One-time)</option>
+                  <option>Monthly Creative Partner ($599/month)</option>
                 </select>
                 <textarea
                   value={form.details}
@@ -1053,7 +1300,7 @@ export function DesignooAgencyHome() {
 
               {formSent && (
                 <p className="mt-4 text-sm font-medium text-[#A3B838]" role="status">
-                  Opened WhatsApp! We will reply with a plan and a fixed price.
+                  Opened WhatsApp! We will reply with a clear plan and fixed price.
                 </p>
               )}
 
@@ -1061,10 +1308,10 @@ export function DesignooAgencyHome() {
                 type="submit"
                 className="mt-5 w-full touch-manipulation rounded-full bg-[#A3B838] py-4 text-sm font-bold uppercase tracking-wider text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.99]"
               >
-                Send my brief on WhatsApp →
+                Send My Brief on WhatsApp →
               </button>
-              <p className="mt-4 text-center text-xs text-[#8C8C8C]">
-                For Hajj and Umrah agencies only. We do not sell packages to pilgrims.
+              <p className="mt-4 text-center text-xs font-medium text-[#C9C9C9]">
+                Free style sample available for serious agencies. · For Hajj &amp; Umrah agencies only.
               </p>
             </form>
           </div>
@@ -1083,7 +1330,7 @@ export function DesignooAgencyHome() {
                 href="#inquiry"
                 className="group mt-2 inline-flex items-center gap-3 text-[clamp(22px,3.2vw,44px)] font-semibold tracking-tight text-white sm:gap-4"
               >
-                <span>Start a project</span>
+                <span>Start a Project on WhatsApp</span>
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-[#A3B838] text-[#111111] transition-transform group-hover:rotate-45 sm:h-[52px] sm:w-[52px]">
                   <ArrowUpRight className="h-5 w-5" />
                 </span>
@@ -1173,13 +1420,13 @@ export function DesignooAgencyHome() {
                 Our services
               </a>
               <a href="#projects" className="hover:text-white">
-                Sample concepts
+                Our work
               </a>
               <a href="#packages" className="hover:text-white">
                 Packages
               </a>
-              <a href="#inquiry" className="hover:text-white">
-                Contact
+              <a href="#faq" className="hover:text-white">
+                FAQ
               </a>
             </nav>
             <p>© 2026 Designoo Studio. All rights reserved.</p>
@@ -1187,41 +1434,51 @@ export function DesignooAgencyHome() {
         </div>
       </footer>
 
-      {/* STICKY MOBILE BOTTOM ACTION BAR (< md) */}
-      {scrollPct > 8 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 px-4 py-2.5 backdrop-blur-xl md:hidden">
-          <div className="mx-auto flex max-w-md items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => choosePlan("Campaign Sprint ($399 one time)", "Interested in Campaign Sprint.")}
-              className="flex-1 touch-manipulation rounded-full bg-[#A3B838] py-3 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
-            >
-              Start a project · $399
-            </button>
-            <a
-              href={buildWhatsAppUrl("Assalamu Alaikum Designoo! We're a Hajj & Umrah agency interested in your creative services.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp Chat"
-              className="grid h-11 w-11 shrink-0 touch-manipulation place-items-center rounded-full border border-white/20 bg-[#111111] text-[#A3B838] active:scale-95"
-            >
-              <MessageCircle className="h-5 w-5" />
-            </a>
-          </div>
+      {/* ALWAYS-VISIBLE STICKY WHATSAPP BUTTON (MOBILE + DESKTOP) */}
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 px-4 py-2.5 backdrop-blur-xl md:hidden">
+        <div className="mx-auto flex max-w-md items-center gap-2.5">
+          <button
+            type="button"
+            onClick={requestFreeSample}
+            className="flex-1 touch-manipulation rounded-full bg-[#A3B838] py-3 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
+          >
+            Free Sample Flyer
+          </button>
+          <a
+            href={buildWhatsAppUrl("Assalamu Alaikum Designoo! We're a Hajj & Umrah agency interested in your creative services.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp Chat"
+            className="inline-flex h-11 shrink-0 touch-manipulation items-center gap-2 rounded-full border border-emerald-500/40 bg-[#111111] px-4 text-xs font-semibold text-emerald-400 active:scale-95"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>WhatsApp</span>
+          </a>
         </div>
-      )}
+      </div>
 
-      {/* FLOATING BACK-TO-TOP BUTTON (DESKTOP) */}
-      {scrollPct > 12 && (
-        <button
-          type="button"
-          onClick={() => goTo("top")}
-          aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 hidden h-12 w-12 place-items-center rounded-full border-2 border-[#A3B838] bg-[#111111] text-[#A3B838] shadow-xl transition-transform hover:scale-110 md:grid"
+      {/* DESKTOP ALWAYS-VISIBLE WHATSAPP PILL + BACK TO TOP */}
+      <div className="fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 md:flex">
+        {scrollPct > 12 && (
+          <button
+            type="button"
+            onClick={() => goTo("top")}
+            aria-label="Back to top"
+            className="grid h-12 w-12 place-items-center rounded-full border border-white/20 bg-[#111111] text-white shadow-xl transition-transform hover:scale-105 hover:border-[#A3B838] hover:text-[#A3B838]"
+          >
+            <ArrowUp className="h-4 w-4" />
+          </button>
+        )}
+        <a
+          href={buildWhatsAppUrl("Assalamu Alaikum Designoo! We're a Hajj & Umrah agency interested in a free sample or package.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2.5 rounded-full border border-[#A3B838]/40 bg-[#0C0C0C] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white shadow-2xl transition-transform hover:scale-105 hover:border-[#A3B838]"
         >
-          <ArrowUp className="h-4 w-4" />
-        </button>
-      )}
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
 
       {/* PREVIEW MODAL */}
       {showReelModal && (
@@ -1248,22 +1505,31 @@ export function DesignooAgencyHome() {
               </button>
               <div className="absolute bottom-4 left-5 right-5 sm:left-6 sm:right-6">
                 <span className="text-[11px] font-semibold uppercase tracking-widest text-[#A3B838]">
-                  HAJJ &amp; UMRAH CREATIVE AGENCY
+                  SAMPLE STYLE · YOUR BRAND &amp; HOTELS USED
                 </span>
                 <h3 className="mt-1 text-xl font-semibold text-white sm:text-2xl">{activeModalTitle}</h3>
               </div>
             </div>
             <div className="p-5 sm:p-6">
               <p className="text-sm leading-relaxed text-[#A5A5A5]">{activeModalDesc}</p>
-              <button
-                type="button"
-                onClick={() =>
-                  choosePlan("Campaign Sprint ($399 one time)", `Interested in ${activeModalTitle}`)
-                }
-                className="mt-6 w-full touch-manipulation rounded-full bg-[#A3B838] py-3.5 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
-              >
-                Start a project ($399 Sprint) →
-              </button>
+              <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={requestFreeSample}
+                  className="flex-1 touch-manipulation rounded-full bg-[#A3B838] py-3.5 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
+                >
+                  Get a Free Sample →
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    choosePlan("Campaign Sprint ($399 One-time)", `Interested in ${activeModalTitle}`)
+                  }
+                  className="flex-1 touch-manipulation rounded-full border border-white/20 py-3.5 text-xs font-semibold uppercase tracking-wider text-white hover:border-[#A3B838] hover:text-[#A3B838]"
+                >
+                  Campaign Sprint ($399)
+                </button>
+              </div>
             </div>
           </div>
         </div>

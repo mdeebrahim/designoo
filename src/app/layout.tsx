@@ -17,18 +17,18 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Creative Video, Reels & Poster Studio for Hajj & Umrah Agencies",
+  title: "Designoo — Hajj & Umrah Creative Agency | Reels, Posters & WhatsApp Flyers",
   description:
-    "All-inclusive creative marketing, short-form Reels editing, package posters, and Ramadan/Hajj launch campaigns built exclusively for Hajj & Umrah agencies.",
+    "Creative agency exclusively for Hajj & Umrah agencies. Calm, voice-only reels, English + Arabic package posters, hotel walkthroughs, and WhatsApp flyers. First draft in 24 hours.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Hajj & Umrah Creative Agency",
+    title: "Designoo — Hajj & Umrah Creative Agency | Reels, Posters & WhatsApp Flyers",
     description:
-      "Dignified short-form Reels, WhatsApp package flyers, and full campaign design built exclusively for Hajj & Umrah tour operators.",
+      "We create calm, premium reels, posters, and WhatsApp flyers — only for Hajj and Umrah agencies. English + Arabic, voice-only audio, first draft in 24 hours.",
     type: "website",
     url: "https://designoo.xyz",
   },
@@ -45,9 +45,32 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Designoo Studio",
+    url: "https://designoo.xyz",
+    email: "hello@designoo.xyz",
+    description:
+      "Creative agency exclusively for Hajj and Umrah travel agencies offering short-form reels, package posters, and WhatsApp flyers in English and Arabic.",
+    areaServed: "Worldwide",
+    serviceType: [
+      "Hajj & Umrah Video Editing",
+      "Umrah Package Poster Design",
+      "WhatsApp Flyer Design",
+      "Social Media Ad Creatives",
+    ],
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${amiri.variable}`} suppressHydrationWarning>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
