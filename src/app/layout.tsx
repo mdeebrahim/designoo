@@ -17,18 +17,18 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo — Hajj & Umrah Creative Agency | Reels, Posters & WhatsApp Flyers",
+  title: "Designoo Studio — Specialized Creative & Advertising Studio for Hajj & Umrah Agencies",
   description:
-    "Creative agency exclusively for Hajj & Umrah agencies. Calm, voice-only reels, English + Arabic package posters, hotel walkthroughs, and WhatsApp flyers. First draft in 24 hours.",
+    "Premium advertising creatives, promotional videos, package designs and social media content exclusively for Hajj & Umrah agencies. English & Arabic · Worldwide Service.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo — Hajj & Umrah Creative Agency | Reels, Posters & WhatsApp Flyers",
+    title: "Designoo Studio — Specialized Creative & Advertising Studio for Hajj & Umrah Agencies",
     description:
-      "We create calm, premium reels, posters, and WhatsApp flyers — only for Hajj and Umrah agencies. English + Arabic, voice-only audio, first draft in 24 hours.",
+      "We create premium advertising creatives, promotional videos, package designs and social media content exclusively for Hajj & Umrah agencies.",
     type: "website",
     url: "https://designoo.xyz",
   },
@@ -52,13 +52,14 @@ export default function RootLayout({
     url: "https://designoo.xyz",
     email: "hello@designoo.xyz",
     description:
-      "Creative agency exclusively for Hajj and Umrah travel agencies offering short-form reels, package posters, and WhatsApp flyers in English and Arabic.",
+      "Specialized creative and advertising production studio serving Hajj and Umrah agencies worldwide.",
     areaServed: "Worldwide",
     serviceType: [
-      "Hajj & Umrah Video Editing",
-      "Umrah Package Poster Design",
-      "WhatsApp Flyer Design",
-      "Social Media Ad Creatives",
+      "Advertising & Campaign Creatives",
+      "Video & Reels Production",
+      "Package & Promotional Design",
+      "Brand Identity & Social Media",
+      "Marketing & Sales Materials",
     ],
   };
 
