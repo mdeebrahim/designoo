@@ -25,15 +25,16 @@ type ServicePillar = {
 const SERVICE_PILLARS: ServicePillar[] = [
   {
     num: "01",
-    title: "Advertising & Campaign Creatives",
-    subtitle: "Creative assets designed for your Facebook and Instagram advertising campaigns.",
+    title: "Umrah Package Advertising Creatives",
+    subtitle:
+      "Turn Your Umrah Packages Into Compelling Advertisements. We create premium, offer-focused advertising creatives that help Hajj & Umrah agencies showcase their packages, highlight key benefits and attract potential pilgrims.",
     items: [
-      "Facebook & Instagram ad designs",
-      "Promotional ad graphics and videos",
-      "Multiple creative variations and hooks",
-      "Seasonal and special-offer campaigns",
-      "Campaign headlines and ad copy concepts",
-      "Feed, Story and Reels ad formats",
+      "Umrah package advertisement designs",
+      "Hotel, flight and accommodation highlights",
+      "Price and departure date promotions",
+      "Early booking and special offer ads",
+      "Facebook & Instagram ad creatives",
+      "Multiple creative variations for campaigns",
     ],
     image: "/assets/hajj-makkah-hero.jpg",
   },
@@ -161,52 +162,52 @@ type PortfolioItem = {
 
 const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    title: "Hajj & Umrah Advertising Campaigns",
-    caption: "Static ads, video hooks & seasonal offers",
-    tag: "AD CAMPAIGNS",
+    title: "Economy Umrah Package Ad",
+    caption: "Clear price, departure dates & flight highlights",
+    tag: "ECONOMY PACKAGE",
+    image: "/assets/hajj-creative-posters.jpg",
+    summary:
+      "Offer-focused Umrah package advertisement built to present budget-friendly dates, flights, and quad/triple room pricing with clarity.",
+  },
+  {
+    title: "Premium 5-Star Umrah Ad",
+    caption: "Haram-view hotel & VIP transfer highlights",
+    tag: "PREMIUM PACKAGE",
     image: "/assets/hajj-makkah-hero.jpg",
     summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
+      "Luxury Umrah package advertisement emphasizing proximity to Masjid al-Haram, 5-star accommodation, and seamless pilgrimage comfort.",
   },
   {
-    title: "Premium Package Designs",
-    caption: "Clear departure dates, hotels & inclusions",
-    tag: "PACKAGE DESIGN",
-    image: "/assets/hajj-creative-posters.jpg",
-    summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
-  },
-  {
-    title: "Promotional Reels & Videos",
-    caption: "Short-form video production for Reels & TikTok",
-    tag: "REELS & VIDEO",
+    title: "Ramadan Umrah Campaign Ad",
+    caption: "Last 10 nights & seasonal early-booking offer",
+    tag: "RAMADAN UMRAH",
     image: "/assets/umrah-reel-story.jpg",
     summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
+      "Seasonal Ramadan Umrah advertising creative tailored for Facebook, Instagram, and WhatsApp with multiple campaign variations.",
   },
   {
-    title: "Hotel & Accommodation Showcases",
-    caption: "Makkah & Madinah hotel distance highlights",
-    tag: "HOTEL SHOWCASE",
+    title: "Family Umrah Package Ad",
+    caption: "Family rooms, guided ziyarat & flexible dates",
+    tag: "FAMILY PACKAGE",
     image: "/assets/umrah-madinah-courtyard.jpg",
     summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
+      "Warm, trustworthy family Umrah advertisement highlighting group support, Madinah proximity, and clear inclusions.",
   },
   {
-    title: "WhatsApp Marketing Creatives",
-    caption: "Built to stay clear when forwarded to families",
-    tag: "WHATSAPP",
-    image: "/assets/hajj-creative-posters.jpg",
-    summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
-  },
-  {
-    title: "Brand Identity & Social Media Designs",
-    caption: "Cohesive templates, covers & highlight kits",
-    tag: "BRAND IDENTITY",
+    title: "Hotel & Flight Highlight Creative",
+    caption: "Side-by-side Makkah & Madinah stay details",
+    tag: "ACCOMMODATION AD",
     image: "/assets/umrah-madinah-courtyard.jpg",
     summary:
-      "Every project is designed around the agency's brand, target audience and campaign requirements.",
+      "Conversion-focused creative breaking down hotel stars, walking distance to the Haram, airline, and baggage allowance.",
+  },
+  {
+    title: "Early-Booking Special Offer Ad",
+    caption: "Limited-seat urgency & bilingual EN/AR layout",
+    tag: "SPECIAL OFFER",
+    image: "/assets/hajj-makkah-hero.jpg",
+    summary:
+      "Designed to promote. Created to get attention. Built for Meta ads and WhatsApp forwarding in English and Arabic.",
   },
 ];
 
@@ -751,8 +752,11 @@ export function DesignooAgencyHome() {
                   <span className="h-2 w-2 rounded-full bg-[#A3B838]" /> OUR SPECIALIZED SERVICES
                 </h6>
                 <h2 className="mt-2.5 text-[clamp(30px,4.8vw,64px)] font-semibold leading-[1.05] tracking-[-0.035em] text-white">
-                  Everything Your Hajj &amp; Umrah Marketing Needs.
+                  Umrah Package Advertising Creatives.
                 </h2>
+                <p className="mt-3 text-sm font-medium text-[#A3B838] sm:text-base">
+                  Designed to Promote. Created to Get Attention.
+                </p>
               </div>
               <span className="text-xs font-medium text-[#A3B838] md:hidden">Swipe →</span>
             </div>
@@ -770,7 +774,9 @@ export function DesignooAgencyHome() {
                       openDetailModal(pillar.title, pillar.subtitle, pillar.image);
                     }
                   }}
-                  className="cr-luxury-card group flex w-[84vw] max-w-[360px] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-[22px] border border-white/10 transition-all hover:border-[#A3B838]/60 active:scale-[0.99] md:w-auto md:max-w-none"
+                  className={`cr-luxury-card group flex w-[84vw] max-w-[360px] shrink-0 snap-start cursor-pointer flex-col overflow-hidden rounded-[22px] border transition-all hover:border-[#A3B838]/60 active:scale-[0.99] md:w-auto md:max-w-none ${
+                    pillar.num === "01" ? "border-[#A3B838]/60" : "border-white/10"
+                  }`}
                 >
                   <div className="relative h-44 w-full overflow-hidden bg-[#111111]">
                     <img

@@ -17,18 +17,18 @@ const amiri = Amiri({
 });
 
 export const metadata: Metadata = {
-  title: "Designoo Studio — Specialized Creative & Advertising Studio for Hajj & Umrah Agencies",
+  title: "Designoo Studio — Umrah Package Advertising Creatives for Hajj & Umrah Agencies",
   description:
-    "Premium advertising creatives, promotional videos, package designs and social media content exclusively for Hajj & Umrah agencies. English & Arabic · Worldwide Service.",
+    "Flagship Umrah package advertising creatives, reels, hotel highlights, and campaign visuals built exclusively for Hajj & Umrah agencies. English & Arabic · Worldwide Service.",
   icons: {
     icon: "/favicon.jpg?v=2",
     shortcut: "/favicon.jpg?v=2",
     apple: "/favicon.jpg?v=2",
   },
   openGraph: {
-    title: "Designoo Studio — Specialized Creative & Advertising Studio for Hajj & Umrah Agencies",
+    title: "Designoo Studio — Umrah Package Advertising Creatives",
     description:
-      "We create premium advertising creatives, promotional videos, package designs and social media content exclusively for Hajj & Umrah agencies.",
+      "Turn your Umrah packages into compelling advertisements. Premium, offer-focused ad creatives built exclusively for Hajj & Umrah agencies.",
     type: "website",
     url: "https://designoo.xyz",
   },
