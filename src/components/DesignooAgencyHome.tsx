@@ -577,7 +577,7 @@ export function DesignooAgencyHome() {
 
       <main id="top">
         {/* HERO SECTION */}
-        <section className="cr-grid-lines relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-5 pb-14 pt-24 text-center sm:pb-20 sm:pt-28">
+        <section className="cr-grid-lines relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-black px-5 pb-14 pt-24 text-center sm:pb-16 sm:pt-28">
           <div
             className="animate-cr-orb-drift pointer-events-none absolute left-1/2 top-1/4 h-[260px] w-[360px] rounded-full bg-[#A3B838]/18 blur-[110px] sm:h-[360px] sm:w-[620px] sm:blur-[140px]"
             aria-hidden="true"
@@ -610,7 +610,7 @@ export function DesignooAgencyHome() {
           </div>
 
           <div className="relative z-10 mx-auto max-w-5xl">
-            <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[1.6px] text-[#E5E5E5] backdrop-blur-md sm:text-xs">
+            <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-[#A3B838]/30 bg-[#A3B838]/[0.08] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[1.6px] text-[#E5E5E5] backdrop-blur-md sm:text-xs">
               <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#A3B838]" />
               <span>DESIGNOO STUDIO · ONLY FOR UMRAH AGENCIES</span>
             </div>
@@ -620,15 +620,15 @@ export function DesignooAgencyHome() {
               <span className="block text-[#A3B838]">Fill Your Umrah Groups.</span>
             </h1>
 
-            <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
+            <p className="animate-cr-fade-up mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:240ms] sm:mt-6 sm:text-lg">
               Designoo designs premium ad creatives exclusively for Umrah travel agencies.
             </p>
 
-            <div className="animate-cr-fade-up mt-7 flex flex-col items-center justify-center gap-3 [animation-delay:420ms] sm:mt-9 sm:flex-row sm:gap-5">
+            <div className="animate-cr-fade-up mt-7 flex flex-col items-center justify-center gap-3 [animation-delay:360ms] sm:mt-8 sm:flex-row sm:gap-4">
               <button
                 type="button"
                 onClick={requestFreeSample}
-                className="inline-flex w-full max-w-[290px] touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-7 py-3.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98] sm:w-auto sm:max-w-none sm:px-8 sm:py-4"
+                className="inline-flex w-full max-w-[290px] touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-7 py-3.5 text-sm font-bold text-[#111111] shadow-[0_12px_36px_-10px_rgba(163,184,56,0.55)] transition-colors hover:bg-[#b5cb42] active:scale-[0.98] sm:w-auto sm:max-w-none sm:px-8 sm:py-4"
               >
                 <span>Claim Your Free Sample Ad</span>
                 <ArrowRight className="h-4 w-4" />
@@ -642,15 +642,79 @@ export function DesignooAgencyHome() {
               </a>
             </div>
 
-            <p className="animate-cr-fade-up mx-auto mt-6 max-w-md text-balance text-[11px] font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:max-w-none sm:text-sm">
-              Umrah Package Advertising · Facebook &amp; Instagram Ads · Worldwide
+            <p className="animate-cr-fade-up mx-auto mt-5 max-w-md text-balance text-[11px] font-medium tracking-wide text-[#A5A5A5] [animation-delay:460ms] sm:max-w-none sm:text-sm">
+              Umrah Package Advertising · Facebook &amp; Instagram Ads
             </p>
+
+            {/* Staggered Ad Creative Preview Strip */}
+            <div className="animate-cr-fade-up mx-auto mt-10 grid max-w-4xl grid-cols-1 items-end gap-4 [animation-delay:560ms] sm:mt-12 sm:grid-cols-3 sm:gap-5">
+              <a
+                href="#projects"
+                className="group relative hidden overflow-hidden rounded-2xl border border-white/12 bg-[#0C0C0C] text-left shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#A3B838]/60 sm:block"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src="/assets/hajj-creative-posters.jpg"
+                    alt="Economy & Family Umrah Package Ad"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full border border-white/25 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                    PACKAGE AD
+                  </span>
+                  <div className="absolute inset-x-3 bottom-3">
+                    <p className="text-xs font-semibold text-white">Price &amp; Departure Highlights</p>
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="#projects"
+                className="group relative overflow-hidden rounded-2xl border border-[#A3B838]/45 bg-[#0C0C0C] text-left shadow-[0_24px_60px_-20px_rgba(163,184,56,0.3)] transition-all duration-300 hover:-translate-y-1.5"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden sm:aspect-[5/4]">
+                  <img
+                    src="/assets/hajj-makkah-hero.jpg"
+                    alt="Ramadan Umrah Campaign Ad"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full bg-[#A3B838] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#111111]">
+                    RAMADAN AD
+                  </span>
+                  <div className="absolute inset-x-3 bottom-3">
+                    <p className="text-sm font-bold text-white">Premium 5-Star Umrah Creative</p>
+                    <p className="text-[11px] text-[#C9C9C9]">Feed · Story · Reels formats</p>
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href="#projects"
+                className="group relative hidden overflow-hidden rounded-2xl border border-white/12 bg-[#0C0C0C] text-left shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#A3B838]/60 sm:block"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img
+                    src="/assets/umrah-madinah-courtyard.jpg"
+                    alt="Hotel Near Haram Highlight Ad"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
+                  <span className="absolute left-3 top-3 rounded-full border border-white/25 bg-black/55 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+                    HOTEL AD
+                  </span>
+                  <div className="absolute inset-x-3 bottom-3">
+                    <p className="text-xs font-semibold text-white">Makkah &amp; Madinah Proximity</p>
+                  </div>
+                </div>
+              </a>
+            </div>
           </div>
 
           <a
             href="#markets"
             aria-label="Scroll down"
-            className="absolute bottom-7 left-1/2 z-10 hidden h-[42px] w-[26px] -translate-x-1/2 justify-center rounded-[20px] border border-white/60 pt-2 sm:flex"
+            className="mt-8 hidden h-[42px] w-[26px] justify-center rounded-[20px] border border-white/40 pt-2 sm:flex"
           >
             <span className="animate-cr-scroll h-2 w-1 rounded-full bg-[#A3B838]" />
           </a>
