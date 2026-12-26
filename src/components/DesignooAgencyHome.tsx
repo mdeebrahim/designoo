@@ -612,19 +612,21 @@ export function DesignooAgencyHome() {
           <div className="relative z-10 mx-auto max-w-5xl">
             <div className="animate-cr-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[1.6px] text-[#E5E5E5] backdrop-blur-md sm:text-xs">
               <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#A3B838]" />
-              <span>DESIGNOO STUDIO · CREATIVE &amp; ADVERTISING FOR HAJJ &amp; UMRAH</span>
+              <span>DESIGNOO STUDIO · ONLY FOR UMRAH AGENCIES</span>
             </div>
 
-            <h1 className="animate-cr-fade-up text-[clamp(32px,5.6vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em] text-white [animation-delay:120ms]">
-              Your Hajj &amp; Umrah Marketing Deserves{" "}
-              <span className="font-light text-[#A3B838]">More Than Ordinary Designs.</span>
+            <h1 className="animate-cr-fade-up text-[clamp(34px,6vw,88px)] font-bold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
+              We Create Ads That{" "}
+              <span className="text-[#A3B838]">Fill Your Umrah Groups.</span>
             </h1>
 
-            <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
-              We create premium advertising creatives, promotional videos, package designs and social media content exclusively for Hajj &amp; Umrah agencies.
-            </p>
-            <p className="animate-cr-fade-up mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#A5A5A5] [animation-delay:320ms] sm:text-base">
-              From your next Umrah campaign to your Hajj season promotions, we help your agency communicate professionally, build trust and stand out in a competitive market.
+            <div className="animate-cr-fade-up mx-auto mt-6 max-w-3xl space-y-1 text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:text-lg">
+              <p>Designoo designs premium ad creatives exclusively for Umrah travel agencies.</p>
+              <p>Package offers, hotels near Haram, Ramadan specials, group departures.</p>
+              <p>We make your package look valuable, clear, and worth enquiring about.</p>
+            </div>
+            <p className="animate-cr-fade-up mx-auto mt-3 max-w-2xl text-sm font-medium text-white/80 [animation-delay:320ms] sm:text-base">
+              No generic posters. No ordinary designs. Just advertising built for Umrah.
             </p>
 
             <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-3.5 [animation-delay:420ms] sm:mt-9 sm:flex-row sm:gap-5">
@@ -633,20 +635,20 @@ export function DesignooAgencyHome() {
                 onClick={requestFreeSample}
                 className="inline-flex touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-8 py-4 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98]"
               >
-                <span>Get Your Free Sample</span>
+                <span>Claim Your Free Sample Ad</span>
                 <ArrowRight className="h-4 w-4" />
               </button>
 
               <a
-                href="#services"
+                href="#projects"
                 className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98]"
               >
-                Explore Services
+                See Our Creatives
               </a>
             </div>
 
-            <p className="animate-cr-fade-up mt-8 text-xs font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:text-sm">
-              Specialized in Hajj &amp; Umrah · English &amp; Arabic · Worldwide Service
+            <p className="animate-cr-fade-up mt-6 text-xs font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:text-sm">
+              Umrah Package Advertising · Facebook &amp; Instagram Ads · Worldwide
             </p>
           </div>
 
