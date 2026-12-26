@@ -615,25 +615,25 @@ export function DesignooAgencyHome() {
               <span>DESIGNOO STUDIO · ONLY FOR UMRAH AGENCIES</span>
             </div>
 
-            <h1 className="animate-cr-fade-up text-[clamp(34px,6vw,88px)] font-bold leading-[1.03] tracking-[-0.04em] text-white [animation-delay:120ms]">
-              We Create Ads That{" "}
-              <span className="text-[#A3B838]">Fill Your Umrah Groups.</span>
+            <h1 className="animate-cr-fade-up text-[clamp(31px,5.8vw,86px)] font-bold leading-[1.06] tracking-[-0.04em] text-white [animation-delay:120ms]">
+              We Create Ads That
+              <span className="block text-[#A3B838]">Fill Your Umrah Groups.</span>
             </h1>
 
-            <div className="animate-cr-fade-up mx-auto mt-6 max-w-3xl space-y-1 text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:text-lg">
+            <div className="animate-cr-fade-up mx-auto mt-5 max-w-3xl space-y-1.5 text-[14px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:space-y-1 sm:text-lg">
               <p>Designoo designs premium ad creatives exclusively for Umrah travel agencies.</p>
               <p>Package offers, hotels near Haram, Ramadan specials, group departures.</p>
               <p>We make your package look valuable, clear, and worth enquiring about.</p>
             </div>
-            <p className="animate-cr-fade-up mx-auto mt-3 max-w-2xl text-sm font-medium text-white/80 [animation-delay:320ms] sm:text-base">
+            <p className="animate-cr-fade-up mx-auto mt-3 max-w-2xl text-[13px] font-medium text-white/85 [animation-delay:320ms] sm:text-base">
               No generic posters. No ordinary designs. Just advertising built for Umrah.
             </p>
 
-            <div className="animate-cr-fade-up mt-8 flex flex-col items-center justify-center gap-3.5 [animation-delay:420ms] sm:mt-9 sm:flex-row sm:gap-5">
+            <div className="animate-cr-fade-up mt-7 flex flex-col items-center justify-center gap-3 [animation-delay:420ms] sm:mt-9 sm:flex-row sm:gap-5">
               <button
                 type="button"
                 onClick={requestFreeSample}
-                className="inline-flex touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-8 py-4 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98]"
+                className="inline-flex w-full max-w-[290px] touch-manipulation items-center justify-center gap-2.5 rounded-full bg-[#A3B838] px-7 py-3.5 text-sm font-bold text-[#111111] transition-colors hover:bg-[#b5cb42] active:scale-[0.98] sm:w-auto sm:max-w-none sm:px-8 sm:py-4"
               >
                 <span>Claim Your Free Sample Ad</span>
                 <ArrowRight className="h-4 w-4" />
@@ -641,13 +641,13 @@ export function DesignooAgencyHome() {
 
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-4 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98]"
+                className="inline-flex w-full max-w-[290px] items-center justify-center rounded-full border border-white/25 bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur transition-colors hover:border-[#A3B838] hover:text-[#A3B838] active:scale-[0.98] sm:w-auto sm:max-w-none sm:py-4"
               >
                 See Our Creatives
               </a>
             </div>
 
-            <p className="animate-cr-fade-up mt-6 text-xs font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:text-sm">
+            <p className="animate-cr-fade-up mx-auto mt-6 max-w-md text-balance text-[11px] font-medium tracking-wide text-[#A5A5A5] [animation-delay:540ms] sm:max-w-none sm:text-sm">
               Umrah Package Advertising · Facebook &amp; Instagram Ads · Worldwide
             </p>
           </div>
@@ -1346,28 +1346,30 @@ export function DesignooAgencyHome() {
         </div>
       </footer>
 
-      {/* STICKY MOBILE BOTTOM ACTION BAR */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 px-4 py-2.5 backdrop-blur-xl md:hidden">
-        <div className="mx-auto flex max-w-md items-center gap-2.5">
-          <button
-            type="button"
-            onClick={requestFreeSample}
-            className="flex-1 touch-manipulation rounded-full bg-[#A3B838] py-3 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
-          >
-            Get Your Free Sample
-          </button>
-          <a
-            href={buildWhatsAppUrl("Assalamu Alaikum Designoo! We're a Hajj & Umrah agency interested in your creative studio.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="WhatsApp Chat"
-            className="inline-flex h-11 shrink-0 touch-manipulation items-center gap-2 rounded-full border border-emerald-500/40 bg-[#111111] px-4 text-xs font-semibold text-emerald-400 active:scale-95"
-          >
-            <MessageCircle className="h-4 w-4" />
-            <span>WhatsApp</span>
-          </a>
+      {/* STICKY MOBILE BOTTOM ACTION BAR (APPEARS AFTER SCROLLING PAST HERO) */}
+      {scrollPct > 10 && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/15 bg-black/90 px-4 py-2.5 backdrop-blur-xl md:hidden">
+          <div className="mx-auto flex max-w-md items-center gap-2.5">
+            <button
+              type="button"
+              onClick={requestFreeSample}
+              className="flex-1 touch-manipulation rounded-full bg-[#A3B838] py-3 text-xs font-bold uppercase tracking-wider text-[#111111] active:scale-[0.98]"
+            >
+              Get Your Free Sample
+            </button>
+            <a
+              href={buildWhatsAppUrl("Assalamu Alaikum Designoo! We're a Hajj & Umrah agency interested in your creative studio.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp Chat"
+              className="inline-flex h-11 shrink-0 touch-manipulation items-center gap-2 rounded-full border border-emerald-500/40 bg-[#111111] px-4 text-xs font-semibold text-emerald-400 active:scale-95"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>WhatsApp</span>
+            </a>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* DESKTOP WHATSAPP PILL + BACK TO TOP */}
       <div className="fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 md:flex">
