@@ -620,13 +620,8 @@ export function DesignooAgencyHome() {
               <span className="block text-[#A3B838]">Fill Your Umrah Groups.</span>
             </h1>
 
-            <div className="animate-cr-fade-up mx-auto mt-5 max-w-3xl space-y-1.5 text-[14px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:space-y-1 sm:text-lg">
-              <p>Designoo designs premium ad creatives exclusively for Umrah travel agencies.</p>
-              <p>Package offers, hotels near Haram, Ramadan specials, group departures.</p>
-              <p>We make your package look valuable, clear, and worth enquiring about.</p>
-            </div>
-            <p className="animate-cr-fade-up mx-auto mt-3 max-w-2xl text-[13px] font-medium text-white/85 [animation-delay:320ms] sm:text-base">
-              No generic posters. No ordinary designs. Just advertising built for Umrah.
+            <p className="animate-cr-fade-up mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-[#C9C9C9] [animation-delay:260ms] sm:mt-6 sm:text-lg">
+              Designoo designs premium ad creatives exclusively for Umrah travel agencies.
             </p>
 
             <div className="animate-cr-fade-up mt-7 flex flex-col items-center justify-center gap-3 [animation-delay:420ms] sm:mt-9 sm:flex-row sm:gap-5">
